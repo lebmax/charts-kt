@@ -35,6 +35,9 @@ public class ChartDataSnapshot private constructor(
         if (sources == null) action(this) else sources.values.forEach(action)
     }
 
+    internal fun leaf(owner: Any): ChartDataSnapshot? =
+        if (ownedEntries != null) takeIf { sourceIdentity === owner } else sources?.get(owner)
+
     public operator fun <T : ChartData> get(key: DatasetKey<T>): DatasetSnapshot<T>? {
         if (ownedEntries != null) {
             if (key.sourceIdentity !== sourceIdentity) return null
