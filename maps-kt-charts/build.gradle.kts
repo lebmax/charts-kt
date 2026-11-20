@@ -22,3 +22,8 @@ readme {
     description = "Interactive Compose Multiplatform chart renderer"
     maturity = space.kscience.gradle.Maturity.DEVELOPMENT
 }
+
+kotlin.sourceSets.named("jvmTest") {
+    kotlin.srcDir(rootProject.file("benchmarks/src/jvmTest/kotlin"))
+}
+apply(from = rootProject.file("gradle/chart-benchmarks.gradle.kts"))

@@ -2,12 +2,14 @@ package space.kscience.maps.charts
 
 import kotlin.math.sin
 import kotlin.test.Test
+import kotlin.test.Ignore
 import kotlin.time.TimeSource
 
 internal expect fun benchmarkAllocatedBytes(): Long
 internal expect fun benchmarkGcCount(): Long
 internal expect fun benchmarkRuntime(): String
 
+@Ignore
 class ChartPerformanceTest {
     @Test
     fun streamingWorkloads() {
