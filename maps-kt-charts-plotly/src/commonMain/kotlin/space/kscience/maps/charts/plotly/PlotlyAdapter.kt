@@ -53,7 +53,8 @@ public fun ChartSpec.toPlotly(snapshot: ChartDataSnapshot): Plot =
 /** Converts a valid resolved chart into a Plotly model. */
 public fun ResolvedChart.toPlotly(): Plot = Plot().also { plot ->
     applyLayout(plot.layout, spec)
-    spec.layers.forEach { layer -> plot.addTrace(createTrace(layer, this)) }
+    val stackBases = if (spec.barMode == BarMode.Stack) stackBases(this) else emptyMap()
+    spec.layers.forEach { layer -> plot.addTrace(createTrace(layer, this, stackBases)) }
 }
 
 /** A stable Plotly model bound to one per-view chart store. */
@@ -100,7 +101,8 @@ public class PlotlyBinding internal constructor(
         val oldSpec = lastSpec
         if (previous == null || oldSpec == null) {
             applyLayout(plot.layout, chart.spec)
-            chart.spec.layers.forEach { plot.addTrace(createTrace(it, chart)) }
+            val stackBases = if (chart.spec.barMode == BarMode.Stack) stackBases(chart) else emptyMap()
+            chart.spec.layers.forEach { plot.addTrace(createTrace(it, chart, stackBases)) }
         } else {
             if (oldSpec.title != chart.spec.title || oldSpec.xAxis != chart.spec.xAxis ||
                 oldSpec.yAxis != chart.spec.yAxis || oldSpec.theme != chart.spec.theme ||
@@ -117,29 +119,35 @@ public class PlotlyBinding internal constructor(
     }
 
     private fun reconcileTraces(previous: ResolvedChart, next: ResolvedChart) {
+        val stackContextChanged = previous.spec.barMode != next.spec.barMode ||
+            (next.spec.barMode == BarMode.Stack && stackInputsChanged(previous, next))
+        val bases = if (next.spec.barMode == BarMode.Stack && stackContextChanged) stackBases(next) else emptyMap()
+        if (hasStableTopology(previous, next)) {
+            next.spec.layers.forEachIndexed { index, layer ->
+                reconcileTrace(
+                    plot.data[index],
+                    previous.spec.layers[index],
+                    layer,
+                    previous,
+                    next,
+                    stackContextChanged,
+                    bases,
+                )
+            }
+            return
+        }
         val oldById = previous.spec.layers.mapIndexed { index, layer ->
             layer.id to (layer to plot.data.getOrNull(index))
         }.toMap()
-        val traceContextChanged = previous.spec.xAxis.scale != next.spec.xAxis.scale ||
-            previous.spec.yAxis.scale != next.spec.yAxis.scale ||
-            previous.spec.legend.visible != next.spec.legend.visible ||
-            previous.spec.theme.selection != next.spec.theme.selection ||
-            previous.spec.barMode != next.spec.barMode
-        val stackContextChanged = previous.spec.barMode != next.spec.barMode ||
-            (next.spec.barMode == BarMode.Stack && stackInputsChanged(previous, next))
         val nextTraces = next.spec.layers.map { layer ->
             val old = oldById[layer.id]
             val oldLayer = old?.first
             val oldTrace = old?.second
-            val trace = if (oldTrace != null && oldTrace.type == layer.traceType()) {
-                if (oldLayer != layer || traceContextChanged || stackContextChanged ||
-                    dataToken(previous, oldLayer) !== dataToken(next, layer)
-                ) {
-                    applyLayer(oldTrace, layer, next)
-                }
+            val trace = if (oldLayer != null && oldTrace != null && oldTrace.type == layer.traceType()) {
+                reconcileTrace(oldTrace, oldLayer, layer, previous, next, stackContextChanged, bases)
                 oldTrace
             } else {
-                createTrace(layer, next)
+                createTrace(layer, next, bases)
             }
             layer.id to trace
         }
@@ -159,39 +167,92 @@ public class PlotlyBinding internal constructor(
 /** Creates a live Plotly binding for this chart store. */
 public fun ChartStore.bindPlotly(scope: CoroutineScope): PlotlyBinding = PlotlyBinding(this, scope)
 
-private fun createTrace(layer: ChartLayer, chart: ResolvedChart): Trace = when (layer) {
-    is LineChartLayer -> applyLayer(Scatter(), layer, chart)
-    is ScatterChartLayer -> applyLayer(Scatter(), layer, chart)
-    is AreaChartLayer -> applyLayer(Scatter(), layer, chart)
-    is BarChartLayer -> applyLayer(Bar(), layer, chart)
-    is HeatmapChartLayer -> applyLayer(Heatmap(), layer, chart)
+private fun hasStableTopology(previous: ResolvedChart, next: ResolvedChart): Boolean =
+    previous.spec.layers.size == next.spec.layers.size && previous.spec.layers.indices.all { index ->
+        previous.spec.layers[index].id == next.spec.layers[index].id &&
+            previous.spec.layers[index].traceType() == next.spec.layers[index].traceType()
+    }
+
+private fun reconcileTrace(
+    trace: Trace,
+    previousLayer: ChartLayer,
+    nextLayer: ChartLayer,
+    previous: ResolvedChart,
+    next: ResolvedChart,
+    stackContextChanged: Boolean,
+    stackBases: Map<String, List<Double>>,
+) {
+    val dataChanged = dataToken(previous, previousLayer) !== dataToken(next, nextLayer)
+    val layerKindChanged = previousLayer::class != nextLayer::class
+    val xScaleChanged = previous.spec.xAxis.scale != next.spec.xAxis.scale
+    val yScaleChanged = previous.spec.yAxis.scale != next.spec.yAxis.scale
+    val areaBaselineChanged = previousLayer is AreaChartLayer && nextLayer is AreaChartLayer &&
+        previousLayer.baseline != nextLayer.baseline
+    val barBaselineChanged = previousLayer is BarChartLayer && nextLayer is BarChartLayer &&
+        previousLayer.baseline != nextLayer.baseline
+    val barWidthChanged = previousLayer is BarChartLayer && nextLayer is BarChartLayer &&
+        previousLayer.width != nextLayer.width
+    val presentationChanged = previousLayer != nextLayer ||
+        previous.spec.legend.visible != next.spec.legend.visible ||
+        previous.spec.theme.selection != next.spec.theme.selection
+    if (presentationChanged) applyLayerPresentation(trace, nextLayer, next)
+    val xCoordinatesChanged = dataChanged || layerKindChanged || xScaleChanged || areaBaselineChanged
+    val yCoordinatesChanged = dataChanged || layerKindChanged || yScaleChanged || areaBaselineChanged || barBaselineChanged
+    val baseChanged = nextLayer is BarChartLayer && (dataChanged || layerKindChanged || stackContextChanged || barBaselineChanged)
+    val widthChanged = dataChanged || layerKindChanged || barWidthChanged
+    if (xCoordinatesChanged || yCoordinatesChanged || baseChanged || widthChanged) {
+        applyLayerCoordinates(
+            trace,
+            nextLayer,
+            next,
+            dataChanged,
+            xCoordinatesChanged,
+            yCoordinatesChanged,
+            baseChanged,
+            widthChanged,
+            stackBases,
+        )
+    }
 }
 
-private fun applyLayer(trace: Trace, layer: ChartLayer, chart: ResolvedChart): Trace {
+private fun createTrace(layer: ChartLayer, chart: ResolvedChart, stackBases: Map<String, List<Double>>): Trace {
+    val trace = when (layer) {
+        is LineChartLayer, is ScatterChartLayer, is AreaChartLayer -> Scatter()
+        is BarChartLayer -> Bar()
+        is HeatmapChartLayer -> Heatmap()
+    }
+    applyLayerPresentation(trace, layer, chart)
+    applyLayerCoordinates(
+        trace,
+        layer,
+        chart,
+        dataChanged = true,
+        xCoordinatesChanged = true,
+        yCoordinatesChanged = true,
+        baseChanged = true,
+        widthChanged = true,
+        stackBases = stackBases,
+    )
+    return trace
+}
+
+private fun applyLayerPresentation(trace: Trace, layer: ChartLayer, chart: ResolvedChart) {
     trace.name = layer.name ?: layer.id
     trace.showlegend = chart.spec.legend.visible
     trace.visible = if (layer.visible) Visible.`true` else Visible.`false`
-    val xScale = chart.spec.xAxis.scale
-    val yScale = chart.spec.yAxis.scale
     when (layer) {
         is LineChartLayer -> {
             val target = trace as Scatter
-            val data = chart.xy(layer)
             target.mode = ScatterMode.lines
             target.fill = FillType.none
-            target.x.setCoordinates(data, true, xScale)
-            target.y.setCoordinates(data, false, yScale)
             target.line.color.string = layer.style.color.toCss(layer.style.alpha)
             target.line.width = layer.style.strokeWidth.value.toDouble().coerceAtLeast(MIN_PLOTLY_WIDTH)
             target.selected.marker.color.string = chart.spec.theme.selection.toCss()
         }
         is ScatterChartLayer -> {
             val target = trace as Scatter
-            val data = chart.xy(layer)
             target.mode = ScatterMode.markers
             target.fill = FillType.none
-            target.x.setCoordinates(data, true, xScale)
-            target.y.setCoordinates(data, false, yScale)
             target.marker.color.string = layer.style.color.toCss()
             target.marker.size = layer.style.radius.value.toDouble().times(2.0).coerceAtLeast(MIN_PLOTLY_WIDTH)
             target.marker.opacity = layer.style.alpha.toDouble()
@@ -199,16 +260,8 @@ private fun applyLayer(trace: Trace, layer: ChartLayer, chart: ResolvedChart): T
         }
         is AreaChartLayer -> {
             val target = trace as Scatter
-            val data = chart.xy(layer)
-            val points = (0 until data.size).map { index ->
-                space.kscience.maps.charts.ChartPoint(data.xAt(index), data.yAt(index))
-            }
-            val polygon = if (layer.baseline == 0.0 || points.isEmpty()) points else
-                points + points.last().copy(y = layer.baseline) + points.first().copy(y = layer.baseline)
             target.mode = ScatterMode.lines
             target.fill = if (layer.baseline == 0.0) FillType.tozeroy else FillType.toself
-            target.x.setCoordinates(polygon.map { it.x }, xScale)
-            target.y.setCoordinates(polygon.map { it.y }, yScale)
             target.line.color.string = layer.style.line.color.toCss(layer.style.line.alpha)
             target.line.width = layer.style.line.strokeWidth.value.toDouble().coerceAtLeast(MIN_PLOTLY_WIDTH)
             target.fillcolor.string = layer.style.fillColor.toCss(layer.style.fillAlpha)
@@ -216,18 +269,6 @@ private fun applyLayer(trace: Trace, layer: ChartLayer, chart: ResolvedChart): T
         }
         is BarChartLayer -> {
             val target = trace as Bar
-            val data = chart.xy(layer)
-            val points = (0 until data.size).map { index ->
-                space.kscience.maps.charts.ChartPoint(data.xAt(index), data.yAt(index))
-            }
-            target.x.setCoordinates(data, true, xScale)
-            target.y.doubles = DoubleArray(data.size) { index -> data.yAt(index) - layer.baseline }
-            target.base = if (chart.spec.barMode == BarMode.Stack) {
-                stackBases(chart, layer)
-            } else {
-                List(data.size) { layer.baseline }
-            }
-            target.width = layer.width ?: data.suggestedBarWidth
             target.marker.color.string = layer.style.color.toCss()
             target.marker.opacity = layer.style.alpha.toDouble()
             target.marker.line.color.string = layer.style.strokeColor.toCss(
@@ -238,10 +279,6 @@ private fun applyLayer(trace: Trace, layer: ChartLayer, chart: ResolvedChart): T
         }
         is HeatmapChartLayer -> {
             val target = trace as Heatmap
-            val data = chart.grid(layer)
-            target.x.doubles = data.x.toDoubleArray()
-            target.y.doubles = data.y.toDoubleArray()
-            target.z.set(data.z)
             target.colorscale = layer.style.colorScale.map { stop ->
                 listOf(stop.position.asValue(), stop.color.toCss().asValue()).asValue()
             }.asValue()
@@ -249,7 +286,50 @@ private fun applyLayer(trace: Trace, layer: ChartLayer, chart: ResolvedChart): T
             target.showscale = true
         }
     }
-    return trace
+}
+
+private fun applyLayerCoordinates(
+    trace: Trace,
+    layer: ChartLayer,
+    chart: ResolvedChart,
+    dataChanged: Boolean,
+    xCoordinatesChanged: Boolean,
+    yCoordinatesChanged: Boolean,
+    baseChanged: Boolean,
+    widthChanged: Boolean,
+    stackBases: Map<String, List<Double>>,
+) {
+    when (layer) {
+        is LineChartLayer, is ScatterChartLayer -> {
+            val target = trace as Scatter
+            val data = chart.xy(layer)
+            if (xCoordinatesChanged) target.x.setCoordinates(data, x = true, scale = chart.spec.xAxis.scale)
+            if (yCoordinatesChanged) target.y.setCoordinates(data, x = false, scale = chart.spec.yAxis.scale)
+        }
+        is AreaChartLayer -> {
+            val target = trace as Scatter
+            val data = chart.xy(layer)
+            if (xCoordinatesChanged) target.x.setCoordinates(areaCoordinates(data, layer.baseline, x = true), chart.spec.xAxis.scale)
+            if (yCoordinatesChanged) target.y.setCoordinates(areaCoordinates(data, layer.baseline, x = false), chart.spec.yAxis.scale)
+        }
+        is BarChartLayer -> {
+            val target = trace as Bar
+            val data = chart.xy(layer)
+            if (xCoordinatesChanged) target.x.setCoordinates(data, x = true, scale = chart.spec.xAxis.scale)
+            if (yCoordinatesChanged) target.y.doubles = DoubleArray(data.size) { index -> data.yAt(index) - layer.baseline }
+            if (widthChanged) target.width = layer.width ?: data.suggestedBarWidth
+            if (baseChanged) {
+                target.base = if (chart.spec.barMode == BarMode.Stack) stackBases.getValue(layer.id) else List(data.size) { layer.baseline }
+            }
+        }
+        is HeatmapChartLayer -> if (dataChanged) {
+            val target = trace as Heatmap
+            val data = chart.grid(layer)
+            target.x.doubles = data.x.toDoubleArray()
+            target.y.doubles = data.y.toDoubleArray()
+            target.z.set(data.z)
+        }
+    }
 }
 
 private fun ChartLayer.traceType(): TraceType = when (this) {
@@ -272,30 +352,39 @@ private fun stackInputsChanged(previous: ResolvedChart, next: ResolvedChart): Bo
     val newBars = next.spec.layers.filterIsInstance<BarChartLayer>()
     if (oldBars.size != newBars.size) return true
     return oldBars.indices.any { index ->
-        oldBars[index] != newBars[index] || previous.xySnapshot(oldBars[index]) !== next.xySnapshot(newBars[index])
+        val old = oldBars[index]
+        val new = newBars[index]
+        old.id != new.id || old.data != new.data || old.visible != new.visible || old.baseline != new.baseline ||
+            previous.xySnapshot(old) !== next.xySnapshot(new)
     }
 }
 
-private fun stackBases(chart: ResolvedChart, target: BarChartLayer): List<Double> {
+private fun stackBases(chart: ResolvedChart): Map<String, List<Double>> {
+    if (chart.spec.barMode != BarMode.Stack) return emptyMap()
     val positive = mutableMapOf<Double, Double>()
     val negative = mutableMapOf<Double, Double>()
-    for (bar in chart.spec.layers.filterIsInstance<BarChartLayer>().filter { it.visible }) {
+    val bases = mutableMapOf<String, List<Double>>()
+    for (bar in chart.spec.layers.filterIsInstance<BarChartLayer>()) {
         val data = chart.xy(bar)
-        if (bar.id == target.id) {
-            return List(data.size) { index ->
+        bases[bar.id] = if (bar.visible) {
+            List(data.size) { index ->
                 val x = data.xAt(index)
                 val y = data.yAt(index)
                 if (y >= bar.baseline) positive[x] ?: bar.baseline else negative[x] ?: bar.baseline
             }
+        } else {
+            List(data.size) { bar.baseline }
         }
-        for (index in 0 until data.size) {
-            val x = data.xAt(index)
-            val y = data.yAt(index)
-            val sums = if (y >= bar.baseline) positive else negative
-            sums[x] = (sums[x] ?: bar.baseline) + (y - bar.baseline)
+        if (bar.visible) {
+            for (index in 0 until data.size) {
+                val x = data.xAt(index)
+                val y = data.yAt(index)
+                val sums = if (y >= bar.baseline) positive else negative
+                sums[x] = (sums[x] ?: bar.baseline) + (y - bar.baseline)
+            }
         }
     }
-    return List(chart.xy(target).size) { target.baseline }
+    return bases
 }
 
 private fun applyLayout(layout: Layout, spec: ChartSpec) {
@@ -352,16 +441,25 @@ private const val MIN_PLOTLY_WIDTH: Double = 0.000001
 
 private fun TraceValues.setCoordinates(data: XyData, x: Boolean, scale: ChartScale) {
     val values = DoubleArray(data.size) { index -> if (x) data.xAt(index) else data.yAt(index) }
-    when (scale) {
-        is ChartScale.Time -> strings = values.map(Double::toIsoTimestamp)
-        else -> doubles = values
+    setCoordinates(values, scale)
+}
+
+private fun areaCoordinates(data: XyData, baseline: Double, x: Boolean): DoubleArray {
+    val extraPoints = if (baseline == 0.0 || data.size == 0) 0 else 2
+    return DoubleArray(data.size + extraPoints) { index ->
+        when {
+            index < data.size -> if (x) data.xAt(index) else data.yAt(index)
+            x && index == data.size -> data.xAt(data.size - 1)
+            x -> data.xAt(0)
+            else -> baseline
+        }
     }
 }
 
-private fun TraceValues.setCoordinates(values: List<Double>, scale: ChartScale) {
+private fun TraceValues.setCoordinates(values: DoubleArray, scale: ChartScale) {
     when (scale) {
         is ChartScale.Time -> strings = values.map(Double::toIsoTimestamp)
-        else -> doubles = values.toDoubleArray()
+        else -> doubles = values
     }
 }
 

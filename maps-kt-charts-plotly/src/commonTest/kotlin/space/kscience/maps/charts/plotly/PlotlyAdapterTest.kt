@@ -11,8 +11,11 @@ import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import space.kscience.maps.charts.BarMode
 import space.kscience.maps.charts.ChartAxis
+import space.kscience.maps.charts.ChartBarStyle
+import space.kscience.maps.charts.ChartColor
 import space.kscience.maps.charts.ChartDataStore
 import space.kscience.maps.charts.ChartLegend
+import space.kscience.maps.charts.ChartLineStyle
 import space.kscience.maps.charts.ChartRange
 import space.kscience.maps.charts.ChartResolution
 import space.kscience.maps.charts.ChartScale
@@ -23,6 +26,7 @@ import space.kscience.maps.charts.xyData
 import space.kscience.plotly.models.AxisType
 import space.kscience.plotly.models.Bar
 import space.kscience.plotly.models.FillType
+import space.kscience.plotly.models.Heatmap
 import space.kscience.plotly.models.Scatter
 import space.kscience.plotly.models.ScatterMode
 import space.kscience.plotly.models.TraceType
@@ -256,6 +260,7 @@ class PlotlyAdapterTest {
         val binding = store.bindPlotly(this)
         runCurrent()
         val trace = binding.plot.data.single()
+        trace.y.doubles = doubleArrayOf(42.0)
 
         store.replaceSpec(
             chart {
@@ -268,7 +273,91 @@ class PlotlyAdapterTest {
 
         assertSame(trace, binding.plot.data.single())
         assertEquals(listOf("1970-01-01T00:00:00Z", "1970-01-01T00:00:00.001Z"), trace.x.strings.toList())
+        assertEquals(listOf(42.0), trace.y.doubles.toList())
         assertEquals(false, trace.showlegend)
+        binding.close()
+    }
+
+    @Test
+    fun styleOnlyUpdatePreservesCoordinatesAndTraceIdentity() = runTest {
+        val data = ChartDataStore()
+        val key = data.addXy("signal", xyData(listOf(
+            space.kscience.maps.charts.ChartPoint(0.0, 1.0),
+            space.kscience.maps.charts.ChartPoint(1.0, 2.0),
+        )))
+        val store = ChartStore(chart { line("line", key) }, data)
+        val binding = store.bindPlotly(this)
+        runCurrent()
+        val trace = assertIs<Scatter>(binding.plot.data.single())
+        trace.x.doubles = doubleArrayOf(42.0)
+        trace.y.doubles = doubleArrayOf(43.0)
+
+        store.replaceSpec(chart {
+            line("line", key, style = ChartLineStyle(color = ChartColor(0xFFFF0000u)))
+        })
+        runCurrent()
+
+        assertSame(trace, binding.plot.data.single())
+        assertEquals(listOf(42.0), trace.x.doubles.toList())
+        assertEquals(listOf(43.0), trace.y.doubles.toList())
+        binding.close()
+    }
+
+    @Test
+    fun areaCoordinatesPreserveBaselinePolygon() {
+        val data = ChartDataStore()
+        val key = data.addXy("area", xyData(listOf(
+            space.kscience.maps.charts.ChartPoint(1.0, 2.0),
+            space.kscience.maps.charts.ChartPoint(2.0, 3.0),
+        )))
+
+        val trace = assertIs<Scatter>(chart { area("area", key, baseline = 1.0) }.toPlotly(data.snapshot).data.single())
+
+        assertEquals(listOf(1.0, 2.0, 2.0, 1.0), trace.x.doubles.toList())
+        assertEquals(listOf(2.0, 3.0, 1.0, 1.0), trace.y.doubles.toList())
+    }
+
+    @Test
+    fun barWidthOnlyUpdatePreservesCoordinatesAndUpdatesWidth() = runTest {
+        val data = ChartDataStore()
+        val key = data.addXy("bars", xyData(listOf(space.kscience.maps.charts.ChartPoint(1.0, 2.0))))
+        val store = ChartStore(chart { bar("bars", key, width = 0.5) }, data)
+        val binding = store.bindPlotly(this)
+        runCurrent()
+        val trace = assertIs<Bar>(binding.plot.data.single())
+        trace.x.doubles = doubleArrayOf(42.0)
+        trace.y.doubles = doubleArrayOf(43.0)
+
+        store.replaceSpec(chart { bar("bars", key, width = 0.75) })
+        runCurrent()
+
+        assertSame(trace, binding.plot.data.single())
+        assertEquals(0.75, trace.width.toDouble())
+        assertEquals(listOf(42.0), trace.x.doubles.toList())
+        assertEquals(listOf(43.0), trace.y.doubles.toList())
+        binding.close()
+    }
+
+    @Test
+    fun heatmapAxisOnlyUpdatePreservesGridValues() = runTest {
+        val data = ChartDataStore()
+        val key = data.addGrid("grid", gridData(listOf(0.0), listOf(1.0), listOf(listOf(2.0))))
+        val store = ChartStore(chart { heatmap("grid", key) }, data)
+        val binding = store.bindPlotly(this)
+        runCurrent()
+        val trace = assertIs<Heatmap>(binding.plot.data.single())
+        trace.x.doubles = doubleArrayOf(42.0)
+        trace.y.doubles = doubleArrayOf(43.0)
+
+        store.replaceSpec(chart {
+            xAxis = ChartAxis(scale = ChartScale.Time())
+            heatmap("grid", key)
+        })
+        runCurrent()
+
+        assertSame(trace, binding.plot.data.single())
+        assertEquals(listOf(42.0), trace.x.doubles.toList())
+        assertEquals(listOf(43.0), trace.y.doubles.toList())
         binding.close()
     }
 
@@ -285,5 +374,114 @@ class PlotlyAdapterTest {
 
         assertEquals(listOf(0.0), assertIs<Bar>(plot.data[0]).base.map { it.toDouble() })
         assertEquals(listOf(2.0), assertIs<Bar>(plot.data[1]).base.map { it.toDouble() })
+    }
+
+    @Test
+    fun stackBasesUsePreviousLayersOnlyForDuplicateXAndDifferentBaselines() {
+        val data = ChartDataStore()
+        val first = data.addXy("first", xyData(listOf(
+            space.kscience.maps.charts.ChartPoint(1.0, 3.0),
+            space.kscience.maps.charts.ChartPoint(1.0, 4.0),
+            space.kscience.maps.charts.ChartPoint(2.0, -1.0),
+        )))
+        val second = data.addXy("second", xyData(listOf(
+            space.kscience.maps.charts.ChartPoint(1.0, 12.0),
+            space.kscience.maps.charts.ChartPoint(1.0, -2.0),
+            space.kscience.maps.charts.ChartPoint(2.0, -3.0),
+        )))
+
+        val plot = chart {
+            barMode = BarMode.Stack
+            bar("first", first, baseline = 1.0)
+            bar("second", second, baseline = 10.0)
+        }.toPlotly(data.snapshot)
+
+        assertEquals(listOf(1.0, 1.0, 1.0), assertIs<Bar>(plot.data[0]).base.map { it.toDouble() })
+        assertEquals(listOf(6.0, 10.0, -1.0), assertIs<Bar>(plot.data[1]).base.map { it.toDouble() })
+    }
+
+    @Test
+    fun hiddenStackBarUsesOwnBaselineAndDoesNotContribute() {
+        val data = ChartDataStore()
+        val first = data.addXy("first", xyData(listOf(space.kscience.maps.charts.ChartPoint(1.0, 2.0))))
+        val hidden = data.addXy("hidden", xyData(listOf(space.kscience.maps.charts.ChartPoint(1.0, 5.0))))
+        val third = data.addXy("third", xyData(listOf(space.kscience.maps.charts.ChartPoint(1.0, 3.0))))
+
+        val plot = chart {
+            barMode = BarMode.Stack
+            bar("first", first)
+            bar("hidden", hidden, baseline = 7.0, visible = false)
+            bar("third", third)
+        }.toPlotly(data.snapshot)
+
+        assertEquals(listOf(7.0), assertIs<Bar>(plot.data[1]).base.map { it.toDouble() })
+        assertEquals(listOf(2.0), assertIs<Bar>(plot.data[2]).base.map { it.toDouble() })
+    }
+
+    @Test
+    fun hidingStackLayerRecalculatesDependentBasesWithoutRewritingCoordinates() = runTest {
+        val data = ChartDataStore()
+        val first = data.addXy("first", xyData(listOf(space.kscience.maps.charts.ChartPoint(1.0, 2.0))))
+        val second = data.addXy("second", xyData(listOf(space.kscience.maps.charts.ChartPoint(1.0, 3.0))))
+        val store = ChartStore(chart {
+            barMode = BarMode.Stack
+            bar("first", first)
+            bar("second", second)
+            line("line", second)
+        }, data)
+        val binding = store.bindPlotly(this)
+        runCurrent()
+        val secondBar = assertIs<Bar>(binding.plot.data[1])
+        val line = assertIs<Scatter>(binding.plot.data[2])
+        secondBar.x.doubles = doubleArrayOf(42.0)
+        secondBar.y.doubles = doubleArrayOf(43.0)
+        line.x.doubles = doubleArrayOf(44.0)
+        line.y.doubles = doubleArrayOf(45.0)
+
+        store.setLayerVisible("first", false)
+        runCurrent()
+
+        assertSame(secondBar, binding.plot.data[1])
+        assertSame(line, binding.plot.data[2])
+        assertEquals(listOf(42.0), secondBar.x.doubles.toList())
+        assertEquals(listOf(43.0), secondBar.y.doubles.toList())
+        assertEquals(listOf(0.0), secondBar.base.map { it.toDouble() })
+        assertEquals(listOf(44.0), line.x.doubles.toList())
+        assertEquals(listOf(45.0), line.y.doubles.toList())
+
+        store.setLayerVisible("first", true)
+        runCurrent()
+
+        assertEquals(listOf(2.0), secondBar.base.map { it.toDouble() })
+        assertEquals(listOf(42.0), secondBar.x.doubles.toList())
+        assertEquals(listOf(43.0), secondBar.y.doubles.toList())
+        binding.close()
+    }
+
+    @Test
+    fun stackStyleOnlyUpdateDoesNotRewriteBases() = runTest {
+        val data = ChartDataStore()
+        val first = data.addXy("first", xyData(listOf(space.kscience.maps.charts.ChartPoint(1.0, 2.0))))
+        val second = data.addXy("second", xyData(listOf(space.kscience.maps.charts.ChartPoint(1.0, 3.0))))
+        val store = ChartStore(chart {
+            barMode = BarMode.Stack
+            bar("first", first)
+            bar("second", second)
+        }, data)
+        val binding = store.bindPlotly(this)
+        runCurrent()
+        val secondTrace = assertIs<Bar>(binding.plot.data[1])
+        secondTrace.base = listOf(42.0)
+
+        store.replaceSpec(chart {
+            barMode = BarMode.Stack
+            bar("first", first)
+            bar("second", second, style = ChartBarStyle(color = ChartColor(0xFFFF0000u)))
+        })
+        runCurrent()
+
+        assertSame(secondTrace, binding.plot.data[1])
+        assertEquals(listOf(42.0), secondTrace.base.map { it.toDouble() })
+        binding.close()
     }
 }

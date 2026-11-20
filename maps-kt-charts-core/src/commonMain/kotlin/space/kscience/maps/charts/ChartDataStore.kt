@@ -151,13 +151,7 @@ private fun ChartDataTransaction.applyTo(
         val appends = pending.remove(key) ?: return
         val old = requireNotNull(entries[key]) { "Dataset '${key.name}' is not present" }
         val oldData = old.data as? XyData ?: error("Dataset '${key.name}' is not XY data")
-        var limit: Long? = null
-        for (append in appends) {
-            limit = limit?.plus(append.points.size)
-            if (append.maxPoints != null) limit = minOf(limit ?: Long.MAX_VALUE, append.maxPoints.toLong())
-        }
-        val points = if (appends.size == 1) appends.single().points else appends.flatMap { it.points }
-        val retained = ownedCopy(oldData).append(points, limit?.coerceAtMost(Int.MAX_VALUE.toLong())?.toInt())
+        val retained = ownedCopy(oldData).append(appends)
         entries[key] = datasetSnapshot(key, old.generation, revision, retained)
     }
 

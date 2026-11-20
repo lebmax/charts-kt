@@ -33,6 +33,7 @@ internal class OwnedXyData(
     private val pointArray: Array<ChartPoint>,
     private val firstSampleId: Long,
     private val explicitSampleIds: LongArray? = null,
+    private val nextGeneratedSampleId: Long? = initialNextSampleId(firstSampleId, pointArray, explicitSampleIds),
 ) : XyData {
     private data class Metadata(val bounds: ChartBounds?, val sortedByX: Boolean)
 
@@ -76,40 +77,89 @@ internal class OwnedXyData(
         override fun get(index: Int): ChartPoint = pointArray[index]
     }
 
-    fun append(points: List<ChartPoint>, maxPoints: Int?): OwnedXyData {
-        val resultSize = (pointArray.size + points.size).let { total ->
-            if (maxPoints == null) total else minOf(total, maxPoints)
+    fun append(appends: List<AppendOperation>): OwnedXyData {
+        if (appends.isEmpty()) return this
+        var logicalSize = pointArray.size.toLong()
+        var retainedStart = 0L
+        var retainedSize = logicalSize
+        var appendedSize = 0L
+        for (append in appends) {
+            val batchSize = append.points.size.toLong()
+            logicalSize = logicalSize.checkedAdd(batchSize) ?: error("Dataset size is too large")
+            appendedSize = appendedSize.checkedAdd(batchSize) ?: error("Dataset size is too large")
+            retainedSize += batchSize
+            append.maxPoints?.let { limit ->
+                val dropped = (retainedSize - limit.toLong()).coerceAtLeast(0L)
+                retainedStart += dropped
+                retainedSize -= dropped
+            }
         }
+        require(retainedSize <= Int.MAX_VALUE.toLong()) { "Dataset size is too large" }
+        val resultSize = retainedSize.toInt()
         val resultPoints = arrayOfNulls<ChartPoint>(resultSize)
-        val oldCount = minOf(pointArray.size, resultSize - points.size.coerceAtMost(resultSize))
-        val oldStart = pointArray.size - oldCount
-        pointArray.copyInto(resultPoints, destinationOffset = 0, startIndex = oldStart, endIndex = pointArray.size)
-
-        val newCount = resultSize - oldCount
-        val newStart = points.size - newCount
-        val nextId = nextSampleId()
         val resultIds = explicitSampleIds?.let { LongArray(resultSize) }
-        if (resultIds != null) {
-            explicitSampleIds.copyInto(resultIds, destinationOffset = 0, startIndex = oldStart, endIndex = pointArray.size)
+        val nextId = requireNotNull(nextGeneratedSampleId) { "No sample IDs remain" }
+        val lastAssignedSampleId = nextId.checkedAdd(appendedSize - 1L)
+        require(lastAssignedSampleId != null) { "Sample ID range exhausted" }
+        val followingSampleId = lastAssignedSampleId.checkedAdd(1L)
+
+        val oldStart = retainedStart.coerceAtMost(pointArray.size.toLong()).toInt()
+        val oldEnd = minOf(pointArray.size.toLong(), logicalSize).toInt()
+        if (oldStart < oldEnd) {
+            val oldCount = oldEnd - oldStart
+            pointArray.copyInto(resultPoints, destinationOffset = oldStart - retainedStart.toInt(), startIndex = oldStart, endIndex = oldEnd)
+            if (resultIds != null) {
+                explicitSampleIds.copyInto(
+                    resultIds,
+                    destinationOffset = oldStart - retainedStart.toInt(),
+                    startIndex = oldStart,
+                    endIndex = oldEnd,
+                )
+            }
+            check(oldCount <= resultSize)
         }
-        for (index in 0 until newCount) {
-            resultPoints[oldCount + index] = points[newStart + index]
-            resultIds?.set(oldCount + index, nextId + newStart + index)
+        var batchStart = pointArray.size.toLong()
+        for (append in appends) {
+            val batchEnd = batchStart + append.points.size
+            val copyStart = maxOf(retainedStart, batchStart)
+            val copyEnd = minOf(logicalSize, batchEnd)
+            for (globalIndex in copyStart until copyEnd) {
+                val destination = (globalIndex - retainedStart).toInt()
+                val pointIndex = (globalIndex - batchStart).toInt()
+                resultPoints[destination] = append.points[pointIndex]
+                resultIds?.set(destination, nextId + (globalIndex - pointArray.size))
+            }
+            batchStart = batchEnd
         }
-        val retainedFirstId = if (oldCount > 0) sampleIdAt(oldStart) else nextId + newStart
+        val retainedFirstId = if (resultSize == 0) firstSampleId else {
+            if (retainedStart < pointArray.size) sampleIdAt(retainedStart.toInt())
+            else nextId + (retainedStart - pointArray.size)
+        }
         @Suppress("UNCHECKED_CAST")
         val retainedPoints = resultPoints as Array<ChartPoint>
-        return OwnedXyData(retainedPoints, retainedFirstId, resultIds)
-    }
-
-    private fun nextSampleId(): Long {
-        if (size == 0) return firstSampleId
-        if (explicitSampleIds == null) return firstSampleId + size
-        var maximum = explicitSampleIds[0]
-        for (index in 1 until explicitSampleIds.size) maximum = maxOf(maximum, explicitSampleIds[index])
-        return maximum + 1L
+        return OwnedXyData(
+            retainedPoints,
+            retainedFirstId,
+            resultIds,
+            followingSampleId,
+        )
     }
 }
+
+private fun initialNextSampleId(
+    firstSampleId: Long,
+    points: Array<ChartPoint>,
+    explicitSampleIds: LongArray?,
+): Long? = if (explicitSampleIds == null) {
+    firstSampleId.checkedAdd(points.size.toLong())
+} else if (explicitSampleIds.isEmpty()) {
+    0L
+} else {
+    explicitSampleIds.maxOrNull()!!.checkedAdd(1L)
+}
+
+private fun Long.checkedAdd(value: Long): Long? =
+    if ((value > 0L && this > Long.MAX_VALUE - value) || (value < 0L && this < Long.MIN_VALUE - value)) null else this + value
 
 private class OwnedGridData(
     override val x: List<Double>,

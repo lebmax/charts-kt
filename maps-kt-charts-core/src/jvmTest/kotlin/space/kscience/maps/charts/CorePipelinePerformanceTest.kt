@@ -8,7 +8,7 @@ class CorePipelinePerformanceTest {
     @Test
     fun workloads() {
         if (!ChartBenchmark.enabled) return
-        println("CHART_ENV ${benchmarkRuntime()}")
+        println("CHART_ENV ${System.getProperty("java.vm.name")} ${System.getProperty("java.version")} ${System.getProperty("os.name")} ${System.getProperty("os.arch")}")
         for (window in listOf(600, 100_000)) for (batchSize in listOf(1, 100)) for (views in listOf(1, 3)) {
             val data = ChartDataStore()
             val key = data.addXy("signal", xyData(List(window) { ChartPoint(it, sin(it / 12.0)) }))

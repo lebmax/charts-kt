@@ -1,0 +1,25 @@
+{
+  "scenario": "core.update.w100000.b1.v1",
+  "includesWarmup": true,
+  "executionSamples": 106,
+  "allocationSamples": 553,
+  "weightedAllocationClasses": [
+    {
+      "name": "[Lspace/kscience/maps/charts/ChartPoint;",
+      "weight": 4039691440,
+      "percentage": 99.74272273459133
+    },
+    {
+      "name": "java/lang/Long",
+      "weight": 10420016,
+      "percentage": 0.2572772654086683
+    }
+  ],
+  "executionLeaves": [
+    {
+      "name": "space/kscience/maps/charts/OwnedXyData.<init>",
+      "samples": 106
+    }
+  ],
+  "note": "JFR sampled CPU and weighted allocations. Not exact method timings/object counts. Profile timings excluded from paired CSVs."
+}

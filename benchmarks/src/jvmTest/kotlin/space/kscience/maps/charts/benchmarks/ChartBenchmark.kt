@@ -2,6 +2,11 @@ package space.kscience.maps.charts.benchmarks
 
 import java.lang.management.ManagementFactory
 import kotlin.math.abs
+import jdk.jfr.Event
+import jdk.jfr.Name
+
+@Name("charts.Scenario")
+internal class ChartScenarioEvent(@JvmField var scenario: String) : Event()
 
 internal object ChartBenchmark {
     val enabled: Boolean get() = java.lang.Boolean.getBoolean("charts.benchmark")
@@ -16,6 +21,7 @@ internal object ChartBenchmark {
     fun consume(value: Any?) { sink = value }
 
     fun measure(name: String, action: () -> Unit) {
+        val event = if (java.lang.Boolean.getBoolean("charts.profile")) ChartScenarioEvent(name).apply { begin() } else null
         val warmups = mutableListOf<Double>()
         var stable = false
         for (round in 0 until 10) {
@@ -46,5 +52,6 @@ internal object ChartBenchmark {
         val sorted = samples.copyOf(minOf(count, samples.size.toLong()).toInt()).apply { sort() }
         val allocatedPerOperation = if (beforeBytes < 0L || allocated < 0L) -1L else (allocated - beforeBytes) / count
         println("CHART_PERF,$name,$count,${elapsed / count},${sorted[sorted.size / 2]},${sorted[sorted.size * 95 / 100]},$allocatedPerOperation,$gcDelta,$stable")
+        event?.apply { end(); commit() }
     }
 }

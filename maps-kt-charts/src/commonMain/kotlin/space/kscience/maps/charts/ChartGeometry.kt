@@ -36,7 +36,72 @@ private fun ChartRange.inverse(scale: ChartScale): ChartRange = ChartRange(scale
 
 internal data class BarGeometry(val layer: BarChartLayer, val pointIndex: Int, val point: ChartPoint, val baseline: Double, val rect: Rect)
 
-internal fun computeBarGeometry(chart: ResolvedChart, transform: ChartTransform): List<BarGeometry> {
+internal class PreparedChartGeometry(
+    internal val chart: ResolvedChart,
+    internal val transform: ChartTransform,
+) {
+    private data class BarKey(val layerId: String, val sampleId: Long)
+
+    internal val bars: List<BarGeometry> by lazy { prepareBarGeometry(chart, transform) }
+    private val barsByLayer: Map<String, List<BarGeometry>> by lazy { bars.groupBy { it.layer.id } }
+    private val barsByKey: Map<BarKey, BarGeometry> by lazy {
+        bars.associateBy { geometry -> BarKey(geometry.layer.id, chart.xy(geometry.layer).sampleIdAt(geometry.pointIndex)) }
+    }
+    private val heatmaps = mutableMapOf<HeatmapChartLayer, PreparedHeatmapGeometry>()
+
+    internal fun bar(layerId: String, sampleId: Long): BarGeometry? = barsByKey[BarKey(layerId, sampleId)]
+
+    internal fun bars(layerId: String): List<BarGeometry> = barsByLayer[layerId].orEmpty()
+
+    internal fun heatmap(layer: HeatmapChartLayer): PreparedHeatmapGeometry = heatmaps.getOrPut(layer) {
+        PreparedHeatmapGeometry(layer, chart.grid(layer), transform)
+    }
+
+    internal fun visibleHeatmapRows(layer: HeatmapChartLayer): IntRange = heatmap(layer).visibleRows
+
+    internal fun visibleHeatmapColumns(layer: HeatmapChartLayer): IntRange = heatmap(layer).visibleColumns
+
+    internal fun visiblePointIndices(layer: XYChartLayer, radius: Float): IntRange {
+        val data = chart.xy(layer)
+        if (!data.sortedByX) return 0 until data.size
+        val left = transform.toData(Offset(transform.plot.left - radius, transform.plot.center.y)).x
+        val right = transform.toData(Offset(transform.plot.right + radius, transform.plot.center.y)).x
+        return data.indexRange(min(left, right), max(left, right))
+    }
+}
+
+internal class PreparedHeatmapGeometry(
+    internal val layer: HeatmapChartLayer,
+    internal val data: GridData,
+    transform: ChartTransform,
+) {
+    internal val xEdges: List<Double> = heatmapEdges(data.x)
+    internal val yEdges: List<Double> = heatmapEdges(data.y)
+    internal val xScreenEdges: FloatArray = FloatArray(xEdges.size) { index -> transform.toScreenX(xEdges[index]) }
+    internal val yScreenEdges: FloatArray = FloatArray(yEdges.size) { index -> transform.toScreenY(yEdges[index]) }
+    internal val visibleColumns: IntRange = xEdges.visibleCellRange(transform.viewport.x)
+    internal val visibleRows: IntRange = yEdges.visibleCellRange(transform.viewport.y)
+
+    internal fun cellAt(position: Offset): Pair<Int, Int>? {
+        val column = xScreenEdges.cellIndexAscending(position.x)
+        val row = yScreenEdges.cellIndexDescending(position.y)
+        if (row !in data.y.indices || column !in data.x.indices) return null
+        return row to column
+    }
+
+    internal fun rect(row: Int, column: Int): Rect = Rect(
+        xScreenEdges[column],
+        yScreenEdges[row + 1],
+        xScreenEdges[column + 1],
+        yScreenEdges[row],
+    )
+}
+
+internal fun computeBarGeometry(chart: ResolvedChart, transform: ChartTransform): List<BarGeometry> = PreparedChartGeometry(chart, transform).bars
+
+internal fun computeBarGeometry(geometry: PreparedChartGeometry): List<BarGeometry> = geometry.bars
+
+private fun prepareBarGeometry(chart: ResolvedChart, transform: ChartTransform): List<BarGeometry> {
     val layers = chart.spec.layers.filterIsInstance<BarChartLayer>().filter { it.visible }
     if (layers.isEmpty()) return emptyList()
     val positiveStacks = mutableMapOf<Double, Double>()
@@ -47,24 +112,36 @@ internal fun computeBarGeometry(chart: ResolvedChart, transform: ChartTransform)
             val baseWidth = chart.barWidth(layer)
             for (pointIndex in 0 until data.size) {
                 val point = data.points[pointIndex]
-                val values = when (chart.spec.barMode) {
-                    BarMode.Overlay -> listOf(point.x, baseWidth, layer.baseline, point.y)
+                val center: Double
+                val width: Double
+                val baseline: Double
+                val value: Double
+                when (chart.spec.barMode) {
+                    BarMode.Overlay -> {
+                        center = point.x
+                        width = baseWidth
+                        baseline = layer.baseline
+                        value = point.y
+                    }
                     BarMode.Group -> {
-                        val width = baseWidth / layers.size * 0.9
+                        width = baseWidth / layers.size * 0.9
                         val offset = (layerIndex - (layers.size - 1) / 2.0) * (baseWidth / layers.size)
-                        listOf(point.x + offset, width, layer.baseline, point.y)
+                        center = point.x + offset
+                        baseline = layer.baseline
+                        value = point.y
                     }
                     BarMode.Stack -> {
                         val sums = if (point.y >= layer.baseline) positiveStacks else negativeStacks
-                        val baseline = sums[point.x] ?: layer.baseline
-                        val value = baseline + (point.y - layer.baseline)
+                        baseline = sums[point.x] ?: layer.baseline
+                        value = baseline + (point.y - layer.baseline)
                         sums[point.x] = value
-                        listOf(point.x, baseWidth, baseline, value)
+                        center = point.x
+                        width = baseWidth
                     }
                 }
-                val left = transform.toScreenX(values[0] - values[1] / 2.0)
-                val right = transform.toScreenX(values[0] + values[1] / 2.0)
-                add(BarGeometry(layer, pointIndex, point, values[2], Rect(left, transform.toScreenY(max(values[2], values[3])), right, transform.toScreenY(min(values[2], values[3])))))
+                val left = transform.toScreenX(center - width / 2.0)
+                val right = transform.toScreenX(center + width / 2.0)
+                add(BarGeometry(layer, pointIndex, point, baseline, Rect(left, transform.toScreenY(max(baseline, value)), right, transform.toScreenY(min(baseline, value)))))
             }
         }
     }
@@ -73,21 +150,30 @@ internal fun computeBarGeometry(chart: ResolvedChart, transform: ChartTransform)
 internal fun heatmapEdges(values: List<Double>): List<Double> = when (values.size) {
     0 -> emptyList()
     1 -> listOf(values.first() - 0.5, values.first() + 0.5)
-    else -> buildList { add(values.first() - (values[1] - values.first()) / 2.0); values.zipWithNext { a, b -> add((a + b) / 2.0) }; add(values.last() + (values.last() - values[values.lastIndex - 1]) / 2.0) }
+    else -> buildList {
+        add(values.first() - (values[1] - values.first()) / 2.0)
+        for (index in 1 until values.size) add((values[index - 1] + values[index]) / 2.0)
+        add(values.last() + (values.last() - values[values.lastIndex - 1]) / 2.0)
+    }
 }
 
-internal fun hitTest(chart: ResolvedChart, transform: ChartTransform, position: Offset, maximumDistance: Float): ChartHit? {
+internal fun hitTest(chart: ResolvedChart, transform: ChartTransform, position: Offset, maximumDistance: Float): ChartHit? =
+    hitTest(PreparedChartGeometry(chart, transform), position, maximumDistance)
+
+internal fun hitTest(geometry: PreparedChartGeometry, position: Offset, maximumDistance: Float): ChartHit? {
+    val chart = geometry.chart
+    val transform = geometry.transform
     if (!transform.plot.inflate(maximumDistance).contains(position)) return null
-    computeBarGeometry(chart, transform).firstOrNull { it.rect.inflate(2f).contains(position) }?.let { geometry ->
-        val snapshot = chart.xySnapshot(geometry.layer)
-        return ChartHit.Bar(geometry.layer.id, geometry.layer.data, snapshot.generation, snapshot.data.sampleIdAt(geometry.pointIndex))
+    geometry.bars.firstOrNull { it.rect.inflate(2f).contains(position) }?.let { bar ->
+        val snapshot = chart.xySnapshot(bar.layer)
+        return ChartHit.Bar(bar.layer.id, bar.layer.data, snapshot.generation, snapshot.data.sampleIdAt(bar.pointIndex))
     }
     chart.spec.layers.filterIsInstance<HeatmapChartLayer>().filter { it.visible }.forEach { layer ->
-        val data = chart.grid(layer)
-        val xEdges = heatmapEdges(data.x)
-        val yEdges = heatmapEdges(data.y)
-        for (row in data.y.indices) for (column in data.x.indices) if (dataRect(transform, xEdges[column], xEdges[column + 1], yEdges[row], yEdges[row + 1]).contains(position)) {
-            return ChartHit.Cell(layer.id, layer.data, chart.gridSnapshot(layer).generation, row, column)
+        val heatmap = geometry.heatmap(layer)
+        heatmap.cellAt(position)?.let { (row, column) ->
+            if (heatmap.rect(row, column).contains(position)) {
+                return ChartHit.Cell(layer.id, layer.data, chart.gridSnapshot(layer).generation, row, column)
+            }
         }
     }
     var best: ChartHit.Point? = null
@@ -106,16 +192,21 @@ internal fun hitTest(chart: ResolvedChart, transform: ChartTransform, position: 
     return best
 }
 
-internal fun selectHits(chart: ResolvedChart, transform: ChartTransform, rectangle: Rect): Set<ChartHit> = buildSet {
+internal fun selectHits(chart: ResolvedChart, transform: ChartTransform, rectangle: Rect): Set<ChartHit> =
+    selectHits(PreparedChartGeometry(chart, transform), rectangle)
+
+internal fun selectHits(geometry: PreparedChartGeometry, rectangle: Rect): Set<ChartHit> = buildSet {
+    val chart = geometry.chart
+    val transform = geometry.transform
     chart.spec.layers.filterIsInstance<XYChartLayer>().filter { it.visible && it !is BarChartLayer }.forEach { layer ->
         val data = chart.xy(layer)
         val generation = chart.xySnapshot(layer).generation
         for (index in 0 until data.size) if (rectangle.contains(transform.toScreen(data.points[index]))) add(ChartHit.Point(layer.id, layer.data, generation, data.sampleIdAt(index)))
     }
-    computeBarGeometry(chart, transform).forEach { geometry ->
-        if (rectangle.overlaps(geometry.rect)) {
-            val snapshot = chart.xySnapshot(geometry.layer)
-            add(ChartHit.Bar(geometry.layer.id, geometry.layer.data, snapshot.generation, snapshot.data.sampleIdAt(geometry.pointIndex)))
+    geometry.bars.forEach { bar ->
+        if (rectangle.overlaps(bar.rect)) {
+            val snapshot = chart.xySnapshot(bar.layer)
+            add(ChartHit.Bar(bar.layer.id, bar.layer.data, snapshot.generation, snapshot.data.sampleIdAt(bar.pointIndex)))
         }
     }
     chart.spec.layers.filterIsInstance<HeatmapChartLayer>().filter { it.visible }.forEach { layer ->
@@ -130,7 +221,14 @@ private fun candidateIndices(data: XyData, transform: ChartTransform, screenX: F
     if (!data.sortedByX) return 0 until data.size
     val minX = transform.toData(Offset(screenX - maximumDistance, transform.plot.center.y)).x
     val maxX = transform.toData(Offset(screenX + maximumDistance, transform.plot.center.y)).x
-    return data.lowerBound(min(minX, maxX)).coerceAtMost(data.size - 1)..data.upperBound(max(minX, maxX)).coerceAtMost(data.size - 1)
+    return data.indexRange(min(minX, maxX), max(minX, maxX))
+}
+
+private fun XyData.indexRange(minimum: Double, maximum: Double): IntRange {
+    if (size == 0) return IntRange.EMPTY
+    val first = lowerBound(minimum)
+    val endExclusive = upperBound(maximum)
+    return if (first >= endExclusive) IntRange.EMPTY else first until endExclusive
 }
 
 private fun XyData.lowerBound(value: Double): Int {
@@ -150,7 +248,54 @@ private fun XyData.upperBound(value: Double): Int {
         val middle = (low + high) / 2
         if (xAt(middle) <= value) low = middle + 1 else high = middle
     }
-    return (low - 1).coerceAtLeast(0)
+    return low
+}
+
+private fun List<Double>.visibleCellRange(viewport: ChartRange): IntRange {
+    if (size < 2 || viewport.max <= first() || viewport.min >= last()) return IntRange.EMPTY
+    val firstCell = upperBound(viewport.min).minus(1).coerceAtLeast(0)
+    val lastCell = lowerBound(viewport.max).minus(1).coerceAtMost(lastIndex - 1)
+    return if (firstCell > lastCell) IntRange.EMPTY else firstCell..lastCell
+}
+
+private fun List<Double>.lowerBound(value: Double): Int {
+    var low = 0
+    var high = size
+    while (low < high) {
+        val middle = (low + high) / 2
+        if (this[middle] < value) low = middle + 1 else high = middle
+    }
+    return low
+}
+
+private fun List<Double>.upperBound(value: Double): Int {
+    var low = 0
+    var high = size
+    while (low < high) {
+        val middle = (low + high) / 2
+        if (this[middle] <= value) low = middle + 1 else high = middle
+    }
+    return low
+}
+
+private fun FloatArray.cellIndexAscending(value: Float): Int {
+    var low = 0
+    var high = size
+    while (low < high) {
+        val middle = (low + high) / 2
+        if (this[middle] <= value) low = middle + 1 else high = middle
+    }
+    return low - 1
+}
+
+private fun FloatArray.cellIndexDescending(value: Float): Int {
+    var low = 0
+    var high = size
+    while (low < high) {
+        val middle = (low + high) / 2
+        if (this[middle] <= value) high = middle else low = middle + 1
+    }
+    return low - 1
 }
 
 internal fun indexRange(size: Int): List<Int> = object : AbstractList<Int>() {

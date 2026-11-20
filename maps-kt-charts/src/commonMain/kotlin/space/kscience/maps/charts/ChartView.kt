@@ -16,7 +16,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
@@ -36,7 +35,6 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.max
 import kotlin.math.min
@@ -80,8 +78,8 @@ public fun ChartView(
     config: ChartViewConfig = ChartViewConfig(),
     onLayerVisibilityChange: ((layerId: String, visible: Boolean) -> Unit)? = null,
 ) {
-    LaunchedEffect(resolution) { state.update(resolution) }
     val chart = (resolution as? ChartResolution.Valid)?.chart ?: run {
+        LaunchedEffect(resolution) { state.update(resolution) }
         Box(modifier) { BasicText((resolution as ChartResolution.Invalid).errors.joinToString("\n") { it.message }) }
         return
     }
@@ -106,45 +104,91 @@ public fun ChartView(
     val textMeasurer = rememberTextMeasurer(cacheSize = 128)
     val density = LocalDensity.current
     val decimationCache = remember { LineDecimationCache() }
-    val hovered = state.hovered?.takeIf(chart::containsHit)
-    val selection = state.selection.filterTo(linkedSetOf(), chart::containsHit)
-    val tooltipLayout = remember(chart, viewport, hovered, config.tooltip) {
-        hovered?.let { hit ->
-            textMeasurer.measure(
-                config.tooltip(chart, viewport, hit),
-                TextStyle(color = spec.theme.text.composeColor(), fontSize = 12.sp),
-            )
-        }
-    }
-
     BoxWithConstraints(modifier) {
         val canvasSize = with(density) { Size(maxWidth.toPx(), maxHeight.toPx()) }
         if (canvasSize.width <= 1f || canvasSize.height <= 1f) return@BoxWithConstraints
-        val layout = remember(spec, viewport, canvasSize, density) {
+        val layout = remember(spec, viewport, canvasSize, density, textMeasurer) {
             calculateChartLayout(canvasSize, spec, viewport, textMeasurer, density.density)
         }
+        val transform = remember(layout.plot, viewport, spec.xAxis.scale, spec.yAxis.scale) {
+            ChartTransform(layout.plot, viewport, spec.xAxis.scale, spec.yAxis.scale)
+        }
+        val geometry = remember(chart, transform) { PreparedChartGeometry(chart, transform) }
+        val drawing = remember(geometry, config.decimationEnabled) { ChartDrawing(geometry, config.decimationEnabled, decimationCache) }
+        val textLayouts = remember(layout, density, textMeasurer, spec.theme.text) {
+            ChartTextLayouts(textMeasurer, spec.theme.text.composeColor())
+        }
         val currentChart = rememberUpdatedState(chart)
+        val currentGeometry = rememberUpdatedState(geometry)
         val currentLayout = rememberUpdatedState(layout)
-        val currentViewport = rememberUpdatedState(viewport)
         val currentConfig = rememberUpdatedState(config)
         val currentVisibilityHandler = rememberUpdatedState(onLayerVisibilityChange)
 
-        Canvas(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .chartPointerInput(
                     state = state,
+                    geometry = { currentGeometry.value },
                     chart = { currentChart.value },
                     layout = { currentLayout.value },
-                    viewport = { currentViewport.value },
                     config = { currentConfig.value },
                     density = density.density,
                     onLayerVisibilityChange = { currentVisibilityHandler.value },
                 )
         ) {
-            drawChart(chart, state, selection, viewport, layout, config, textMeasurer, decimationCache, hovered, tooltipLayout)
+            ChartCanvas(chart, geometry, drawing, layout, textLayouts, state, viewport, config, textMeasurer)
         }
     }
+}
+
+@Composable
+private fun ChartCanvas(
+    chart: ResolvedChart,
+    geometry: PreparedChartGeometry,
+    drawing: ChartDrawing,
+    layout: ChartLayout,
+    textLayouts: ChartTextLayouts,
+    state: ChartState,
+    viewport: ChartBounds,
+    config: ChartViewConfig,
+    textMeasurer: TextMeasurer,
+) {
+    val hovered = state.hovered?.takeIf(chart::containsHit)
+    val currentSelection = state.selection
+    val selection = remember(chart, currentSelection) {
+        if (currentSelection.all(chart::containsHit)) currentSelection
+        else currentSelection.filterTo(linkedSetOf(), chart::containsHit)
+    }
+    val tooltip = remember(chart, viewport, hovered, config.tooltip, textMeasurer) {
+        hovered?.let {
+            textMeasurer.measure(config.tooltip(chart, viewport, it), TextStyle(color = chart.spec.theme.text.composeColor(), fontSize = 12.sp))
+        }
+    }
+    Canvas(Modifier.fillMaxSize()) {
+        val transform = geometry.transform
+        val spec = chart.spec
+        drawRect(spec.theme.background.composeColor())
+        drawRect(spec.theme.plotBackground.composeColor(), layout.plot.topLeft, layout.plot.size)
+        drawGridAndAxes(spec, layout, transform, textLayouts)
+        clipRect(transform.plot.left, transform.plot.top, transform.plot.right, transform.plot.bottom) {
+            drawLayers(chart, drawing)
+            drawSelection(chart, selection, geometry)
+        }
+        drawLabelsAndLegend(spec, layout, textLayouts)
+        state.selectionRectangle?.let { rectangle ->
+            drawRect(chart.spec.theme.selection.composeColor(), rectangle.topLeft, rectangle.size)
+            drawRect(chart.spec.theme.axis.composeColor(), rectangle.topLeft, rectangle.size, style = Stroke(1.dp.toPx()))
+        }
+        if (hovered != null && tooltip != null) drawTooltip(chart, hovered, transform, tooltip)
+    }
+}
+
+private class ChartTextLayouts(private val measurer: TextMeasurer, private val color: Color) {
+    private val labels = mutableMapOf<String, TextLayoutResult>()
+    private val titles = mutableMapOf<String, TextLayoutResult>()
+    fun label(text: String): TextLayoutResult = labels.getOrPut(text) { measurer.measure(text, TextStyle(color = color, fontSize = 12.sp)) }
+    fun title(text: String): TextLayoutResult = titles.getOrPut(text) { measurer.measure(text, TextStyle(color = color, fontSize = 16.sp)) }
 }
 
 private fun ChartState.applyAutoRange(spec: ChartSpec, bounds: ChartBounds, mode: ChartAutoRange) {
@@ -162,13 +206,8 @@ private fun ChartState.applyAutoRange(spec: ChartSpec, bounds: ChartBounds, mode
             fittedInitially = true
         }
         is ChartAutoRange.FollowLatest -> {
-            val maximum = bounds.x.max
-            val minimum = maximum - mode.window
-            viewport = if (spec.xAxis.scale.contains(minimum)) {
-                ChartBounds(ChartRange(minimum, maximum), bounds.y)
-            } else {
-                bounds
-            }
+            val minimum = bounds.x.max - mode.window
+            viewport = if (spec.xAxis.scale.contains(minimum)) ChartBounds(ChartRange(minimum, bounds.x.max), bounds.y) else bounds
             fittedInitially = true
         }
     }
@@ -176,9 +215,9 @@ private fun ChartState.applyAutoRange(spec: ChartSpec, bounds: ChartBounds, mode
 
 private fun Modifier.chartPointerInput(
     state: ChartState,
+    geometry: () -> PreparedChartGeometry,
     chart: () -> ResolvedChart,
     layout: () -> ChartLayout,
-    viewport: () -> ChartBounds,
     config: () -> ChartViewConfig,
     density: Float,
     onLayerVisibilityChange: () -> ((String, Boolean) -> Unit)?,
@@ -197,9 +236,9 @@ private fun Modifier.chartPointerInput(
             val currentChart = chart()
             val currentSpec = currentChart.spec
             val currentLayout = layout()
-            val currentViewport = viewport()
             val currentConfig = config()
-            val transform = ChartTransform(currentLayout.plot, currentViewport, currentSpec.xAxis.scale, currentSpec.yAxis.scale)
+            val currentGeometry = geometry()
+            val transform = currentGeometry.transform
 
             if (event.type == PointerEventType.Scroll && currentConfig.zoomEnabled && currentLayout.plot.contains(change.position)) {
                 val factor = exp(-change.scrollDelta.y.toDouble() * 0.12).coerceIn(0.2, 5.0)
@@ -253,8 +292,7 @@ private fun Modifier.chartPointerInput(
                         change.consume()
                     } else {
                         state.hovered = hitTest(
-                            currentChart,
-                            transform,
+                            currentGeometry,
                             change.position,
                             currentConfig.hoverDistance.value * density,
                         )
@@ -268,7 +306,7 @@ private fun Modifier.chartPointerInput(
                     if (!dragged && legendItem != null && currentSpec.legend.toggleVisibility) {
                         onLayerVisibilityChange()?.invoke(legendItem.layerId, !legendItem.visible)
                     } else if (state.selectionRectangle != null) {
-                        val selected = selectHits(currentChart, transform, state.selectionRectangle!!)
+                        val selected = selectHits(currentGeometry, state.selectionRectangle!!)
                         state.selection = if (additiveSelection) state.selection + selected else selected
                     } else if (!dragged && currentLayout.plot.contains(releasedAt)) {
                         val isDoubleClick = !additiveSelection && change.uptimeMillis - lastClickTime <= 400 &&
@@ -279,8 +317,7 @@ private fun Modifier.chartPointerInput(
                             state.fittedInitially = true
                         } else if (currentConfig.selectionEnabled) {
                             val hit = hitTest(
-                                currentChart,
-                                transform,
+                                currentGeometry,
                                 releasedAt,
                                 currentConfig.hoverDistance.value * density,
                             )
@@ -396,75 +433,41 @@ internal fun boundedPlotRect(
     return Rect(left, top, right, bottom)
 }
 
-private fun DrawScope.drawChart(
-    chart: ResolvedChart,
-    state: ChartState,
-    selection: Set<ChartHit>,
-    viewport: ChartBounds,
-    layout: ChartLayout,
-    config: ChartViewConfig,
-    textMeasurer: TextMeasurer,
-    decimationCache: LineDecimationCache,
-    hovered: ChartHit?,
-    tooltipLayout: TextLayoutResult?,
-) {
-    val spec = chart.spec
-    val transform = ChartTransform(layout.plot, viewport, spec.xAxis.scale, spec.yAxis.scale)
-    drawRect(spec.theme.background.composeColor())
-    drawRect(spec.theme.plotBackground.composeColor(), layout.plot.topLeft, layout.plot.size)
-    drawGridAndAxes(spec, layout, transform, textMeasurer)
-    clipRect(layout.plot.left, layout.plot.top, layout.plot.right, layout.plot.bottom) {
-        drawLayers(chart, transform, config, decimationCache)
-        drawSelection(chart, selection, transform)
-    }
-    drawLabelsAndLegend(spec, layout, textMeasurer)
-    state.selectionRectangle?.let { rectangle ->
-        drawRect(spec.theme.selection.composeColor(), rectangle.topLeft, rectangle.size)
-        drawRect(spec.theme.axis.composeColor(), rectangle.topLeft, rectangle.size, style = Stroke(1.dp.toPx()))
-    }
-    if (hovered != null && tooltipLayout != null) {
-        drawTooltip(chart, hovered, transform, tooltipLayout)
-    }
-}
-
 private fun DrawScope.drawGridAndAxes(
     spec: ChartSpec,
     layout: ChartLayout,
     transform: ChartTransform,
-    textMeasurer: TextMeasurer,
+    textLayouts: ChartTextLayouts,
 ) {
-    val labelStyle = TextStyle(color = spec.theme.text.composeColor(), fontSize = 12.sp)
     layout.xTicks.forEach { tick ->
         val x = transform.toScreenX(tick.value)
         drawLine(spec.theme.grid.composeColor(), Offset(x, layout.plot.top), Offset(x, layout.plot.bottom), 1.dp.toPx())
-        val measured = textMeasurer.measure(tick.label, labelStyle)
-        drawText(textMeasurer, tick.label, Offset(x - measured.size.width / 2f, layout.plot.bottom + 5.dp.toPx()), labelStyle)
+        val measured = textLayouts.label(tick.label)
+        drawText(measured, topLeft = Offset(x - measured.size.width / 2f, layout.plot.bottom + 5.dp.toPx()))
     }
     layout.yTicks.forEach { tick ->
         val y = transform.toScreenY(tick.value)
         drawLine(spec.theme.grid.composeColor(), Offset(layout.plot.left, y), Offset(layout.plot.right, y), 1.dp.toPx())
-        val measured = textMeasurer.measure(tick.label, labelStyle)
-        drawText(textMeasurer, tick.label, Offset(layout.plot.left - measured.size.width - 7.dp.toPx(), y - measured.size.height / 2f), labelStyle)
+        val measured = textLayouts.label(tick.label)
+        drawText(measured, topLeft = Offset(layout.plot.left - measured.size.width - 7.dp.toPx(), y - measured.size.height / 2f))
     }
     drawLine(spec.theme.axis.composeColor(), layout.plot.bottomLeft, layout.plot.bottomRight, 1.5.dp.toPx())
     drawLine(spec.theme.axis.composeColor(), layout.plot.topLeft, layout.plot.bottomLeft, 1.5.dp.toPx())
 }
 
-private fun DrawScope.drawLabelsAndLegend(spec: ChartSpec, layout: ChartLayout, textMeasurer: TextMeasurer) {
-    val labelStyle = TextStyle(color = spec.theme.text.composeColor(), fontSize = 12.sp)
-    val titleStyle = TextStyle(color = spec.theme.text.composeColor(), fontSize = 16.sp)
+private fun DrawScope.drawLabelsAndLegend(spec: ChartSpec, layout: ChartLayout, textLayouts: ChartTextLayouts) {
     spec.title?.let { title ->
-        val measured = textMeasurer.measure(title, titleStyle)
-        drawText(textMeasurer, title, Offset((size.width - measured.size.width) / 2f, 4.dp.toPx()), titleStyle)
+        val measured = textLayouts.title(title)
+        drawText(measured, topLeft = Offset((size.width - measured.size.width) / 2f, 4.dp.toPx()))
     }
     spec.xAxis.label?.let { label ->
-        val measured = textMeasurer.measure(label, labelStyle)
-        drawText(textMeasurer, label, Offset(layout.plot.center.x - measured.size.width / 2f, size.height - measured.size.height - 3.dp.toPx()), labelStyle)
+        val measured = textLayouts.label(label)
+        drawText(measured, topLeft = Offset(layout.plot.center.x - measured.size.width / 2f, size.height - measured.size.height - 3.dp.toPx()))
     }
     spec.yAxis.label?.let { label ->
-        val measured = textMeasurer.measure(label, labelStyle)
+        val measured = textLayouts.label(label)
         rotate(-90f, Offset(8.dp.toPx(), layout.plot.center.y)) {
-            drawText(textMeasurer, label, Offset(8.dp.toPx() - measured.size.width / 2f, layout.plot.center.y - measured.size.height / 2f), labelStyle)
+            drawText(measured, topLeft = Offset(8.dp.toPx() - measured.size.width / 2f, layout.plot.center.y - measured.size.height / 2f))
         }
     }
     layout.legendItems.forEach { item ->
@@ -477,102 +480,48 @@ private fun DrawScope.drawLabelsAndLegend(spec: ChartSpec, layout: ChartLayout, 
             alpha = alpha,
         )
         drawText(
-            textMeasurer,
-            item.label,
-            Offset(item.rect.left + 25.dp.toPx(), item.rect.top + 2.dp.toPx()),
-            labelStyle.copy(color = spec.theme.text.composeColor().copy(alpha = alpha)),
+            textLayouts.label(item.label),
+            color = spec.theme.text.composeColor().copy(alpha = alpha),
+            topLeft = Offset(item.rect.left + 25.dp.toPx(), item.rect.top + 2.dp.toPx()),
         )
     }
 }
 
 private fun DrawScope.drawLayers(
     chart: ResolvedChart,
-    transform: ChartTransform,
-    config: ChartViewConfig,
-    cache: LineDecimationCache,
+    drawing: ChartDrawing,
 ) {
-    val barGeometry = computeBarGeometry(chart, transform)
+    val geometry = drawing.geometry
+    val transform = geometry.transform
     val spec = chart.spec
-    spec.layers.filter { it.visible }.forEach { layer ->
+    spec.layers.forEach { layer ->
+        if (!layer.visible) return@forEach
         when (layer) {
-            is LineChartLayer -> drawLineLayer(chart, layer, transform, config, cache)
-            is ScatterChartLayer -> drawScatterLayer(chart, layer, transform)
-            is AreaChartLayer -> drawAreaLayer(chart, layer, transform, config, cache)
-            is BarChartLayer -> barGeometry.filter { it.layer.id == layer.id }.forEach(::drawBar)
-            is HeatmapChartLayer -> drawHeatmapLayer(chart, layer, transform)
+            is LineChartLayer -> drawPath(drawing.line(layer), layer.style.color.composeColor(), layer.style.alpha, style = Stroke(layer.style.strokeWidth.value.dp.toPx()))
+            is ScatterChartLayer -> drawScatterLayer(chart, layer, geometry)
+            is AreaChartLayer -> {
+                drawPath(drawing.area(layer), layer.style.fillColor.composeColor(), alpha = layer.style.fillAlpha)
+                drawPath(drawing.line(layer), layer.style.line.color.composeColor(), layer.style.line.alpha, style = Stroke(layer.style.line.strokeWidth.value.dp.toPx()))
+            }
+            is BarChartLayer -> geometry.bars(layer.id).forEach { bar ->
+                if (bar.rect.inflate(layer.style.strokeWidth.value.dp.toPx() / 2f).overlaps(transform.plot)) drawBar(bar)
+            }
+            is HeatmapChartLayer -> drawHeatmapLayer(chart, layer, geometry)
         }
     }
 }
 
-private fun DrawScope.drawLineLayer(
-    chart: ResolvedChart,
-    layer: LineChartLayer,
-    transform: ChartTransform,
-    config: ChartViewConfig,
-    cache: LineDecimationCache,
-) {
-    val points = renderPoints(chart, layer, transform, config, cache)
-    if (points.size < 2) return
+private fun DrawScope.drawScatterLayer(chart: ResolvedChart, layer: ScatterChartLayer, geometry: PreparedChartGeometry) {
     val data = chart.xy(layer)
-    val path = Path().apply {
-        points.forEachIndexed { index, pointIndex ->
-            val offset = transform.toScreen(data.points[pointIndex])
-            if (index == 0) moveTo(offset.x, offset.y) else lineTo(offset.x, offset.y)
+    val transform = geometry.transform
+    val radius = layer.style.radius.value.dp.toPx()
+    val color = layer.style.color.composeColor()
+    for (index in geometry.visiblePointIndices(layer, radius)) {
+        val offset = transform.toScreen(data.points[index])
+        if (offset.y + radius >= transform.plot.top && offset.y - radius <= transform.plot.bottom) {
+            drawCircle(color, radius, offset, layer.style.alpha)
         }
     }
-    drawPath(path, layer.style.color.composeColor(), layer.style.alpha, style = Stroke(layer.style.strokeWidth.value.dp.toPx()))
-}
-
-private fun DrawScope.drawScatterLayer(chart: ResolvedChart, layer: ScatterChartLayer, transform: ChartTransform) {
-    val data = chart.xy(layer)
-    for (index in 0 until data.size) {
-        drawCircle(layer.style.color.composeColor(), layer.style.radius.value.dp.toPx(), transform.toScreen(data.points[index]), layer.style.alpha)
-    }
-}
-
-private fun DrawScope.drawAreaLayer(
-    chart: ResolvedChart,
-    layer: AreaChartLayer,
-    transform: ChartTransform,
-    config: ChartViewConfig,
-    cache: LineDecimationCache,
-) {
-    val points = renderPoints(chart, layer, transform, config, cache)
-    if (points.size < 2) return
-    val data = chart.xy(layer)
-    val path = Path().apply {
-        val first = transform.toScreen(data.points[points.first()])
-        moveTo(first.x, transform.toScreenY(layer.baseline))
-        lineTo(first.x, first.y)
-        for (positionIndex in 1 until points.size) {
-            val pointIndex = points[positionIndex]
-            val offset = transform.toScreen(data.points[pointIndex])
-            lineTo(offset.x, offset.y)
-        }
-        val last = transform.toScreen(data.points[points.last()])
-        lineTo(last.x, transform.toScreenY(layer.baseline))
-        close()
-    }
-    drawPath(path, layer.style.fillColor.composeColor(), alpha = layer.style.fillAlpha)
-    val linePath = Path().apply {
-        points.forEachIndexed { index, pointIndex ->
-            val offset = transform.toScreen(data.points[pointIndex])
-            if (index == 0) moveTo(offset.x, offset.y) else lineTo(offset.x, offset.y)
-        }
-    }
-    drawPath(linePath, layer.style.line.color.composeColor(), layer.style.line.alpha, style = Stroke(layer.style.line.strokeWidth.value.dp.toPx()))
-}
-
-private fun DrawScope.renderPoints(
-    chart: ResolvedChart,
-    layer: XYChartLayer,
-    transform: ChartTransform,
-    config: ChartViewConfig,
-    cache: LineDecimationCache,
-): List<Int> = if (config.decimationEnabled && chart.xy(layer).size > transform.plot.width * 2) {
-    cache.get(chart, layer, transform.viewport.x, chart.spec.xAxis.scale, transform.plot.width.toInt().coerceAtLeast(1))
-} else {
-    indexRange(chart.xy(layer).size)
 }
 
 private fun DrawScope.drawBar(geometry: BarGeometry) {
@@ -592,21 +541,22 @@ private fun DrawScope.drawBar(geometry: BarGeometry) {
     }
 }
 
-private fun DrawScope.drawHeatmapLayer(chart: ResolvedChart, layer: HeatmapChartLayer, transform: ChartTransform) {
+private fun DrawScope.drawHeatmapLayer(chart: ResolvedChart, layer: HeatmapChartLayer, geometry: PreparedChartGeometry) {
     val data = chart.grid(layer)
-    val xEdges = heatmapEdges(data.x)
-    val yEdges = heatmapEdges(data.y)
+    val grid = geometry.heatmap(layer)
+    val xEdges = grid.xScreenEdges
+    val yEdges = grid.yScreenEdges
     val range = data.valueRange
-    data.y.indices.forEach { row ->
-        data.x.indices.forEach { column ->
-            val rect = dataRect(transform, xEdges[column], xEdges[column + 1], yEdges[row], yEdges[row + 1])
+    geometry.visibleHeatmapRows(layer).forEach { row ->
+        geometry.visibleHeatmapColumns(layer).forEach { column ->
             val color = colorForValue(data.z[row][column], range, layer.style.colorScale, layer.style.missingColor)
-            drawRect(color.composeColor(), rect.topLeft, rect.size)
+            drawRect(color.composeColor(), Offset(xEdges[column], yEdges[row + 1]), Size(xEdges[column + 1] - xEdges[column], yEdges[row] - yEdges[row + 1]))
         }
     }
 }
 
-private fun DrawScope.drawSelection(chart: ResolvedChart, selection: Set<ChartHit>, transform: ChartTransform) {
+private fun DrawScope.drawSelection(chart: ResolvedChart, selection: Set<ChartHit>, geometry: PreparedChartGeometry) {
+    val transform = geometry.transform
     val color = chart.spec.theme.axis.composeColor()
     selection.forEach { hit ->
         when (hit) {
@@ -617,17 +567,11 @@ private fun DrawScope.drawSelection(chart: ResolvedChart, selection: Set<ChartHi
                 if (index >= 0) drawCircle(color, 7.dp.toPx(), transform.toScreen(data.points[index]), style = Stroke(2.dp.toPx()))
             }
             is ChartHit.Bar -> {
-                val geometry = computeBarGeometry(chart, transform).firstOrNull {
-                    it.layer.id == hit.layerId && chart.xy(it.layer).sampleIdAt(it.pointIndex) == hit.sampleId
-                }
-                geometry?.let { drawRect(color, it.rect.topLeft, it.rect.size, style = Stroke(2.dp.toPx())) }
+                geometry.bar(hit.layerId, hit.sampleId)?.let { drawRect(color, it.rect.topLeft, it.rect.size, style = Stroke(2.dp.toPx())) }
             }
             is ChartHit.Cell -> {
                 val layer = chart.spec.requireLayer(hit.layerId) as? HeatmapChartLayer ?: return@forEach
-                val data = chart.grid(layer)
-                val xEdges = heatmapEdges(data.x)
-                val yEdges = heatmapEdges(data.y)
-                val rect = dataRect(transform, xEdges[hit.column], xEdges[hit.column + 1], yEdges[hit.row], yEdges[hit.row + 1])
+                val rect = geometry.heatmap(layer).rect(hit.row, hit.column)
                 drawRect(color, rect.topLeft, rect.size, style = Stroke(2.dp.toPx()))
             }
         }

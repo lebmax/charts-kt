@@ -137,10 +137,27 @@ public fun ChartLayer.withVisibility(visible: Boolean): ChartLayer = when (this)
 }
 
 public fun automaticBarWidth(points: List<ChartPoint>): Double {
-    val sorted = points.map { it.x }.distinct().sorted()
-    if (sorted.size < 2) return 0.8
-    val spacing = sorted.zipWithNext { a, b -> b - a }.filter { it > 0.0 }.minOrNull() ?: 1.0
-    return spacing * 0.8
+    if (points.size < 2) return 0.8
+    var sorted = true
+    var previous = points.first().x
+    var spacing = Double.POSITIVE_INFINITY
+    var hasPositiveGap = false
+    for (index in 1 until points.size) {
+        val current = points[index].x
+        if (current < previous) sorted = false
+        val difference = current - previous
+        if (difference > 0.0) {
+            hasPositiveGap = true
+            spacing = minOf(spacing, difference)
+        }
+        previous = current
+    }
+    if (sorted) return if (hasPositiveGap) spacing * 0.8 else 0.8
+
+    val distinctSorted = points.map { it.x }.distinct().sorted()
+    if (distinctSorted.size < 2) return 0.8
+    val fallbackSpacing = distinctSorted.zipWithNext { a, b -> b - a }.minOrNull() ?: 1.0
+    return fallbackSpacing * 0.8
 }
 
 public fun rangeAroundCenters(values: List<Double>): ChartRange {

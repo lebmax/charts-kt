@@ -1,0 +1,54 @@
+{
+  "records": [
+    {
+      "stage": "after",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scenario": "streaming",
+      "frames": 192,
+      "medianCallbackMs": 3.139,
+      "p95CallbackMs": 8.826,
+      "totalCallbackMs": 710.61
+    },
+    {
+      "stage": "after",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scenario": "interaction",
+      "frames": 10,
+      "medianCallbackMs": 1.625,
+      "p95CallbackMs": 36.883,
+      "totalCallbackMs": 57.03
+    },
+    {
+      "stage": "after",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scenario": "streaming",
+      "frames": 192,
+      "medianCallbackMs": 2.57,
+      "p95CallbackMs": 7.486,
+      "totalCallbackMs": 650.277
+    },
+    {
+      "stage": "after",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scenario": "interaction",
+      "frames": 13,
+      "medianCallbackMs": 0.916,
+      "p95CallbackMs": 8.352,
+      "totalCallbackMs": 32.576
+    }
+  ],
+  "errors": [],
+  "note": "Main-thread FireAnimationFrame callback wall duration. Not GPU completion or physical presentation latency. Single browser run; diagnostic only."
+}

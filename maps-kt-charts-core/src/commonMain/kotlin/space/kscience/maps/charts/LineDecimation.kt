@@ -13,7 +13,9 @@ public data class LineDecimationRequest(
 
 public fun decimateLine(points: List<ChartPoint>, request: LineDecimationRequest): List<ChartPoint> {
     if (points.size <= request.maxOutputPoints) return points
-    if (points.zipWithNext().any { (left, right) -> left.x > right.x }) return points
+    for (index in 1 until points.size) {
+        if (points[index - 1].x > points[index].x) return points
+    }
 
     var firstVisible = points.indexOfFirst { it.x >= request.viewportX.min }
     if (firstVisible < 0) firstVisible = points.lastIndex

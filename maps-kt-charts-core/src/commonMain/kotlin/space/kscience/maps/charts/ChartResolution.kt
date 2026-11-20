@@ -67,7 +67,7 @@ public class ResolvedChart internal constructor(
         }
         is HeatmapChartLayer -> grid(layer).let { data ->
             if (data.x.isEmpty() || data.y.isEmpty()) null
-            else ChartBounds(rangeAroundCenters(data.x), rangeAroundCenters(data.y))
+            else ChartBounds(rangeAroundSortedCenters(data.x), rangeAroundSortedCenters(data.y))
         }
     }
 
@@ -98,6 +98,15 @@ public class ResolvedChart internal constructor(
         }
         return if (left.isFinite()) ChartBounds(ChartRange(left, right), ChartRange(bottom, top)) else null
     }
+}
+
+private fun rangeAroundSortedCenters(values: List<Double>): ChartRange {
+    require(values.isNotEmpty()) { "At least one center is required" }
+    if (values.size == 1) return ChartRange(values.first() - 0.5, values.first() + 0.5)
+    return ChartRange(
+        values.first() - (values[1] - values.first()) / 2.0,
+        values.last() + (values.last() - values[values.lastIndex - 1]) / 2.0,
+    )
 }
 
 public fun resolveChart(spec: ChartSpec, snapshot: ChartDataSnapshot): ChartResolution {

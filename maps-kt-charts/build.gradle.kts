@@ -26,4 +26,11 @@ readme {
 kotlin.sourceSets.named("jvmTest") {
     kotlin.srcDir(rootProject.file("benchmarks/src/jvmTest/kotlin"))
 }
+kotlin {
+    sourceSets {
+        val jvmTest by getting {
+            dependencies { implementation(compose.desktop.currentOs) }
+        }
+    }
+}
 apply(from = rootProject.file("gradle/chart-benchmarks.gradle.kts"))

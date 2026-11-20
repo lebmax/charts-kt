@@ -71,7 +71,7 @@ public class ChartState internal constructor(initialViewport: ChartBounds?) {
             fittedInitially = false
         }
         hovered = hovered?.takeIf(resolved::containsHit)
-        selection = selection.filterTo(linkedSetOf(), resolved::containsHit)
+        if (!selection.all(resolved::containsHit)) selection = selection.filterTo(linkedSetOf(), resolved::containsHit)
     }
 }
 
@@ -83,13 +83,13 @@ internal fun ResolvedChart.containsHit(hit: ChartHit): Boolean = when (hit) {
     is ChartHit.Point -> xyHitExists(hit.layerId, hit.data, hit.generation, hit.sampleId)
     is ChartHit.Bar -> xyHitExists(hit.layerId, hit.data, hit.generation, hit.sampleId)
     is ChartHit.Cell -> {
-        val layer = spec.layers.filterIsInstance<HeatmapChartLayer>().firstOrNull { it.id == hit.layerId && it.visible }
+        val layer = spec.layers.firstOrNull { it is HeatmapChartLayer && it.id == hit.layerId && it.visible } as? HeatmapChartLayer
         layer != null && layer.data === hit.data && gridSnapshot(layer).generation == hit.generation && hit.row in grid(layer).y.indices && hit.column in grid(layer).x.indices
     }
 }
 
 private fun ResolvedChart.xyHitExists(layerId: String, key: DatasetKey<XyData>, generation: Long, sampleId: Long): Boolean {
-    val layer = spec.layers.filterIsInstance<XYChartLayer>().firstOrNull { it.id == layerId && it.visible } ?: return false
+    val layer = spec.layers.firstOrNull { it is XYChartLayer && it.id == layerId && it.visible } as? XYChartLayer ?: return false
     if (layer.data !== key) return false
     val snapshot = xySnapshot(layer)
     return snapshot.generation == generation && snapshot.data.indexOfSample(sampleId) >= 0
