@@ -21,15 +21,22 @@ public fun composeChartDataSources(vararg sources: ChartDataSource): ChartDataSo
     composeChartDataSources(sources.asList())
 
 public fun composeChartDataSources(sources: List<ChartDataSource>): ChartDataSource {
+    if (sources.size == 1) return sources.single()
     val unique = linkedMapOf<Any, ChartDataSource>()
+    val providers = mutableMapOf<Any, ChartDataSource>()
     fun add(source: ChartDataSource) {
         if (source is CompositeChartDataSource) {
             source.sources.forEach(::add)
         } else {
-            val identity = source.snapshot.sourceIdentity
-            val previous = unique[identity]
+            val snapshot = source.snapshot
+            val previous = unique[snapshot.sourceIdentity]
             require(previous == null || previous === source) { "Different sources provide the same context owner" }
-            unique[identity] = source
+            snapshot.forEachLeaf { leaf ->
+                val provider = providers[leaf.sourceIdentity]
+                require(provider == null || provider === source) { "Different sources provide the same dataset owner" }
+                providers[leaf.sourceIdentity] = source
+            }
+            unique[snapshot.sourceIdentity] = source
         }
     }
     sources.forEach(::add)

@@ -167,6 +167,31 @@ public final class space/kscience/maps/charts/ChartColorStop {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class space/kscience/maps/charts/ChartComposition {
+	public final fun createController ()Lspace/kscience/maps/charts/ChartController;
+	public final fun getDataSource ()Lspace/kscience/maps/charts/ChartDataSource;
+	public final fun getSpec ()Lspace/kscience/maps/charts/ChartSpec;
+	public final fun layerId (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun layerId (Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
+	public final fun origin (Ljava/lang/String;)Lspace/kscience/maps/charts/ChartLayerOrigin;
+}
+
+public final class space/kscience/maps/charts/ChartCompositionKt {
+	public static final fun composeCharts (Ljava/util/List;Lspace/kscience/maps/charts/ChartAxis;Lspace/kscience/maps/charts/ChartAxis;Lspace/kscience/maps/charts/BarMode;Ljava/lang/String;Lspace/kscience/maps/charts/ChartTheme;Lspace/kscience/maps/charts/ChartLegend;)Lspace/kscience/maps/charts/ChartComposition;
+	public static synthetic fun composeCharts$default (Ljava/util/List;Lspace/kscience/maps/charts/ChartAxis;Lspace/kscience/maps/charts/ChartAxis;Lspace/kscience/maps/charts/BarMode;Ljava/lang/String;Lspace/kscience/maps/charts/ChartTheme;Lspace/kscience/maps/charts/ChartLegend;ILjava/lang/Object;)Lspace/kscience/maps/charts/ChartComposition;
+}
+
+public final class space/kscience/maps/charts/ChartController {
+	public fun <init> (Lspace/kscience/maps/charts/ChartSpec;Lspace/kscience/maps/charts/ChartDataSource;)V
+	public final fun getDataSource ()Lspace/kscience/maps/charts/ChartDataSource;
+	public final fun getResolutions ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getSpec ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun replaceSpec (Lspace/kscience/maps/charts/ChartSpec;)V
+	public final fun resolve ()Lspace/kscience/maps/charts/ChartResolution;
+	public final fun setLayerVisible (Ljava/lang/String;Z)Z
+	public final fun updateSpec (Lkotlin/jvm/functions/Function1;)V
+}
+
 public abstract interface class space/kscience/maps/charts/ChartData {
 }
 
@@ -184,7 +209,17 @@ public final class space/kscience/maps/charts/ChartDataSnapshot {
 	public final fun require (Lspace/kscience/maps/charts/DatasetKey;)Lspace/kscience/maps/charts/DatasetSnapshot;
 }
 
-public final class space/kscience/maps/charts/ChartDataStore {
+public final class space/kscience/maps/charts/ChartDataSnapshotKt {
+	public static final fun composeChartSnapshots (Ljava/util/List;)Lspace/kscience/maps/charts/ChartDataSnapshot;
+	public static final fun composeChartSnapshots ([Lspace/kscience/maps/charts/ChartDataSnapshot;)Lspace/kscience/maps/charts/ChartDataSnapshot;
+}
+
+public abstract interface class space/kscience/maps/charts/ChartDataSource {
+	public abstract fun getSnapshot ()Lspace/kscience/maps/charts/ChartDataSnapshot;
+	public abstract fun getSnapshots ()Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class space/kscience/maps/charts/ChartDataStore : space/kscience/maps/charts/ChartDataSource {
 	public fun <init> ()V
 	public final fun addGrid (Ljava/lang/String;Lspace/kscience/maps/charts/GridData;)Lspace/kscience/maps/charts/DatasetKey;
 	public final fun addXy (Ljava/lang/String;Lspace/kscience/maps/charts/XyData;)Lspace/kscience/maps/charts/DatasetKey;
@@ -194,8 +229,9 @@ public final class space/kscience/maps/charts/ChartDataStore {
 	public static synthetic fun bindBatches$default (Lspace/kscience/maps/charts/ChartDataStore;Lkotlinx/coroutines/CoroutineScope;Lspace/kscience/maps/charts/DatasetKey;Lkotlinx/coroutines/flow/Flow;Ljava/lang/Integer;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
 	public final fun bindPoints (Lkotlinx/coroutines/CoroutineScope;Lspace/kscience/maps/charts/DatasetKey;Lkotlinx/coroutines/flow/Flow;Ljava/lang/Integer;)Lkotlinx/coroutines/Job;
 	public static synthetic fun bindPoints$default (Lspace/kscience/maps/charts/ChartDataStore;Lkotlinx/coroutines/CoroutineScope;Lspace/kscience/maps/charts/DatasetKey;Lkotlinx/coroutines/flow/Flow;Ljava/lang/Integer;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
-	public final fun getSnapshot ()Lspace/kscience/maps/charts/ChartDataSnapshot;
-	public final fun getSnapshots ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getSnapshot ()Lspace/kscience/maps/charts/ChartDataSnapshot;
+	public synthetic fun getSnapshots ()Lkotlinx/coroutines/flow/Flow;
+	public fun getSnapshots ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun remove (Lspace/kscience/maps/charts/DatasetKey;)Z
 	public final fun replace (Lspace/kscience/maps/charts/DatasetKey;Lspace/kscience/maps/charts/ChartData;)Z
 	public final fun update (Lkotlin/jvm/functions/Function1;)Z
@@ -239,6 +275,15 @@ public abstract interface class space/kscience/maps/charts/ChartLayer {
 	public abstract fun getId ()Ljava/lang/String;
 	public abstract fun getName ()Ljava/lang/String;
 	public abstract fun getVisible ()Z
+}
+
+public final class space/kscience/maps/charts/ChartLayerOrigin {
+	public fun <init> (Ljava/util/List;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLocalLayerId ()Ljava/lang/String;
+	public final fun getScopes ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class space/kscience/maps/charts/ChartLayersKt {
@@ -290,6 +335,14 @@ public final class space/kscience/maps/charts/ChartLineStyle {
 	public final fun getStrokeWidth-LxmyUZA ()F
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartPart {
+	public fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/ChartComposition;)V
+	public fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/ChartSpec;Lspace/kscience/maps/charts/ChartDataSource;)V
+	public final fun getScope ()Ljava/lang/String;
+	public final fun getSource ()Lspace/kscience/maps/charts/ChartDataSource;
+	public final fun getSpec ()Lspace/kscience/maps/charts/ChartSpec;
 }
 
 public final class space/kscience/maps/charts/ChartPoint {
@@ -487,6 +540,7 @@ public final class space/kscience/maps/charts/ChartSpecKt {
 
 public final class space/kscience/maps/charts/ChartStore {
 	public fun <init> (Lspace/kscience/maps/charts/ChartSpec;Lspace/kscience/maps/charts/ChartDataStore;)V
+	public final fun getController ()Lspace/kscience/maps/charts/ChartController;
 	public final fun getDataStore ()Lspace/kscience/maps/charts/ChartDataStore;
 	public final fun getResolutions ()Lkotlinx/coroutines/flow/Flow;
 	public final fun getSpec ()Lkotlinx/coroutines/flow/StateFlow;
@@ -539,6 +593,12 @@ public final class space/kscience/maps/charts/ChartTick {
 	public final fun getValue ()D
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/CompositeChartDataSourceKt {
+	public static final fun asChartDataSource (Lspace/kscience/maps/charts/ChartDataSnapshot;)Lspace/kscience/maps/charts/ChartDataSource;
+	public static final fun composeChartDataSources (Ljava/util/List;)Lspace/kscience/maps/charts/ChartDataSource;
+	public static final fun composeChartDataSources ([Lspace/kscience/maps/charts/ChartDataSource;)Lspace/kscience/maps/charts/ChartDataSource;
 }
 
 public final class space/kscience/maps/charts/DatasetKey {

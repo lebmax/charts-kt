@@ -46,14 +46,29 @@ public fun ChartView(
     state: ChartState = rememberChartState(),
     config: ChartViewConfig = ChartViewConfig(),
 ) {
-    val initialResolution = remember(store) { store.resolve() }
-    val resolution: ChartResolution by store.resolutions.collectAsState(initialResolution)
+    ChartView(
+        controller = store.controller,
+        modifier = modifier,
+        state = state,
+        config = config,
+    )
+}
+
+@Composable
+public fun ChartView(
+    controller: ChartController,
+    modifier: Modifier = Modifier.fillMaxSize(),
+    state: ChartState = rememberChartState(),
+    config: ChartViewConfig = ChartViewConfig(),
+) {
+    val initialResolution = remember(controller) { controller.resolve() }
+    val resolution: ChartResolution by controller.resolutions.collectAsState(initialResolution)
     ChartView(
         resolution = resolution,
         modifier = modifier,
         state = state,
         config = config,
-        onLayerVisibilityChange = { layerId, visible -> store.setLayerVisible(layerId, visible) },
+        onLayerVisibilityChange = { layerId, visible -> controller.setLayerVisible(layerId, visible) },
     )
 }
 
@@ -97,7 +112,7 @@ public fun ChartView(
     val spec = chart.spec
     LaunchedEffect(chart) { state.update(ChartResolution.Valid(chart)) }
     val effectiveBounds = chart.effectiveBounds()
-    LaunchedEffect(chart.dataRevision, spec, config.autoRange) {
+    LaunchedEffect(chart.snapshot.sourceIdentity, chart.dataRevision, spec, config.autoRange) {
         state.applyAutoRange(spec, effectiveBounds, config.autoRange)
     }
     val viewport = state.viewport?.takeIf(chart::containsViewport) ?: effectiveBounds

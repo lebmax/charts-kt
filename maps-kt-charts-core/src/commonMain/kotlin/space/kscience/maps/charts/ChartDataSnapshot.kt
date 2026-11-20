@@ -55,6 +55,7 @@ public fun composeChartSnapshots(vararg snapshots: ChartDataSnapshot): ChartData
     composeChartSnapshots(snapshots.asList())
 
 public fun composeChartSnapshots(snapshots: List<ChartDataSnapshot>): ChartDataSnapshot {
+    if (snapshots.size == 1) return snapshots.single()
     val leaves = flattenChartSnapshots(snapshots)
     if (leaves.size == 1) return leaves.single()
     return ChartDataSnapshot(0L, Any(), leaves)

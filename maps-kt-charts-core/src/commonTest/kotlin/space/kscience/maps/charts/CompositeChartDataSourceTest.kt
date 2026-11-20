@@ -109,6 +109,15 @@ class CompositeChartDataSourceTest {
     }
 
     @Test
+    fun overlappingOwnersBehindAFixedCompositeAreRejectedAtConstruction() {
+        val a = ChartDataStore()
+        val b = ChartDataStore()
+        val fixed = composeChartSnapshots(a.snapshot, b.snapshot).asChartDataSource()
+        assertFailsWith<IllegalArgumentException> { composeChartDataSources(fixed, a) }
+        assertSame(fixed, composeChartDataSources(fixed, fixed))
+    }
+
+    @Test
     fun emptyAndIndependentContextsHaveStableSeparateIdentities() {
         val empty = composeChartDataSources()
         assertSame(empty.snapshot, empty.snapshot)

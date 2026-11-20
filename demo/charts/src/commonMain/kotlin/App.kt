@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Tab
 import androidx.compose.material.TabRow
+import androidx.compose.material.Switch
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -70,6 +71,98 @@ fun ChartsDemoApp() {
 
 @Composable
 private fun StreamingChart() {
+    var independent by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxSize()) {
+        TabRow(selectedTabIndex = if (independent) 1 else 0, backgroundColor = Color.White) {
+            Tab(selected = !independent, onClick = { independent = false }, text = { Text("Shared", letterSpacing = 0.sp) })
+            Tab(selected = independent, onClick = { independent = true }, text = { Text("Independent", letterSpacing = 0.sp) })
+        }
+        Box(Modifier.fillMaxWidth().weight(1f)) {
+            if (independent) IndependentCharts() else SharedStreamingChart()
+        }
+    }
+}
+
+@Composable
+private fun IndependentCharts() {
+    var overlay by remember { mutableStateOf(true) }
+    val paused = remember { mutableStateOf(false) }
+    val a = remember { ChartDataStore() }
+    val b = remember { ChartDataStore() }
+    val ka = remember(a) { a.addXy("signal", xyData((0..160).map { ChartPoint(it, 2.0 + sin(it / 12.0)) })) }
+    val kb = remember(b) { b.addXy("signal", xyData((0..160).map { ChartPoint(it, 3.0 + cos(it / 15.0)) })) }
+    val left = remember(a, ka) {
+        ChartStore(chart {
+            title = "Source A"
+            xAxis = ChartAxis(label = "sample")
+            yAxis = ChartAxis(label = "value")
+            line("line", ka, name = "Source A", style = ChartLineStyle(ChartTheme.PLOTLY_BLUE))
+        }, a)
+    }
+    val right = remember(b, kb) {
+        ChartStore(chart {
+            title = "Source B"
+            xAxis = ChartAxis(label = "sample")
+            yAxis = ChartAxis(label = "value")
+            line("line", kb, name = "Source B", style = ChartLineStyle(ChartTheme.PLOTLY_RED))
+        }, b)
+    }
+    val combined = remember(left, right) {
+        composeCharts(
+            parts = listOf(ChartPart("a", left.spec.value, a), ChartPart("b", right.spec.value, b)),
+            xAxis = ChartAxis(label = "sample"),
+            yAxis = ChartAxis(label = "value"),
+            barMode = BarMode.Overlay,
+            title = "Independent signals",
+        ).createController()
+    }
+    LaunchedEffect(a, ka) {
+        a.bindPoints(this, ka, flow {
+            var sample = 161
+            while (true) {
+                delay(75)
+                if (!paused.value) {
+                    emit(ChartPoint(sample, 2.0 + sin(sample / 12.0)))
+                    sample++
+                }
+            }
+        }, maxPoints = 600).join()
+    }
+    LaunchedEffect(b, kb) {
+        b.bindPoints(this, kb, flow {
+            var sample = 161
+            while (true) {
+                delay(110)
+                if (!paused.value) {
+                    emit(ChartPoint(sample, 3.0 + cos(sample / 15.0)))
+                    sample++
+                }
+            }
+        }, maxPoints = 600).join()
+    }
+    val config = ChartViewConfig(autoRange = ChartAutoRange.FollowLatest(180.0))
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().height(48.dp)) {
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                Text("Overlay", Modifier.padding(horizontal = 8.dp), letterSpacing = 0.sp)
+                Switch(checked = overlay, onCheckedChange = { overlay = it })
+            }
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                Text("Pause", Modifier.padding(horizontal = 8.dp), letterSpacing = 0.sp)
+                Switch(checked = paused.value, onCheckedChange = { paused.value = it })
+            }
+        }
+        if (overlay) {
+            ChartView(combined, Modifier.fillMaxWidth().weight(1f), config = config)
+        } else {
+            ChartView(left, Modifier.fillMaxWidth().weight(1f), config = config)
+            ChartView(right, Modifier.fillMaxWidth().weight(1f), config = config)
+        }
+    }
+}
+
+@Composable
+private fun SharedStreamingChart() {
     val data = remember { ChartDataStore() }
     val signal = remember(data) {
         data.addXy("signal", xyData((0..160).map { ChartPoint(it.toDouble(), 2.0 + sin(it / 12.0)) }))

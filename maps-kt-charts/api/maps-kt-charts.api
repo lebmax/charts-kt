@@ -138,6 +138,7 @@ public final class space/kscience/maps/charts/ChartViewConfig {
 }
 
 public final class space/kscience/maps/charts/ChartViewKt {
+	public static final fun ChartView (Lspace/kscience/maps/charts/ChartController;Landroidx/compose/ui/Modifier;Lspace/kscience/maps/charts/ChartState;Lspace/kscience/maps/charts/ChartViewConfig;Landroidx/compose/runtime/Composer;II)V
 	public static final fun ChartView (Lspace/kscience/maps/charts/ChartResolution;Landroidx/compose/ui/Modifier;Lspace/kscience/maps/charts/ChartState;Lspace/kscience/maps/charts/ChartViewConfig;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 	public static final fun ChartView (Lspace/kscience/maps/charts/ChartSpec;Lspace/kscience/maps/charts/ChartDataSnapshot;Landroidx/compose/ui/Modifier;Lspace/kscience/maps/charts/ChartState;Lspace/kscience/maps/charts/ChartViewConfig;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 	public static final fun ChartView (Lspace/kscience/maps/charts/ChartStore;Landroidx/compose/ui/Modifier;Lspace/kscience/maps/charts/ChartState;Lspace/kscience/maps/charts/ChartViewConfig;Landroidx/compose/runtime/Composer;II)V

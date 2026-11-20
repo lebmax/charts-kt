@@ -26,7 +26,7 @@ public fun ChartResolution.requireResolved(): ResolvedChart = when (this) {
     is ChartResolution.Invalid -> throw IllegalArgumentException(errors.joinToString { it.message })
 }
 
-/** All layers in this object read the same immutable registry revision. */
+/** All layers read one fixed context, containing one immutable snapshot per dataset owner. */
 public class ResolvedChart internal constructor(
     public val spec: ChartSpec,
     public val snapshot: ChartDataSnapshot,

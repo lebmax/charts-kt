@@ -14,6 +14,7 @@ import space.kscience.maps.charts.BarChartLayer
 import space.kscience.maps.charts.BarMode
 import space.kscience.maps.charts.ChartAxis
 import space.kscience.maps.charts.ChartColor
+import space.kscience.maps.charts.ChartController
 import space.kscience.maps.charts.ChartData
 import space.kscience.maps.charts.ChartDataSnapshot
 import space.kscience.maps.charts.DatasetSnapshot
@@ -57,12 +58,14 @@ public fun ResolvedChart.toPlotly(): Plot = Plot().also { plot ->
     spec.layers.forEach { layer -> plot.addTrace(createTrace(layer, this, stackBases)) }
 }
 
-/** A stable Plotly model bound to one per-view chart store. */
+/** A stable Plotly model bound to one per-view chart controller. */
 public class PlotlyBinding internal constructor(
-    private val store: ChartStore,
+    private val controller: ChartController,
     scope: CoroutineScope,
 ) {
-    private val mutableStatus = MutableStateFlow<ChartResolution>(store.resolve())
+    internal constructor(store: ChartStore, scope: CoroutineScope) : this(store.controller, scope)
+
+    private val mutableStatus = MutableStateFlow<ChartResolution>(controller.resolve())
     private val mutableAppliedDataRevision = MutableStateFlow<Long?>(null)
     private var lastSpec: ChartSpec? = null
     private var lastChart: ResolvedChart? = null
@@ -82,7 +85,7 @@ public class PlotlyBinding internal constructor(
 
     init {
         reconcile(mutableStatus.value)
-        bindingJob = scope.launch { store.resolutions.collect(::reconcile) }
+        bindingJob = scope.launch { controller.resolutions.collect(::reconcile) }
     }
 
     /** Stops collecting updates while leaving the Plot model usable. */
@@ -166,6 +169,9 @@ public class PlotlyBinding internal constructor(
 
 /** Creates a live Plotly binding for this chart store. */
 public fun ChartStore.bindPlotly(scope: CoroutineScope): PlotlyBinding = PlotlyBinding(this, scope)
+
+/** Creates a live Plotly binding for this chart controller. */
+public fun ChartController.bindPlotly(scope: CoroutineScope): PlotlyBinding = PlotlyBinding(this, scope)
 
 private fun hasStableTopology(previous: ResolvedChart, next: ResolvedChart): Boolean =
     previous.spec.layers.size == next.spec.layers.size && previous.spec.layers.indices.all { index ->

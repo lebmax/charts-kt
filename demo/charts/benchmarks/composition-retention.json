@@ -1,0 +1,7 @@
+{
+  "payloadCollectedForks": 5,
+  "closedBindingsCollectedForks": 5,
+  "cyclesPerFork": 100,
+  "weakObjectsPerFork": 300,
+  "liveSourceFence": true
+}
