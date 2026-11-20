@@ -15,20 +15,58 @@ public class DatasetSnapshot<T : ChartData> internal constructor(
     public val data: T,
 )
 
-public class ChartDataSnapshot internal constructor(
+public class ChartDataSnapshot private constructor(
     public val revision: Long,
+    /** Stable identity of this read context; a composite is not a dataset owner. */
     public val sourceIdentity: Any,
-    private val entries: Map<DatasetKey<*>, DatasetSnapshot<*>>,
+    private val ownedEntries: Map<DatasetKey<*>, DatasetSnapshot<*>>?,
+    private val sources: Map<Any, ChartDataSnapshot>?,
 ) {
-    internal fun entries(): Map<DatasetKey<*>, DatasetSnapshot<*>> = entries
+    internal constructor(revision: Long, sourceIdentity: Any, entries: Map<DatasetKey<*>, DatasetSnapshot<*>>) :
+        this(revision, sourceIdentity, entries, null)
+
+    internal constructor(revision: Long, sourceIdentity: Any, sources: List<ChartDataSnapshot>) :
+        this(revision, sourceIdentity, null, sources.associateBy { it.sourceIdentity })
+
+    internal fun entries(): Map<DatasetKey<*>, DatasetSnapshot<*>> =
+        checkNotNull(ownedEntries) { "A composed snapshot is read-only" }
+
+    internal fun forEachLeaf(action: (ChartDataSnapshot) -> Unit) {
+        if (sources == null) action(this) else sources.values.forEach(action)
+    }
 
     public operator fun <T : ChartData> get(key: DatasetKey<T>): DatasetSnapshot<T>? {
-        if (key.sourceIdentity !== sourceIdentity) return null
-        return entries[key]?.let { checkedDataset(it, key) }
+        if (ownedEntries != null) {
+            if (key.sourceIdentity !== sourceIdentity) return null
+            return ownedEntries[key]?.let { checkedDataset(it, key) }
+        }
+        return sources?.get(key.sourceIdentity)?.get(key)
     }
 
     public fun <T : ChartData> require(key: DatasetKey<T>): DatasetSnapshot<T> =
         get(key) ?: throw NoSuchElementException("Dataset '${key.name}' is not present in this snapshot")
+}
+
+/** Combines immutable registries without importing datasets or changing their keys. */
+public fun composeChartSnapshots(vararg snapshots: ChartDataSnapshot): ChartDataSnapshot =
+    composeChartSnapshots(snapshots.asList())
+
+public fun composeChartSnapshots(snapshots: List<ChartDataSnapshot>): ChartDataSnapshot {
+    val leaves = flattenChartSnapshots(snapshots)
+    if (leaves.size == 1) return leaves.single()
+    return ChartDataSnapshot(0L, Any(), leaves)
+}
+
+internal fun flattenChartSnapshots(snapshots: List<ChartDataSnapshot>): List<ChartDataSnapshot> {
+    val leaves = linkedMapOf<Any, ChartDataSnapshot>()
+    snapshots.forEach { snapshot ->
+        snapshot.forEachLeaf { leaf ->
+            val previous = leaves[leaf.sourceIdentity]
+            require(previous == null || previous === leaf) { "Conflicting snapshots for the same dataset owner" }
+            leaves[leaf.sourceIdentity] = leaf
+        }
+    }
+    return leaves.values.toList()
 }
 
 @Suppress("UNCHECKED_CAST")

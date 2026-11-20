@@ -9,15 +9,15 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 
-public class ChartDataStore {
+public class ChartDataStore : ChartDataSource {
     private val sourceIdentity: Any = Any()
     private val mutableSnapshots = MutableStateFlow(
         ChartDataSnapshot(0L, sourceIdentity, emptyMap()),
     )
     private val exposedSnapshots: StateFlow<ChartDataSnapshot> = mutableSnapshots.asStateFlow()
 
-    public val snapshots: StateFlow<ChartDataSnapshot> get() = exposedSnapshots
-    public val snapshot: ChartDataSnapshot get() = mutableSnapshots.value
+    override val snapshots: StateFlow<ChartDataSnapshot> get() = exposedSnapshots
+    override val snapshot: ChartDataSnapshot get() = mutableSnapshots.value
 
     public fun addXy(name: String, data: XyData): DatasetKey<XyData> =
         DatasetKey<XyData>(sourceIdentity, name, DatasetKind.XY).also { key ->
