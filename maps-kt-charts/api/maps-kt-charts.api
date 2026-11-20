@@ -1,0 +1,146 @@
+public abstract interface class space/kscience/maps/charts/ChartAutoRange {
+}
+
+public final class space/kscience/maps/charts/ChartAutoRange$Always : space/kscience/maps/charts/ChartAutoRange {
+	public static final field $stable I
+	public static final field INSTANCE Lspace/kscience/maps/charts/ChartAutoRange$Always;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartAutoRange$FollowLatest : space/kscience/maps/charts/ChartAutoRange {
+	public static final field $stable I
+	public fun <init> (D)V
+	public final fun component1 ()D
+	public final fun copy (D)Lspace/kscience/maps/charts/ChartAutoRange$FollowLatest;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/ChartAutoRange$FollowLatest;DILjava/lang/Object;)Lspace/kscience/maps/charts/ChartAutoRange$FollowLatest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getWindow ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartAutoRange$Initial : space/kscience/maps/charts/ChartAutoRange {
+	public static final field $stable I
+	public static final field INSTANCE Lspace/kscience/maps/charts/ChartAutoRange$Initial;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartAutoRange$None : space/kscience/maps/charts/ChartAutoRange {
+	public static final field $stable I
+	public static final field INSTANCE Lspace/kscience/maps/charts/ChartAutoRange$None;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class space/kscience/maps/charts/ChartHit {
+	public abstract fun getLayerId ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartHit$Bar : space/kscience/maps/charts/ChartHit {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;JJ)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lspace/kscience/maps/charts/DatasetKey;
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun copy (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;JJ)Lspace/kscience/maps/charts/ChartHit$Bar;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/ChartHit$Bar;Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;JJILjava/lang/Object;)Lspace/kscience/maps/charts/ChartHit$Bar;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Lspace/kscience/maps/charts/DatasetKey;
+	public final fun getGeneration ()J
+	public fun getLayerId ()Ljava/lang/String;
+	public final fun getSampleId ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartHit$Cell : space/kscience/maps/charts/ChartHit {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;JII)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lspace/kscience/maps/charts/DatasetKey;
+	public final fun component3 ()J
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun copy (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;JII)Lspace/kscience/maps/charts/ChartHit$Cell;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/ChartHit$Cell;Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;JIIILjava/lang/Object;)Lspace/kscience/maps/charts/ChartHit$Cell;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColumn ()I
+	public final fun getData ()Lspace/kscience/maps/charts/DatasetKey;
+	public final fun getGeneration ()J
+	public fun getLayerId ()Ljava/lang/String;
+	public final fun getRow ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartHit$Point : space/kscience/maps/charts/ChartHit {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;JJ)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lspace/kscience/maps/charts/DatasetKey;
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun copy (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;JJ)Lspace/kscience/maps/charts/ChartHit$Point;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/ChartHit$Point;Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;JJILjava/lang/Object;)Lspace/kscience/maps/charts/ChartHit$Point;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Lspace/kscience/maps/charts/DatasetKey;
+	public final fun getGeneration ()J
+	public fun getLayerId ()Ljava/lang/String;
+	public final fun getSampleId ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartState {
+	public static final field $stable I
+	public final fun clearSelection ()V
+	public final fun getHovered ()Lspace/kscience/maps/charts/ChartHit;
+	public final fun getSelection ()Ljava/util/Set;
+	public final fun getValidationErrors ()Ljava/util/List;
+	public final fun getViewport ()Lspace/kscience/maps/charts/ChartBounds;
+	public final fun resetView ()V
+}
+
+public final class space/kscience/maps/charts/ChartStateKt {
+	public static final fun defaultChartTooltip (Lspace/kscience/maps/charts/ResolvedChart;Lspace/kscience/maps/charts/ChartBounds;Lspace/kscience/maps/charts/ChartHit;)Ljava/lang/String;
+	public static final fun rememberChartState (Lspace/kscience/maps/charts/ChartBounds;Landroidx/compose/runtime/Composer;II)Lspace/kscience/maps/charts/ChartState;
+}
+
+public final class space/kscience/maps/charts/ChartViewConfig {
+	public static final field $stable I
+	public synthetic fun <init> (Lspace/kscience/maps/charts/ChartAutoRange;ZZZZFLkotlin/jvm/functions/Function3;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lspace/kscience/maps/charts/ChartAutoRange;ZZZZFLkotlin/jvm/functions/Function3;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lspace/kscience/maps/charts/ChartAutoRange;
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6-LxmyUZA ()F
+	public final fun component7 ()Lkotlin/jvm/functions/Function3;
+	public final fun copy-R_LgAeU (Lspace/kscience/maps/charts/ChartAutoRange;ZZZZFLkotlin/jvm/functions/Function3;)Lspace/kscience/maps/charts/ChartViewConfig;
+	public static synthetic fun copy-R_LgAeU$default (Lspace/kscience/maps/charts/ChartViewConfig;Lspace/kscience/maps/charts/ChartAutoRange;ZZZZFLkotlin/jvm/functions/Function3;ILjava/lang/Object;)Lspace/kscience/maps/charts/ChartViewConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAutoRange ()Lspace/kscience/maps/charts/ChartAutoRange;
+	public final fun getDecimationEnabled ()Z
+	public final fun getHoverDistance-LxmyUZA ()F
+	public final fun getPanEnabled ()Z
+	public final fun getSelectionEnabled ()Z
+	public final fun getTooltip ()Lkotlin/jvm/functions/Function3;
+	public final fun getZoomEnabled ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartViewKt {
+	public static final fun ChartView (Lspace/kscience/maps/charts/ChartResolution;Landroidx/compose/ui/Modifier;Lspace/kscience/maps/charts/ChartState;Lspace/kscience/maps/charts/ChartViewConfig;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ChartView (Lspace/kscience/maps/charts/ChartSpec;Lspace/kscience/maps/charts/ChartDataSnapshot;Landroidx/compose/ui/Modifier;Lspace/kscience/maps/charts/ChartState;Lspace/kscience/maps/charts/ChartViewConfig;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ChartView (Lspace/kscience/maps/charts/ChartStore;Landroidx/compose/ui/Modifier;Lspace/kscience/maps/charts/ChartState;Lspace/kscience/maps/charts/ChartViewConfig;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ChartView (Lspace/kscience/maps/charts/ResolvedChart;Landroidx/compose/ui/Modifier;Lspace/kscience/maps/charts/ChartState;Lspace/kscience/maps/charts/ChartViewConfig;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+

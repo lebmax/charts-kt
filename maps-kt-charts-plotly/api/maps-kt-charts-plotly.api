@@ -1,0 +1,14 @@
+public final class space/kscience/maps/charts/plotly/PlotlyAdapterKt {
+	public static final fun bindPlotly (Lspace/kscience/maps/charts/ChartStore;Lkotlinx/coroutines/CoroutineScope;)Lspace/kscience/maps/charts/plotly/PlotlyBinding;
+	public static final fun toPlotly (Lspace/kscience/maps/charts/ChartSpec;Lspace/kscience/maps/charts/ChartDataSnapshot;)Lspace/kscience/plotly/Plot;
+	public static final fun toPlotly (Lspace/kscience/maps/charts/ResolvedChart;)Lspace/kscience/plotly/Plot;
+}
+
+public final class space/kscience/maps/charts/plotly/PlotlyBinding {
+	public final fun close ()V
+	public final fun getAppliedDataRevision ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getJob ()Lkotlinx/coroutines/Job;
+	public final fun getPlot ()Lspace/kscience/plotly/Plot;
+	public final fun getStatus ()Lkotlinx/coroutines/flow/StateFlow;
+}
+

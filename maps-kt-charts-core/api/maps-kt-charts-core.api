@@ -1,0 +1,676 @@
+public final class space/kscience/maps/charts/AreaChartLayer : space/kscience/maps/charts/XYChartLayer {
+	public fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;DLspace/kscience/maps/charts/ChartAreaStyle;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;DLspace/kscience/maps/charts/ChartAreaStyle;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lspace/kscience/maps/charts/DatasetKey;
+	public final fun component3 ()D
+	public final fun component4 ()Lspace/kscience/maps/charts/ChartAreaStyle;
+	public final fun component5 ()Z
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;DLspace/kscience/maps/charts/ChartAreaStyle;ZLjava/lang/String;)Lspace/kscience/maps/charts/AreaChartLayer;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/AreaChartLayer;Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;DLspace/kscience/maps/charts/ChartAreaStyle;ZLjava/lang/String;ILjava/lang/Object;)Lspace/kscience/maps/charts/AreaChartLayer;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBaseline ()D
+	public fun getData ()Lspace/kscience/maps/charts/DatasetKey;
+	public fun getId ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public final fun getStyle ()Lspace/kscience/maps/charts/ChartAreaStyle;
+	public fun getVisible ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/BarChartLayer : space/kscience/maps/charts/XYChartLayer {
+	public fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;DLjava/lang/Double;Lspace/kscience/maps/charts/ChartBarStyle;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;DLjava/lang/Double;Lspace/kscience/maps/charts/ChartBarStyle;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lspace/kscience/maps/charts/DatasetKey;
+	public final fun component3 ()D
+	public final fun component4 ()Ljava/lang/Double;
+	public final fun component5 ()Lspace/kscience/maps/charts/ChartBarStyle;
+	public final fun component6 ()Z
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;DLjava/lang/Double;Lspace/kscience/maps/charts/ChartBarStyle;ZLjava/lang/String;)Lspace/kscience/maps/charts/BarChartLayer;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/BarChartLayer;Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;DLjava/lang/Double;Lspace/kscience/maps/charts/ChartBarStyle;ZLjava/lang/String;ILjava/lang/Object;)Lspace/kscience/maps/charts/BarChartLayer;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBaseline ()D
+	public fun getData ()Lspace/kscience/maps/charts/DatasetKey;
+	public fun getId ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public final fun getStyle ()Lspace/kscience/maps/charts/ChartBarStyle;
+	public fun getVisible ()Z
+	public final fun getWidth ()Ljava/lang/Double;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/BarMode : java/lang/Enum {
+	public static final field Group Lspace/kscience/maps/charts/BarMode;
+	public static final field Overlay Lspace/kscience/maps/charts/BarMode;
+	public static final field Stack Lspace/kscience/maps/charts/BarMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lspace/kscience/maps/charts/BarMode;
+	public static fun values ()[Lspace/kscience/maps/charts/BarMode;
+}
+
+public final class space/kscience/maps/charts/ChartAreaStyle {
+	public synthetic fun <init> (Lspace/kscience/maps/charts/ChartLineStyle;IFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lspace/kscience/maps/charts/ChartLineStyle;IFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lspace/kscience/maps/charts/ChartLineStyle;
+	public final fun component2-WEISFNw ()I
+	public final fun component3 ()F
+	public final fun copy-ZoLcw2o (Lspace/kscience/maps/charts/ChartLineStyle;IF)Lspace/kscience/maps/charts/ChartAreaStyle;
+	public static synthetic fun copy-ZoLcw2o$default (Lspace/kscience/maps/charts/ChartAreaStyle;Lspace/kscience/maps/charts/ChartLineStyle;IFILjava/lang/Object;)Lspace/kscience/maps/charts/ChartAreaStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFillAlpha ()F
+	public final fun getFillColor-WEISFNw ()I
+	public final fun getLine ()Lspace/kscience/maps/charts/ChartLineStyle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartAxis {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/ChartRange;ILspace/kscience/maps/charts/ChartScale;)V
+	public synthetic fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/ChartRange;ILspace/kscience/maps/charts/ChartScale;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lspace/kscience/maps/charts/ChartRange;
+	public final fun component3 ()I
+	public final fun component4 ()Lspace/kscience/maps/charts/ChartScale;
+	public final fun copy (Ljava/lang/String;Lspace/kscience/maps/charts/ChartRange;ILspace/kscience/maps/charts/ChartScale;)Lspace/kscience/maps/charts/ChartAxis;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/ChartAxis;Ljava/lang/String;Lspace/kscience/maps/charts/ChartRange;ILspace/kscience/maps/charts/ChartScale;ILjava/lang/Object;)Lspace/kscience/maps/charts/ChartAxis;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getRange ()Lspace/kscience/maps/charts/ChartRange;
+	public final fun getScale ()Lspace/kscience/maps/charts/ChartScale;
+	public final fun getTickCount ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartBarStyle {
+	public synthetic fun <init> (IIFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (IIFFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-WEISFNw ()I
+	public final fun component2-WEISFNw ()I
+	public final fun component3-LxmyUZA ()F
+	public final fun component4 ()F
+	public final fun copy-Gpej6_M (IIFF)Lspace/kscience/maps/charts/ChartBarStyle;
+	public static synthetic fun copy-Gpej6_M$default (Lspace/kscience/maps/charts/ChartBarStyle;IIFFILjava/lang/Object;)Lspace/kscience/maps/charts/ChartBarStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlpha ()F
+	public final fun getColor-WEISFNw ()I
+	public final fun getStrokeColor-WEISFNw ()I
+	public final fun getStrokeWidth-LxmyUZA ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartBounds {
+	public static final field Companion Lspace/kscience/maps/charts/ChartBounds$Companion;
+	public fun <init> (Lspace/kscience/maps/charts/ChartRange;Lspace/kscience/maps/charts/ChartRange;)V
+	public final fun component1 ()Lspace/kscience/maps/charts/ChartRange;
+	public final fun component2 ()Lspace/kscience/maps/charts/ChartRange;
+	public final fun copy (Lspace/kscience/maps/charts/ChartRange;Lspace/kscience/maps/charts/ChartRange;)Lspace/kscience/maps/charts/ChartBounds;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/ChartBounds;Lspace/kscience/maps/charts/ChartRange;Lspace/kscience/maps/charts/ChartRange;ILjava/lang/Object;)Lspace/kscience/maps/charts/ChartBounds;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getX ()Lspace/kscience/maps/charts/ChartRange;
+	public final fun getY ()Lspace/kscience/maps/charts/ChartRange;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartBounds$Companion {
+	public final fun from (Ljava/lang/Iterable;)Lspace/kscience/maps/charts/ChartBounds;
+	public final fun getDEFAULT ()Lspace/kscience/maps/charts/ChartBounds;
+	public final fun wrap (Ljava/lang/Iterable;)Lspace/kscience/maps/charts/ChartBounds;
+}
+
+public final class space/kscience/maps/charts/ChartColor {
+	public static final field Companion Lspace/kscience/maps/charts/ChartColor$Companion;
+	public static final synthetic fun box-impl (I)Lspace/kscience/maps/charts/ChartColor;
+	public static fun constructor-impl (I)I
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (ILjava/lang/Object;)Z
+	public static final fun equals-impl0 (II)Z
+	public static final fun getAlpha-impl (I)I
+	public final fun getArgb-pVg5ArA ()I
+	public static final fun getBlue-impl (I)I
+	public static final fun getGreen-impl (I)I
+	public static final fun getRed-impl (I)I
+	public fun hashCode ()I
+	public static fun hashCode-impl (I)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (I)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()I
+	public static final fun withAlpha-tkbIL0w (IF)I
+}
+
+public final class space/kscience/maps/charts/ChartColor$Companion {
+	public final fun argb-eTTvUzQ (IIII)I
+	public final fun getBlack-WEISFNw ()I
+	public final fun getTransparent-WEISFNw ()I
+	public final fun getWhite-WEISFNw ()I
+	public final fun rgb-0KGDe7k (III)I
+}
+
+public final class space/kscience/maps/charts/ChartColorStop {
+	public synthetic fun <init> (DILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()D
+	public final fun component2-WEISFNw ()I
+	public final fun copy-7RtIAdc (DI)Lspace/kscience/maps/charts/ChartColorStop;
+	public static synthetic fun copy-7RtIAdc$default (Lspace/kscience/maps/charts/ChartColorStop;DIILjava/lang/Object;)Lspace/kscience/maps/charts/ChartColorStop;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor-WEISFNw ()I
+	public final fun getPosition ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class space/kscience/maps/charts/ChartData {
+}
+
+public final class space/kscience/maps/charts/ChartDataKt {
+	public static final fun gridData (Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lspace/kscience/maps/charts/GridData;
+	public static final fun xyData (Ljava/lang/Iterable;)Lspace/kscience/maps/charts/XyData;
+	public static final fun xyData (Ljava/lang/Iterable;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lspace/kscience/maps/charts/XyData;
+	public static final fun xyData ([D[D)Lspace/kscience/maps/charts/XyData;
+}
+
+public final class space/kscience/maps/charts/ChartDataSnapshot {
+	public final fun get (Lspace/kscience/maps/charts/DatasetKey;)Lspace/kscience/maps/charts/DatasetSnapshot;
+	public final fun getRevision ()J
+	public final fun getSourceIdentity ()Ljava/lang/Object;
+	public final fun require (Lspace/kscience/maps/charts/DatasetKey;)Lspace/kscience/maps/charts/DatasetSnapshot;
+}
+
+public final class space/kscience/maps/charts/ChartDataStore {
+	public fun <init> ()V
+	public final fun addGrid (Ljava/lang/String;Lspace/kscience/maps/charts/GridData;)Lspace/kscience/maps/charts/DatasetKey;
+	public final fun addXy (Ljava/lang/String;Lspace/kscience/maps/charts/XyData;)Lspace/kscience/maps/charts/DatasetKey;
+	public final fun append (Lspace/kscience/maps/charts/DatasetKey;Ljava/util/List;Ljava/lang/Integer;)Z
+	public static synthetic fun append$default (Lspace/kscience/maps/charts/ChartDataStore;Lspace/kscience/maps/charts/DatasetKey;Ljava/util/List;Ljava/lang/Integer;ILjava/lang/Object;)Z
+	public final fun bindBatches (Lkotlinx/coroutines/CoroutineScope;Lspace/kscience/maps/charts/DatasetKey;Lkotlinx/coroutines/flow/Flow;Ljava/lang/Integer;)Lkotlinx/coroutines/Job;
+	public static synthetic fun bindBatches$default (Lspace/kscience/maps/charts/ChartDataStore;Lkotlinx/coroutines/CoroutineScope;Lspace/kscience/maps/charts/DatasetKey;Lkotlinx/coroutines/flow/Flow;Ljava/lang/Integer;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+	public final fun bindPoints (Lkotlinx/coroutines/CoroutineScope;Lspace/kscience/maps/charts/DatasetKey;Lkotlinx/coroutines/flow/Flow;Ljava/lang/Integer;)Lkotlinx/coroutines/Job;
+	public static synthetic fun bindPoints$default (Lspace/kscience/maps/charts/ChartDataStore;Lkotlinx/coroutines/CoroutineScope;Lspace/kscience/maps/charts/DatasetKey;Lkotlinx/coroutines/flow/Flow;Ljava/lang/Integer;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+	public final fun getSnapshot ()Lspace/kscience/maps/charts/ChartDataSnapshot;
+	public final fun getSnapshots ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun remove (Lspace/kscience/maps/charts/DatasetKey;)Z
+	public final fun replace (Lspace/kscience/maps/charts/DatasetKey;Lspace/kscience/maps/charts/ChartData;)Z
+	public final fun update (Lkotlin/jvm/functions/Function1;)Z
+}
+
+public final class space/kscience/maps/charts/ChartDataTransaction {
+	public final fun append (Lspace/kscience/maps/charts/DatasetKey;Ljava/util/List;Ljava/lang/Integer;)V
+	public static synthetic fun append$default (Lspace/kscience/maps/charts/ChartDataTransaction;Lspace/kscience/maps/charts/DatasetKey;Ljava/util/List;Ljava/lang/Integer;ILjava/lang/Object;)V
+	public final fun remove (Lspace/kscience/maps/charts/DatasetKey;)V
+	public final fun replace (Lspace/kscience/maps/charts/DatasetKey;Lspace/kscience/maps/charts/ChartData;)V
+}
+
+public final class space/kscience/maps/charts/ChartDiagnostic {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lspace/kscience/maps/charts/ChartDiagnostic;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/ChartDiagnostic;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lspace/kscience/maps/charts/ChartDiagnostic;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLayerId ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartHeatmapStyle {
+	public synthetic fun <init> (Ljava/util/List;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2-WEISFNw ()I
+	public final fun copy-7RtIAdc (Ljava/util/List;I)Lspace/kscience/maps/charts/ChartHeatmapStyle;
+	public static synthetic fun copy-7RtIAdc$default (Lspace/kscience/maps/charts/ChartHeatmapStyle;Ljava/util/List;IILjava/lang/Object;)Lspace/kscience/maps/charts/ChartHeatmapStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColorScale ()Ljava/util/List;
+	public final fun getMissingColor-WEISFNw ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class space/kscience/maps/charts/ChartLayer {
+	public abstract fun getId ()Ljava/lang/String;
+	public abstract fun getName ()Ljava/lang/String;
+	public abstract fun getVisible ()Z
+}
+
+public final class space/kscience/maps/charts/ChartLayersKt {
+	public static final fun automaticBarWidth (Ljava/util/List;)D
+	public static final fun rangeAroundCenters (Ljava/util/List;)Lspace/kscience/maps/charts/ChartRange;
+	public static final fun withVisibility (Lspace/kscience/maps/charts/ChartLayer;Z)Lspace/kscience/maps/charts/ChartLayer;
+}
+
+public final class space/kscience/maps/charts/ChartLegend {
+	public fun <init> ()V
+	public fun <init> (ZZ)V
+	public synthetic fun <init> (ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun copy (ZZ)Lspace/kscience/maps/charts/ChartLegend;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/ChartLegend;ZZILjava/lang/Object;)Lspace/kscience/maps/charts/ChartLegend;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getToggleVisibility ()Z
+	public final fun getVisible ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartLength {
+	public static final synthetic fun box-impl (F)Lspace/kscience/maps/charts/ChartLength;
+	public static fun constructor-impl (F)F
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (FLjava/lang/Object;)Z
+	public static final fun equals-impl0 (FF)Z
+	public final fun getValue ()F
+	public fun hashCode ()I
+	public static fun hashCode-impl (F)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (F)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()F
+}
+
+public final class space/kscience/maps/charts/ChartLineStyle {
+	public synthetic fun <init> (IFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (IFFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-WEISFNw ()I
+	public final fun component2-LxmyUZA ()F
+	public final fun component3 ()F
+	public final fun copy-Yk3Kb70 (IFF)Lspace/kscience/maps/charts/ChartLineStyle;
+	public static synthetic fun copy-Yk3Kb70$default (Lspace/kscience/maps/charts/ChartLineStyle;IFFILjava/lang/Object;)Lspace/kscience/maps/charts/ChartLineStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlpha ()F
+	public final fun getColor-WEISFNw ()I
+	public final fun getStrokeWidth-LxmyUZA ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartPoint {
+	public fun <init> (DD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun copy (DD)Lspace/kscience/maps/charts/ChartPoint;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/ChartPoint;DDILjava/lang/Object;)Lspace/kscience/maps/charts/ChartPoint;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getX ()D
+	public final fun getY ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartPointStyle {
+	public synthetic fun <init> (IFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (IFFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-WEISFNw ()I
+	public final fun component2-LxmyUZA ()F
+	public final fun component3 ()F
+	public final fun copy-Yk3Kb70 (IFF)Lspace/kscience/maps/charts/ChartPointStyle;
+	public static synthetic fun copy-Yk3Kb70$default (Lspace/kscience/maps/charts/ChartPointStyle;IFFILjava/lang/Object;)Lspace/kscience/maps/charts/ChartPointStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlpha ()F
+	public final fun getColor-WEISFNw ()I
+	public final fun getRadius-LxmyUZA ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartPrimitivesKt {
+	public static final fun ChartPoint (Ljava/lang/Number;Ljava/lang/Number;)Lspace/kscience/maps/charts/ChartPoint;
+	public static final fun chartPoint (Ljava/lang/Number;Ljava/lang/Number;)Lspace/kscience/maps/charts/ChartPoint;
+	public static final fun chartPoint (Ljava/lang/Number;Lkotlin/time/Instant;)Lspace/kscience/maps/charts/ChartPoint;
+	public static final fun chartPoint (Lkotlin/time/Instant;Ljava/lang/Number;)Lspace/kscience/maps/charts/ChartPoint;
+	public static final fun formatChartNumber (D)Ljava/lang/String;
+	public static final fun toChartValue (Lkotlin/time/Instant;)D
+}
+
+public final class space/kscience/maps/charts/ChartRange {
+	public static final field Companion Lspace/kscience/maps/charts/ChartRange$Companion;
+	public fun <init> (DD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun contains (D)Z
+	public final fun copy (DD)Lspace/kscience/maps/charts/ChartRange;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/ChartRange;DDILjava/lang/Object;)Lspace/kscience/maps/charts/ChartRange;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun expand (DD)Lspace/kscience/maps/charts/ChartRange;
+	public static synthetic fun expand$default (Lspace/kscience/maps/charts/ChartRange;DDILjava/lang/Object;)Lspace/kscience/maps/charts/ChartRange;
+	public final fun getMax ()D
+	public final fun getMin ()D
+	public final fun getSpan ()D
+	public fun hashCode ()I
+	public final fun niceTicks (I)Ljava/util/List;
+	public static synthetic fun niceTicks$default (Lspace/kscience/maps/charts/ChartRange;IILjava/lang/Object;)Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartRange$Companion {
+}
+
+public abstract interface class space/kscience/maps/charts/ChartResolution {
+	public abstract fun getDataRevision ()J
+	public abstract fun getSpec ()Lspace/kscience/maps/charts/ChartSpec;
+}
+
+public final class space/kscience/maps/charts/ChartResolution$Invalid : space/kscience/maps/charts/ChartResolution {
+	public fun <init> (Lspace/kscience/maps/charts/ChartSpec;JLjava/util/List;)V
+	public fun getDataRevision ()J
+	public final fun getErrors ()Ljava/util/List;
+	public fun getSpec ()Lspace/kscience/maps/charts/ChartSpec;
+}
+
+public final class space/kscience/maps/charts/ChartResolution$Valid : space/kscience/maps/charts/ChartResolution {
+	public fun <init> (Lspace/kscience/maps/charts/ResolvedChart;)V
+	public final fun getChart ()Lspace/kscience/maps/charts/ResolvedChart;
+	public fun getDataRevision ()J
+	public fun getSpec ()Lspace/kscience/maps/charts/ChartSpec;
+}
+
+public final class space/kscience/maps/charts/ChartResolutionKt {
+	public static final fun requireResolved (Lspace/kscience/maps/charts/ChartResolution;)Lspace/kscience/maps/charts/ResolvedChart;
+	public static final fun resolveChart (Lspace/kscience/maps/charts/ChartSpec;Lspace/kscience/maps/charts/ChartDataSnapshot;)Lspace/kscience/maps/charts/ChartResolution;
+}
+
+public abstract interface class space/kscience/maps/charts/ChartScale {
+	public abstract fun contains (D)Z
+	public abstract fun expand (Lspace/kscience/maps/charts/ChartRange;D)Lspace/kscience/maps/charts/ChartRange;
+	public abstract fun inverse (D)D
+	public abstract fun ticks (Lspace/kscience/maps/charts/ChartRange;I)Ljava/util/List;
+	public abstract fun transform (D)D
+}
+
+public final class space/kscience/maps/charts/ChartScale$Linear : space/kscience/maps/charts/ChartScale {
+	public static final field INSTANCE Lspace/kscience/maps/charts/ChartScale$Linear;
+	public fun contains (D)Z
+	public fun equals (Ljava/lang/Object;)Z
+	public fun expand (Lspace/kscience/maps/charts/ChartRange;D)Lspace/kscience/maps/charts/ChartRange;
+	public fun hashCode ()I
+	public fun inverse (D)D
+	public fun ticks (Lspace/kscience/maps/charts/ChartRange;I)Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+	public fun transform (D)D
+}
+
+public final class space/kscience/maps/charts/ChartScale$Log : space/kscience/maps/charts/ChartScale {
+	public fun <init> ()V
+	public fun <init> (D)V
+	public synthetic fun <init> (DILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()D
+	public fun contains (D)Z
+	public final fun copy (D)Lspace/kscience/maps/charts/ChartScale$Log;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/ChartScale$Log;DILjava/lang/Object;)Lspace/kscience/maps/charts/ChartScale$Log;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun expand (Lspace/kscience/maps/charts/ChartRange;D)Lspace/kscience/maps/charts/ChartRange;
+	public final fun getBase ()D
+	public fun hashCode ()I
+	public fun inverse (D)D
+	public fun ticks (Lspace/kscience/maps/charts/ChartRange;I)Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+	public fun transform (D)D
+}
+
+public final class space/kscience/maps/charts/ChartScale$Time : space/kscience/maps/charts/ChartScale {
+	public fun <init> ()V
+	public fun <init> (Lkotlinx/datetime/TimeZone;)V
+	public synthetic fun <init> (Lkotlinx/datetime/TimeZone;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlinx/datetime/TimeZone;
+	public fun contains (D)Z
+	public final fun copy (Lkotlinx/datetime/TimeZone;)Lspace/kscience/maps/charts/ChartScale$Time;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/ChartScale$Time;Lkotlinx/datetime/TimeZone;ILjava/lang/Object;)Lspace/kscience/maps/charts/ChartScale$Time;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun expand (Lspace/kscience/maps/charts/ChartRange;D)Lspace/kscience/maps/charts/ChartRange;
+	public final fun getTimeZone ()Lkotlinx/datetime/TimeZone;
+	public fun hashCode ()I
+	public fun inverse (D)D
+	public fun ticks (Lspace/kscience/maps/charts/ChartRange;I)Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+	public fun transform (D)D
+}
+
+public final class space/kscience/maps/charts/ChartScalesKt {
+	public static final fun format (Lspace/kscience/maps/charts/ChartScale;DLspace/kscience/maps/charts/ChartRange;)Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartSpec {
+	public fun <init> (Ljava/util/List;Lspace/kscience/maps/charts/ChartAxis;Lspace/kscience/maps/charts/ChartAxis;Ljava/lang/String;Lspace/kscience/maps/charts/ChartTheme;Lspace/kscience/maps/charts/ChartLegend;Lspace/kscience/maps/charts/BarMode;)V
+	public synthetic fun <init> (Ljava/util/List;Lspace/kscience/maps/charts/ChartAxis;Lspace/kscience/maps/charts/ChartAxis;Ljava/lang/String;Lspace/kscience/maps/charts/ChartTheme;Lspace/kscience/maps/charts/ChartLegend;Lspace/kscience/maps/charts/BarMode;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy (Ljava/util/List;Lspace/kscience/maps/charts/ChartAxis;Lspace/kscience/maps/charts/ChartAxis;Ljava/lang/String;Lspace/kscience/maps/charts/ChartTheme;Lspace/kscience/maps/charts/ChartLegend;Lspace/kscience/maps/charts/BarMode;)Lspace/kscience/maps/charts/ChartSpec;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/ChartSpec;Ljava/util/List;Lspace/kscience/maps/charts/ChartAxis;Lspace/kscience/maps/charts/ChartAxis;Ljava/lang/String;Lspace/kscience/maps/charts/ChartTheme;Lspace/kscience/maps/charts/ChartLegend;Lspace/kscience/maps/charts/BarMode;ILjava/lang/Object;)Lspace/kscience/maps/charts/ChartSpec;
+	public final fun getBarMode ()Lspace/kscience/maps/charts/BarMode;
+	public final fun getLayers ()Ljava/util/List;
+	public final fun getLegend ()Lspace/kscience/maps/charts/ChartLegend;
+	public final fun getTheme ()Lspace/kscience/maps/charts/ChartTheme;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getXAxis ()Lspace/kscience/maps/charts/ChartAxis;
+	public final fun getYAxis ()Lspace/kscience/maps/charts/ChartAxis;
+}
+
+public final class space/kscience/maps/charts/ChartSpecBuilder {
+	public fun <init> ()V
+	public final fun area (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;DLspace/kscience/maps/charts/ChartAreaStyle;ZLjava/lang/String;)V
+	public static synthetic fun area$default (Lspace/kscience/maps/charts/ChartSpecBuilder;Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;DLspace/kscience/maps/charts/ChartAreaStyle;ZLjava/lang/String;ILjava/lang/Object;)V
+	public final fun bar (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;DLjava/lang/Double;Lspace/kscience/maps/charts/ChartBarStyle;ZLjava/lang/String;)V
+	public static synthetic fun bar$default (Lspace/kscience/maps/charts/ChartSpecBuilder;Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;DLjava/lang/Double;Lspace/kscience/maps/charts/ChartBarStyle;ZLjava/lang/String;ILjava/lang/Object;)V
+	public final fun build ()Lspace/kscience/maps/charts/ChartSpec;
+	public final fun getBarMode ()Lspace/kscience/maps/charts/BarMode;
+	public final fun getLegend ()Lspace/kscience/maps/charts/ChartLegend;
+	public final fun getTheme ()Lspace/kscience/maps/charts/ChartTheme;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getXAxis ()Lspace/kscience/maps/charts/ChartAxis;
+	public final fun getYAxis ()Lspace/kscience/maps/charts/ChartAxis;
+	public final fun heatmap (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Ljava/lang/String;Lspace/kscience/maps/charts/ChartHeatmapStyle;Z)V
+	public static synthetic fun heatmap$default (Lspace/kscience/maps/charts/ChartSpecBuilder;Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Ljava/lang/String;Lspace/kscience/maps/charts/ChartHeatmapStyle;ZILjava/lang/Object;)V
+	public final fun line (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Lspace/kscience/maps/charts/ChartLineStyle;ZLjava/lang/String;)V
+	public static synthetic fun line$default (Lspace/kscience/maps/charts/ChartSpecBuilder;Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Lspace/kscience/maps/charts/ChartLineStyle;ZLjava/lang/String;ILjava/lang/Object;)V
+	public final fun scatter (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Lspace/kscience/maps/charts/ChartPointStyle;ZLjava/lang/String;)V
+	public static synthetic fun scatter$default (Lspace/kscience/maps/charts/ChartSpecBuilder;Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Lspace/kscience/maps/charts/ChartPointStyle;ZLjava/lang/String;ILjava/lang/Object;)V
+	public final fun setBarMode (Lspace/kscience/maps/charts/BarMode;)V
+	public final fun setLegend (Lspace/kscience/maps/charts/ChartLegend;)V
+	public final fun setTheme (Lspace/kscience/maps/charts/ChartTheme;)V
+	public final fun setTitle (Ljava/lang/String;)V
+	public final fun setXAxis (Lspace/kscience/maps/charts/ChartAxis;)V
+	public final fun setYAxis (Lspace/kscience/maps/charts/ChartAxis;)V
+}
+
+public final class space/kscience/maps/charts/ChartSpecKt {
+	public static final fun chart (Lkotlin/jvm/functions/Function1;)Lspace/kscience/maps/charts/ChartSpec;
+	public static final fun hasLayer (Lspace/kscience/maps/charts/ChartSpec;Ljava/lang/String;)Z
+	public static final fun requireLayer (Lspace/kscience/maps/charts/ChartSpec;Ljava/lang/String;)Lspace/kscience/maps/charts/ChartLayer;
+	public static final fun withLayer (Lspace/kscience/maps/charts/ChartSpec;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lspace/kscience/maps/charts/ChartSpec;
+}
+
+public final class space/kscience/maps/charts/ChartStore {
+	public fun <init> (Lspace/kscience/maps/charts/ChartSpec;Lspace/kscience/maps/charts/ChartDataStore;)V
+	public final fun getDataStore ()Lspace/kscience/maps/charts/ChartDataStore;
+	public final fun getResolutions ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getSpec ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun replaceSpec (Lspace/kscience/maps/charts/ChartSpec;)V
+	public final fun resolve ()Lspace/kscience/maps/charts/ChartResolution;
+	public final fun setLayerVisible (Ljava/lang/String;Z)Z
+	public final fun updateSpec (Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class space/kscience/maps/charts/ChartTheme {
+	public static final field Companion Lspace/kscience/maps/charts/ChartTheme$Companion;
+	public synthetic fun <init> (IIIIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (IIIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-WEISFNw ()I
+	public final fun component2-WEISFNw ()I
+	public final fun component3-WEISFNw ()I
+	public final fun component4-WEISFNw ()I
+	public final fun component5-WEISFNw ()I
+	public final fun component6-WEISFNw ()I
+	public final fun copy-BUr0_hM (IIIIII)Lspace/kscience/maps/charts/ChartTheme;
+	public static synthetic fun copy-BUr0_hM$default (Lspace/kscience/maps/charts/ChartTheme;IIIIIIILjava/lang/Object;)Lspace/kscience/maps/charts/ChartTheme;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAxis-WEISFNw ()I
+	public final fun getBackground-WEISFNw ()I
+	public final fun getGrid-WEISFNw ()I
+	public final fun getPlotBackground-WEISFNw ()I
+	public final fun getSelection-WEISFNw ()I
+	public final fun getText-WEISFNw ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ChartTheme$Companion {
+	public final fun getPLOTLY_BLUE-WEISFNw ()I
+	public final fun getPLOTLY_GREEN-WEISFNw ()I
+	public final fun getPLOTLY_ORANGE-WEISFNw ()I
+	public final fun getPLOTLY_PURPLE-WEISFNw ()I
+	public final fun getPLOTLY_RED-WEISFNw ()I
+	public final fun plotlyLight ()Lspace/kscience/maps/charts/ChartTheme;
+}
+
+public final class space/kscience/maps/charts/ChartTick {
+	public fun <init> (DLjava/lang/String;)V
+	public final fun component1 ()D
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (DLjava/lang/String;)Lspace/kscience/maps/charts/ChartTick;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/ChartTick;DLjava/lang/String;ILjava/lang/Object;)Lspace/kscience/maps/charts/ChartTick;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/DatasetKey {
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/DatasetSnapshot {
+	public final fun getData ()Lspace/kscience/maps/charts/ChartData;
+	public final fun getGeneration ()J
+	public final fun getKey ()Lspace/kscience/maps/charts/DatasetKey;
+	public final fun getRevision ()J
+}
+
+public abstract interface class space/kscience/maps/charts/GridData : space/kscience/maps/charts/ChartData {
+	public fun getHeight ()I
+	public abstract fun getValueRange ()Lspace/kscience/maps/charts/ChartRange;
+	public fun getWidth ()I
+	public abstract fun getX ()Ljava/util/List;
+	public abstract fun getY ()Ljava/util/List;
+	public abstract fun getZ ()Ljava/util/List;
+	public fun valueAt (II)Ljava/lang/Double;
+	public fun xAt (I)D
+	public fun yAt (I)D
+}
+
+public final class space/kscience/maps/charts/HeatmapChartLayer : space/kscience/maps/charts/ChartLayer {
+	public fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Ljava/lang/String;Lspace/kscience/maps/charts/ChartHeatmapStyle;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Ljava/lang/String;Lspace/kscience/maps/charts/ChartHeatmapStyle;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lspace/kscience/maps/charts/DatasetKey;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lspace/kscience/maps/charts/ChartHeatmapStyle;
+	public final fun component5 ()Z
+	public final fun copy (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Ljava/lang/String;Lspace/kscience/maps/charts/ChartHeatmapStyle;Z)Lspace/kscience/maps/charts/HeatmapChartLayer;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/HeatmapChartLayer;Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Ljava/lang/String;Lspace/kscience/maps/charts/ChartHeatmapStyle;ZILjava/lang/Object;)Lspace/kscience/maps/charts/HeatmapChartLayer;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Lspace/kscience/maps/charts/DatasetKey;
+	public fun getId ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public final fun getStyle ()Lspace/kscience/maps/charts/ChartHeatmapStyle;
+	public fun getVisible ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/LineChartLayer : space/kscience/maps/charts/XYChartLayer {
+	public fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Lspace/kscience/maps/charts/ChartLineStyle;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Lspace/kscience/maps/charts/ChartLineStyle;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lspace/kscience/maps/charts/DatasetKey;
+	public final fun component3 ()Lspace/kscience/maps/charts/ChartLineStyle;
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Lspace/kscience/maps/charts/ChartLineStyle;ZLjava/lang/String;)Lspace/kscience/maps/charts/LineChartLayer;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/LineChartLayer;Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Lspace/kscience/maps/charts/ChartLineStyle;ZLjava/lang/String;ILjava/lang/Object;)Lspace/kscience/maps/charts/LineChartLayer;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getData ()Lspace/kscience/maps/charts/DatasetKey;
+	public fun getId ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public final fun getStyle ()Lspace/kscience/maps/charts/ChartLineStyle;
+	public fun getVisible ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/LineDecimationKt {
+	public static final fun decimateLine (Ljava/util/List;Lspace/kscience/maps/charts/LineDecimationRequest;)Ljava/util/List;
+	public static final fun decimateLineIndices (Lspace/kscience/maps/charts/XyData;Lspace/kscience/maps/charts/LineDecimationRequest;)Ljava/util/List;
+}
+
+public final class space/kscience/maps/charts/LineDecimationRequest {
+	public fun <init> (Lspace/kscience/maps/charts/ChartRange;II)V
+	public synthetic fun <init> (Lspace/kscience/maps/charts/ChartRange;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lspace/kscience/maps/charts/ChartRange;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun copy (Lspace/kscience/maps/charts/ChartRange;II)Lspace/kscience/maps/charts/LineDecimationRequest;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/LineDecimationRequest;Lspace/kscience/maps/charts/ChartRange;IIILjava/lang/Object;)Lspace/kscience/maps/charts/LineDecimationRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxOutputPoints ()I
+	public final fun getPixelWidth ()I
+	public final fun getViewportX ()Lspace/kscience/maps/charts/ChartRange;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class space/kscience/maps/charts/ResolvedChart {
+	public final fun barWidth (Lspace/kscience/maps/charts/BarChartLayer;)D
+	public final fun effectiveBounds ()Lspace/kscience/maps/charts/ChartBounds;
+	public final fun getDataBounds ()Lspace/kscience/maps/charts/ChartBounds;
+	public final fun getDataRevision ()J
+	public final fun getSnapshot ()Lspace/kscience/maps/charts/ChartDataSnapshot;
+	public final fun getSpec ()Lspace/kscience/maps/charts/ChartSpec;
+	public final fun grid (Lspace/kscience/maps/charts/HeatmapChartLayer;)Lspace/kscience/maps/charts/GridData;
+	public final fun gridSnapshot (Lspace/kscience/maps/charts/HeatmapChartLayer;)Lspace/kscience/maps/charts/DatasetSnapshot;
+	public final fun xy (Lspace/kscience/maps/charts/XYChartLayer;)Lspace/kscience/maps/charts/XyData;
+	public final fun xySnapshot (Lspace/kscience/maps/charts/XYChartLayer;)Lspace/kscience/maps/charts/DatasetSnapshot;
+}
+
+public final class space/kscience/maps/charts/ScatterChartLayer : space/kscience/maps/charts/XYChartLayer {
+	public fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Lspace/kscience/maps/charts/ChartPointStyle;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Lspace/kscience/maps/charts/ChartPointStyle;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lspace/kscience/maps/charts/DatasetKey;
+	public final fun component3 ()Lspace/kscience/maps/charts/ChartPointStyle;
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Lspace/kscience/maps/charts/ChartPointStyle;ZLjava/lang/String;)Lspace/kscience/maps/charts/ScatterChartLayer;
+	public static synthetic fun copy$default (Lspace/kscience/maps/charts/ScatterChartLayer;Ljava/lang/String;Lspace/kscience/maps/charts/DatasetKey;Lspace/kscience/maps/charts/ChartPointStyle;ZLjava/lang/String;ILjava/lang/Object;)Lspace/kscience/maps/charts/ScatterChartLayer;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getData ()Lspace/kscience/maps/charts/DatasetKey;
+	public fun getId ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public final fun getStyle ()Lspace/kscience/maps/charts/ChartPointStyle;
+	public fun getVisible ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class space/kscience/maps/charts/XYChartLayer : space/kscience/maps/charts/ChartLayer {
+	public abstract fun getData ()Lspace/kscience/maps/charts/DatasetKey;
+}
+
+public abstract interface class space/kscience/maps/charts/XyData : space/kscience/maps/charts/ChartData {
+	public abstract fun getBounds ()Lspace/kscience/maps/charts/ChartBounds;
+	public abstract fun getPoints ()Ljava/util/List;
+	public abstract fun getSize ()I
+	public abstract fun getSortedByX ()Z
+	public abstract fun getSuggestedBarWidth ()D
+	public abstract fun indexOfSample (J)I
+	public abstract fun sampleIdAt (I)J
+	public abstract fun xAt (I)D
+	public abstract fun yAt (I)D
+}
+

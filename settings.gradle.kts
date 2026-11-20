@@ -51,13 +51,16 @@ include(
     ":maps-kt-geojson",
     ":maps-kt-geotools",
     ":maps-kt-features",
+    ":maps-kt-charts-core",
+    ":maps-kt-charts",
+    ":maps-kt-charts-plotly",
     ":maps-kt-compose",
     ":maps-kt-scheme",
 //    ":maps-kt-leaflet",
     ":demo:maps",
+    ":demo:charts",
     ":demo:scheme",
     ":demo:polygon-editor",
     ":demo:trajectory-playground",
     ":demo:maps-wasm"
 )
-
