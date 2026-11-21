@@ -50,6 +50,26 @@ internal class ChunkedXyStorage private constructor(
     val bounds: ChartBounds? = summary?.let { ChartBounds(ChartRange(it.minX, it.maxX), ChartRange(it.minY, it.maxY)) }
     val sortedByX: Boolean = summary?.sorted ?: true
 
+    val suggestedBarWidth: Double
+        get() {
+            var gap = 0.0
+            var previousX = 0.0
+            for (index in blocks.indices) {
+                val block = blocks[index]
+                val start = if (index == 0) headOffset else block.start
+                if (index > 0) {
+                    val firstX = if (start == block.start) block.summary.firstX else block.points[start]!!.x
+                    val boundaryGap = firstX - previousX
+                    if (boundaryGap > 0.0 && (gap == 0.0 || boundaryGap < gap)) gap = boundaryGap
+                }
+                // A partial head must ignore the minimum of evicted samples.
+                val partGap = if (start == block.start) block.minimumPositiveXGap else minimumPositiveXGap(block.points, start, block.end)
+                if (partGap > 0.0 && (gap == 0.0 || partGap < gap)) gap = partGap
+                previousX = block.summary.lastX
+            }
+            return if (gap > 0.0) gap * 0.8 else 0.8
+        }
+
     fun pointAt(index: Int): ChartPoint {
         checkIndex(index)
         val position = headOffset + index
@@ -176,6 +196,22 @@ private class PointBlock(
     val end: Int,
 ) {
     val summary: PointSummary = summarize(points, start, end)
+    val minimumPositiveXGap: Double by lazy(LazyThreadSafetyMode.PUBLICATION) {
+        minimumPositiveXGap(points, start, end)
+    }
+}
+
+private fun minimumPositiveXGap(points: Array<ChartPoint?>, start: Int, end: Int): Double {
+    var previous = points[start]!!.x
+    var gap = 0.0
+    for (index in start + 1 until end) {
+        val current = points[index]!!.x
+        val difference = current - previous
+        // Zero means no positive gap; Infinity remains a valid overflowed gap.
+        if (difference > 0.0 && (gap == 0.0 || difference < gap)) gap = difference
+        previous = current
+    }
+    return gap
 }
 
 private class PointSummary(
