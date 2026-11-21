@@ -74,6 +74,64 @@ public class ResolvedChart internal constructor(
     private fun stackedBounds(): ChartBounds? {
         val bars = spec.layers.filterIsInstance<BarChartLayer>().filter { it.visible }
         if (bars.isEmpty()) return null
+        val data = Array(bars.size) { xy(bars[it]) }
+        if (data.all { it.sortedByX }) sortedStackedBounds(bars, data)?.let { return it }
+        return mappedStackedBounds(bars)
+    }
+
+    private fun sortedStackedBounds(bars: List<BarChartLayer>, data: Array<XyData>): ChartBounds? {
+        val positions = IntArray(bars.size)
+        val heads = DoubleArray(bars.size) { index ->
+            if (data[index].size == 0) Double.POSITIVE_INFINITY else data[index].xAt(0)
+        }
+        val halfWidths = DoubleArray(bars.size) { barWidth(bars[it]) / 2.0 }
+        var left = Double.POSITIVE_INFINITY
+        var right = Double.NEGATIVE_INFINITY
+        var bottom = Double.POSITIVE_INFINITY
+        var top = Double.NEGATIVE_INFINITY
+        while (true) {
+            var x = Double.POSITIVE_INFINITY
+            for (head in heads) if (head < x) x = head
+            if (x == Double.POSITIVE_INFINITY) break
+            var positive = 0.0
+            var negative = 0.0
+            var hasPositive = false
+            var hasNegative = false
+            // Merge only across independent X keys; preserve layer/sample order
+            // within each key so floating-point accumulation stays unchanged.
+            for (layerIndex in bars.indices) {
+                val layer = bars[layerIndex]
+                val points = data[layerIndex]
+                while (positions[layerIndex] < points.size && heads[layerIndex] == x) {
+                    // Numeric sorting equates signed zero, but boxed map keys do not.
+                    if (heads[layerIndex].toBits() == Long.MIN_VALUE) return null
+                    val y = points.yAt(positions[layerIndex])
+                    val base: Double
+                    val end: Double
+                    if (y >= layer.baseline) {
+                        base = if (hasPositive) positive else layer.baseline
+                        end = base + (y - layer.baseline)
+                        positive = end
+                        hasPositive = true
+                    } else {
+                        base = if (hasNegative) negative else layer.baseline
+                        end = base + (y - layer.baseline)
+                        negative = end
+                        hasNegative = true
+                    }
+                    left = min(left, x - halfWidths[layerIndex])
+                    right = max(right, x + halfWidths[layerIndex])
+                    bottom = min(bottom, min(base, end))
+                    top = max(top, max(base, end))
+                    val next = ++positions[layerIndex]
+                    heads[layerIndex] = if (next < points.size) points.xAt(next) else Double.POSITIVE_INFINITY
+                }
+            }
+        }
+        return if (left.isFinite()) ChartBounds(ChartRange(left, right), ChartRange(bottom, top)) else null
+    }
+
+    private fun mappedStackedBounds(bars: List<BarChartLayer>): ChartBounds? {
         val positive = mutableMapOf<Double, Double>()
         val negative = mutableMapOf<Double, Double>()
         var left = Double.POSITIVE_INFINITY
