@@ -322,8 +322,8 @@ private fun applyLayerCoordinates(
             if (canMaterializeNumericPair(chart, xCoordinatesChanged, yCoordinatesChanged)) {
                 setNumericCoordinates(target.x, target.y, data, areaBaseline = layer.baseline)
             } else {
-                if (xCoordinatesChanged) target.x.setCoordinates(areaCoordinates(data, layer.baseline, x = true), chart.spec.xAxis.scale)
-                if (yCoordinatesChanged) target.y.setCoordinates(areaCoordinates(data, layer.baseline, x = false), chart.spec.yAxis.scale)
+                if (xCoordinatesChanged) target.x.setAreaCoordinates(data, layer.baseline, x = true, chart.spec.xAxis.scale)
+                if (yCoordinatesChanged) target.y.setAreaCoordinates(data, layer.baseline, x = false, chart.spec.yAxis.scale)
             }
         }
         is BarChartLayer -> {
@@ -495,8 +495,29 @@ private fun applyAxis(target: Axis, source: ChartAxis, theme: space.kscience.map
 private const val MIN_PLOTLY_WIDTH: Double = 0.000001
 
 private fun TraceValues.setCoordinates(data: XyData, x: Boolean, scale: ChartScale) {
-    val values = DoubleArray(data.size) { index -> if (x) data.xAt(index) else data.yAt(index) }
-    setCoordinates(values, scale)
+    when (scale) {
+        is ChartScale.Time -> strings = List(data.size) { index ->
+            (if (x) data.xAt(index) else data.yAt(index)).toIsoTimestamp()
+        }
+        else -> doubles = DoubleArray(data.size) { index -> if (x) data.xAt(index) else data.yAt(index) }
+    }
+}
+
+private fun TraceValues.setAreaCoordinates(data: XyData, baseline: Double, x: Boolean, scale: ChartScale) {
+    if (scale !is ChartScale.Time) {
+        doubles = areaCoordinates(data, baseline, x)
+        return
+    }
+    val extraPoints = if (baseline == 0.0 || data.size == 0) 0 else 2
+    strings = List(data.size + extraPoints) { index ->
+        val value = when {
+            index < data.size -> if (x) data.xAt(index) else data.yAt(index)
+            x && index == data.size -> data.xAt(data.size - 1)
+            x -> data.xAt(0)
+            else -> baseline
+        }
+        value.toIsoTimestamp()
+    }
 }
 
 private fun areaCoordinates(data: XyData, baseline: Double, x: Boolean): DoubleArray {
@@ -520,10 +541,3 @@ private fun ChartColor.toCss(alphaMultiplier: Float = 1f): String {
 }
 
 private fun Int.hexComponent(): String = toString(16).padStart(2, '0')
-private fun TraceValues.setCoordinates(values: DoubleArray, scale: ChartScale) {
-    when (scale) {
-        is ChartScale.Time -> strings = values.map(Double::toIsoTimestamp)
-        else -> doubles = values
-    }
-}
-
