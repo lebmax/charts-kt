@@ -1,0 +1,16 @@
+{
+  "startedUtc": "2026-11-21T11:19:29.4126460Z",
+  "module": "maps-kt-charts",
+  "pairs": 5,
+  "methods": [
+    "*GeometryHypothesesPipelinePerformanceTest.appendResolvePrepareImplicitBars100000",
+    "*GeometryHypothesesPipelinePerformanceTest.appendResolvePrepareAndDrawLineAreaAndBars100000OneView"
+  ],
+  "cases": "",
+  "baselineRevision": "H4-validated",
+  "candidateRevision": "H5-validated",
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "harness": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-experiments\\snapshots\\Final-candidate",
+  "finishedUtc": "2026-11-21T11:20:37.3282020Z",
+  "exitCode": 0
+}

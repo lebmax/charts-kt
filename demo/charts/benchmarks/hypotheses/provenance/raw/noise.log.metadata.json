@@ -1,0 +1,15 @@
+{
+  "startedUtc": "2026-11-21T10:23:48.6116475Z",
+  "module": "maps-kt-charts-core",
+  "pairs": 5,
+  "methods": [
+    "*TraversalHypothesesPipelinePerformanceTest.traversalScenarios"
+  ],
+  "cases": "traversal\\.(indexed\\.n100000|iterator\\.n100000|iterator\\.n600\\.control)",
+  "baselineRevision": "f3e933f",
+  "candidateRevision": "f3e933f",
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "harness": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-experiments\\snapshots\\H1",
+  "finishedUtc": "2026-11-21T10:23:48.6907983Z",
+  "exitCode": 255
+}

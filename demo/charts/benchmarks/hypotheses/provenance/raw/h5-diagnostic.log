@@ -1,0 +1,87 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts-core:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,H1-candidate,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PERF,bounds.effectiveBounds.cachedDataBoundsAndWidth.control.implicitBars.n100000,7310336,136,0,100,88,2,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.line.rolling.n600,397246,2517,2400,2800,3738,4,true
+    CHART_PERF,bounds.append-resolve.line.rolling.n100000,243470,4107,3900,5200,5292,4,true
+    CHART_PERF,bounds.append-resolve.explicit-width-bars.rolling.n100000,245828,4067,4100,5800,5468,4,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n600,284057,3520,3300,4100,3938,4,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,4090,244536,209600,372500,5517,0,true
+    CHART_PERF,bounds.append-resolve.stack.rolling.n100000,59,17078293,13564200,43048600,15925386,14,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,H1-candidate,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PERF,bounds.effectiveBounds.cachedDataBoundsAndWidth.control.implicitBars.n100000,9872944,101,0,100,88,3,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.line.rolling.n600,541235,1847,1700,2200,3706,7,true
+    CHART_PERF,bounds.append-resolve.line.rolling.n100000,295316,3386,3300,3900,5260,5,true
+    CHART_PERF,bounds.append-resolve.explicit-width-bars.rolling.n100000,279800,3573,3400,4600,5524,5,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n600,316966,3154,3100,3700,3994,4,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,5854,170825,160300,229300,5605,0,true
+    CHART_PERF,bounds.append-resolve.stack.rolling.n100000,70,14355022,10105600,37564400,15926202,43,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 52s
+2 actionable tasks: 2 executed

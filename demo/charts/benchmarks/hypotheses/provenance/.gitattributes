@@ -1,0 +1,3 @@
+# Captured evidence must retain its original bytes and SHA256 after checkout.
+* -text whitespace=cr-at-eol
+raw/*.log binary

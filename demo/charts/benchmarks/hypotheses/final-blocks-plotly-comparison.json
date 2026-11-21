@@ -1,0 +1,338 @@
+[
+  {
+    "scenario": "pipeline.plotly.append.bar.w100000.b1.v1",
+    "beforeBytes": {
+      "min": 7214638,
+      "median": 7214670,
+      "max": 7214688
+    },
+    "afterBytes": {
+      "min": 7214576,
+      "median": 7214603,
+      "max": 7214660
+    },
+    "beforeP95Ns": {
+      "min": 3758800,
+      "median": 4014800,
+      "max": 4189100
+    },
+    "afterP95Ns": {
+      "min": 3169500,
+      "median": 3559900,
+      "max": 3631200
+    },
+    "allocationRatio": 0.9999907133659613,
+    "p95Ratio": 0.8866942313440271,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 5,
+    "lowerAllocationPairs": 4,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 0.8432212408215388,
+        "allocationRatio": 0.9999907133659613
+      },
+      {
+        "run": 2,
+        "p95Ratio": 0.9044535219687158,
+        "allocationRatio": 0.9999851691438355
+      },
+      {
+        "run": 3,
+        "p95Ratio": 0.8516898119700135,
+        "allocationRatio": 1.0000006930338319
+      },
+      {
+        "run": 4,
+        "p95Ratio": 0.8931008529854491,
+        "allocationRatio": 0.9999933469056458
+      },
+      {
+        "run": 5,
+        "p95Ratio": 0.8569859874436037,
+        "allocationRatio": 0.999991406360236
+      }
+    ]
+  },
+  {
+    "scenario": "pipeline.plotly.append.numericArea.w100000.b100.v3",
+    "beforeBytes": {
+      "min": 9633694,
+      "median": 9633711,
+      "max": 9633990
+    },
+    "afterBytes": {
+      "min": 9633802,
+      "median": 9633899,
+      "max": 9634180
+    },
+    "beforeP95Ns": {
+      "min": 4794400,
+      "median": 4969100,
+      "max": 5087300
+    },
+    "afterP95Ns": {
+      "min": 3548200,
+      "median": 3575400,
+      "max": 3692800
+    },
+    "allocationRatio": 1.0000195148058728,
+    "p95Ratio": 0.7195266748505765,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 5,
+    "lowerAllocationPairs": 1,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 0.735761121759306,
+        "allocationRatio": 1.000026469550519
+      },
+      {
+        "run": 2,
+        "p95Ratio": 0.7089027411492048,
+        "allocationRatio": 0.9999822503135518
+      },
+      {
+        "run": 3,
+        "p95Ratio": 0.7457450358751877,
+        "allocationRatio": 1.0000212794801246
+      },
+      {
+        "run": 4,
+        "p95Ratio": 0.7431526835845526,
+        "allocationRatio": 1.0000197218390303
+      },
+      {
+        "run": 5,
+        "p95Ratio": 0.7020619975232442,
+        "allocationRatio": 1.0000193072055632
+      }
+    ]
+  },
+  {
+    "scenario": "pipeline.plotly.append.numericArea.w600.b1.v1",
+    "beforeBytes": {
+      "min": 31655,
+      "median": 31751,
+      "max": 31783
+    },
+    "afterBytes": {
+      "min": 31768,
+      "median": 31823,
+      "max": 31887
+    },
+    "beforeP95Ns": {
+      "min": 29800,
+      "median": 31400,
+      "max": 32100
+    },
+    "afterP95Ns": {
+      "min": 29400,
+      "median": 32300,
+      "max": 34000
+    },
+    "allocationRatio": 1.0022676451135397,
+    "p95Ratio": 1.0286624203821657,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 1,
+    "lowerAllocationPairs": 0,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 0.9158878504672897,
+        "allocationRatio": 1.0032821030706598
+      },
+      {
+        "run": 2,
+        "p95Ratio": 1.1409395973154361,
+        "allocationRatio": 1.0005354162073636
+      },
+      {
+        "run": 3,
+        "p95Ratio": 1.0286624203821657,
+        "allocationRatio": 1.0012585344366485
+      },
+      {
+        "run": 4,
+        "p95Ratio": 1.0220820189274449,
+        "allocationRatio": 1.0042833296589084
+      },
+      {
+        "run": 5,
+        "p95Ratio": 1.0290322580645161,
+        "allocationRatio": 1.0053072184489023
+      }
+    ]
+  },
+  {
+    "scenario": "pipeline.plotly.append.timeArea.w100000.b1.v1",
+    "beforeBytes": {
+      "min": 72001393,
+      "median": 72001398,
+      "max": 72001498
+    },
+    "afterBytes": {
+      "min": 72001437,
+      "median": 72001449,
+      "max": 72001530
+    },
+    "beforeP95Ns": {
+      "min": 25564100,
+      "median": 27033900,
+      "max": 28013500
+    },
+    "afterP95Ns": {
+      "min": 27154100,
+      "median": 28617000,
+      "max": 60865600
+    },
+    "allocationRatio": 1.00000070831958,
+    "p95Ratio": 1.0585598082407643,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 0,
+    "lowerAllocationPairs": 0,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 1.0215431845360272,
+        "allocationRatio": 1.0000007777627302
+      },
+      {
+        "run": 2,
+        "p95Ratio": 2.3809013421164837,
+        "allocationRatio": 1.0000004444351978
+      },
+      {
+        "run": 3,
+        "p95Ratio": 1.041994379476022,
+        "allocationRatio": 1.0000006666537224
+      },
+      {
+        "run": 4,
+        "p95Ratio": 1.0105618470951199,
+        "allocationRatio": 1.0000006944302087
+      },
+      {
+        "run": 5,
+        "p95Ratio": 1.03001786645656,
+        "allocationRatio": 1.0000005694334038
+      }
+    ]
+  },
+  {
+    "scenario": "plotly.coordinates.control.one-axis.100k",
+    "beforeBytes": {
+      "min": 23518377,
+      "median": 23520577,
+      "max": 23660235
+    },
+    "afterBytes": {
+      "min": 23520445,
+      "median": 23520487,
+      "max": 23694237
+    },
+    "beforeP95Ns": {
+      "min": 14244700,
+      "median": 14756600,
+      "max": 16087800
+    },
+    "afterP95Ns": {
+      "min": 14264400,
+      "median": 14877500,
+      "max": 17704500
+    },
+    "allocationRatio": 0.9999961735632591,
+    "p95Ratio": 1.0081929441741322,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 3,
+    "lowerAllocationPairs": 3,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 1.2374625186096413,
+        "allocationRatio": 1.0014370947710367
+      },
+      {
+        "run": 2,
+        "p95Ratio": 0.9666454332298768,
+        "allocationRatio": 0.9999943878927801
+      },
+      {
+        "run": 3,
+        "p95Ratio": 0.9247690796752819,
+        "allocationRatio": 0.9999988945819337
+      },
+      {
+        "run": 4,
+        "p95Ratio": 0.945784671413319,
+        "allocationRatio": 0.9999963436370632
+      },
+      {
+        "run": 5,
+        "p95Ratio": 1.100486496732118,
+        "allocationRatio": 1.000089589515467
+      }
+    ]
+  },
+  {
+    "scenario": "plotly.coordinates.control.style-only.100k",
+    "beforeBytes": {
+      "min": 17382,
+      "median": 17526,
+      "max": 17574
+    },
+    "afterBytes": {
+      "min": 17526,
+      "median": 17526,
+      "max": 17646
+    },
+    "beforeP95Ns": {
+      "min": 22400,
+      "median": 23900,
+      "max": 29100
+    },
+    "afterP95Ns": {
+      "min": 22900,
+      "median": 23000,
+      "max": 147500
+    },
+    "allocationRatio": 1.0,
+    "p95Ratio": 0.9623430962343096,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 4,
+    "lowerAllocationPairs": 1,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 0.9541666666666667,
+        "allocationRatio": 1.0068469702156795
+      },
+      {
+        "run": 2,
+        "p95Ratio": 6.584821428571429,
+        "allocationRatio": 1.000512120177535
+      },
+      {
+        "run": 3,
+        "p95Ratio": 0.9623430962343096,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 4,
+        "p95Ratio": 0.7972508591065293,
+        "allocationRatio": 0.9972686923864801
+      },
+      {
+        "run": 5,
+        "p95Ratio": 0.9704641350210971,
+        "allocationRatio": 1.0082844321712117
+      }
+    ]
+  }
+]

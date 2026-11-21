@@ -1,0 +1,129 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,88f96d3-minus-H4,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PROCESS,26464,17.0.18,1073741824
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,911,1098124,1024900,1470200,1213083,3,true
+
+> Task :maps-kt-charts:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,88f96d3,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PROCESS,11384,17.0.18,1073741824
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,1189,841077,874400,1089000,1099873,4,true
+
+> Task :maps-kt-charts:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,88f96d3,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PROCESS,29372,17.0.18,1073741824
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2485,402456,365300,505600,1099620,9,true
+
+> Task :maps-kt-charts:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,88f96d3-minus-H4,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PROCESS,48876,17.0.18,1073741824
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2146,466066,432600,583800,1212839,9,true
+
+> Task :maps-kt-charts:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,88f96d3-minus-H4,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PROCESS,40680,17.0.18,1073741824
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2100,476262,438900,626400,1212861,8,true
+
+> Task :maps-kt-charts:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,88f96d3,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PROCESS,40548,17.0.18,1073741824
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2303,434241,394200,599300,1099722,9,true
+
+> Task :maps-kt-charts:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,88f96d3,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PROCESS,29932,17.0.18,1073741824
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2321,430940,393300,594600,1099721,9,true
+
+> Task :maps-kt-charts:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,88f96d3-minus-H4,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PROCESS,35908,17.0.18,1073741824
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,1901,526136,490700,700800,1212885,7,true
+
+> Task :maps-kt-charts:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,88f96d3-minus-H4,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PROCESS,16296,17.0.18,1073741824
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2011,497308,458900,668200,1212843,8,true
+
+> Task :maps-kt-charts:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,88f96d3,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PROCESS,4812,17.0.18,1073741824
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2319,431313,400600,550900,1099726,8,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 52s
+10 actionable tasks: 10 executed

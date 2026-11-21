@@ -1,0 +1,56 @@
+{
+  "scenario": "traversal.iterator.n100000",
+  "beforeBytes": {
+    "min": 69,
+    "median": 70,
+    "max": 72
+  },
+  "afterBytes": {
+    "min": 53,
+    "median": 54,
+    "max": 63
+  },
+  "beforeP95Ns": {
+    "min": 58400,
+    "median": 67600,
+    "max": 77000
+  },
+  "afterP95Ns": {
+    "min": 100000,
+    "median": 112900,
+    "max": 122800
+  },
+  "allocationRatio": 0.7714285714285715,
+  "p95Ratio": 1.6701183431952662,
+  "beforeStableForks": 5,
+  "afterStableForks": 5,
+  "fasterPairs": 0,
+  "lowerAllocationPairs": 5,
+  "pairs": [
+    {
+      "run": 1,
+      "p95Ratio": 1.594805194805195,
+      "allocationRatio": 0.9130434782608695
+    },
+    {
+      "run": 2,
+      "p95Ratio": 1.473529411764706,
+      "allocationRatio": 0.7638888888888888
+    },
+    {
+      "run": 3,
+      "p95Ratio": 1.9200680272108843,
+      "allocationRatio": 0.7714285714285715
+    },
+    {
+      "run": 4,
+      "p95Ratio": 1.9743150684931507,
+      "allocationRatio": 0.7714285714285715
+    },
+    {
+      "run": 5,
+      "p95Ratio": 1.4792899408284024,
+      "allocationRatio": 0.7571428571428571
+    }
+  ]
+}

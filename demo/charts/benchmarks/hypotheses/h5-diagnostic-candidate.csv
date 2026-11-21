@@ -1,0 +1,8 @@
+"scenario","run","operations","meanNs","medianNs","p95Ns","bytesPerOperation","gcDelta","warmupStable"
+"bounds.effectiveBounds.cachedDataBoundsAndWidth.control.implicitBars.n100000","1","9872944","101","0","100","88","3","true"
+"bounds.append-resolve.line.rolling.n600","1","541235","1847","1700","2200","3706","7","true"
+"bounds.append-resolve.line.rolling.n100000","1","295316","3386","3300","3900","5260","5","true"
+"bounds.append-resolve.explicit-width-bars.rolling.n100000","1","279800","3573","3400","4600","5524","5","true"
+"bounds.append-resolve.implicit-width-bars.rolling.n600","1","316966","3154","3100","3700","3994","4","true"
+"bounds.append-resolve.implicit-width-bars.rolling.n100000","1","5854","170825","160300","229300","5605","0","true"
+"bounds.append-resolve.stack.rolling.n100000","1","70","14355022","10105600","37564400","15926202","43","true"

@@ -1,0 +1,149 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,H4-validated,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2461,406474,371400,515400,1109280,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,1594,627475,560400,1072600,1108902,6,true
+
+> Task :maps-kt-charts:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,H5-validated,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2512,398123,369900,455100,1109217,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,2551,392091,349100,681800,1108861,9,true
+
+> Task :maps-kt-charts:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,H5-validated,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2469,405032,369100,550800,1109310,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,2551,392122,356200,584900,1108861,9,true
+
+> Task :maps-kt-charts:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,H4-validated,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2497,400602,366900,530400,1109318,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,1510,662542,593800,1099100,1108946,5,true
+
+> Task :maps-kt-charts:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,H4-validated,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2458,406889,377700,480800,1109327,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,1575,635139,572900,1024800,1108937,6,true
+
+> Task :maps-kt-charts:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,H5-validated,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2550,392189,357700,533300,1109290,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,2620,381743,342100,662400,1108861,9,true
+
+> Task :maps-kt-charts:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,H5-validated,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2581,387574,361500,456400,1109223,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,2589,386285,349300,581900,1108861,9,true
+
+> Task :maps-kt-charts:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,H4-validated,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2030,492741,451100,691900,1109374,8,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,1296,772145,702700,1224600,1109055,5,true
+
+> Task :maps-kt-charts:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,H4-validated,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,720,1389100,1221100,2510800,1109536,2,false
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,557,1795663,1641200,2538800,1109228,2,true
+
+> Task :maps-kt-charts:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,H5-validated,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,1577,634249,601400,798500,1109489,6,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,1060,943783,843200,1376400,1109075,4,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 7s
+10 actionable tasks: 10 executed

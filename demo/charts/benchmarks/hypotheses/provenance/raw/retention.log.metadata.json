@@ -1,0 +1,16 @@
+{
+  "startedUtc": "2026-11-21T11:41:04.5996848Z",
+  "module": "maps-kt-charts-core",
+  "pairs": 5,
+  "methods": [
+    "*StreamingStoragePipelinePerformanceTest.heapRetentionDiagnostic",
+    "*StreamingStoragePipelinePerformanceTest.primedWidthHeapRetentionDiagnostic"
+  ],
+  "cases": "",
+  "baselineRevision": "f3e933f",
+  "candidateRevision": "H5-lazy-block-gap",
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "harness": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-experiments\\snapshots\\RetentionHarness",
+  "finishedUtc": "2026-11-21T11:41:32.8740014Z",
+  "exitCode": 0
+}

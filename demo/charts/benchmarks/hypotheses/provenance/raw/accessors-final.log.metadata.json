@@ -1,0 +1,15 @@
+{
+  "startedUtc": "2026-11-21T12:27:40.0574933Z",
+  "module": "maps-kt-charts",
+  "pairs": 1,
+  "methods": [
+    "*DecimationHypothesesPipelinePerformanceTest.accessorCountsSeparateFromTiming"
+  ],
+  "cases": "",
+  "baselineRevision": "f3e933f",
+  "candidateRevision": "88f96d3",
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "harness": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-experiments\\snapshots\\FinalHarness",
+  "finishedUtc": "2026-11-21T12:27:55.2332426Z",
+  "exitCode": 0
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "scenario": "pipeline.append.resolve.prepare.paths.n100000.v1",
+    "beforeBytes": {
+      "min": 1109280,
+      "median": 1109327,
+      "max": 1109536
+    },
+    "afterBytes": {
+      "min": 1109217,
+      "median": 1109290,
+      "max": 1109489
+    },
+    "beforeP95Ns": {
+      "min": 480800,
+      "median": 530400,
+      "max": 2510800
+    },
+    "afterP95Ns": {
+      "min": 455100,
+      "median": 533300,
+      "max": 798500
+    },
+    "allocationRatio": 0.9999666464441954,
+    "p95Ratio": 1.0054675716440422,
+    "beforeStableForks": 4,
+    "afterStableForks": 5,
+    "fasterPairs": 3,
+    "lowerAllocationPairs": 5,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 0.8830034924330618,
+        "allocationRatio": 0.999943206404154
+      },
+      {
+        "run": 2,
+        "p95Ratio": 1.0384615384615385,
+        "allocationRatio": 0.9999927883618583
+      },
+      {
+        "run": 3,
+        "p95Ratio": 1.1091930116472546,
+        "allocationRatio": 0.9999666464441954
+      },
+      {
+        "run": 4,
+        "p95Ratio": 0.6596328949270126,
+        "allocationRatio": 0.9998638872012504
+      },
+      {
+        "run": 5,
+        "p95Ratio": 0.318026127130795,
+        "allocationRatio": 0.9999576399503937
+      }
+    ]
+  },
+  {
+    "scenario": "pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width",
+    "beforeBytes": {
+      "min": 1108902,
+      "median": 1108946,
+      "max": 1109228
+    },
+    "afterBytes": {
+      "min": 1108861,
+      "median": 1108861,
+      "max": 1109075
+    },
+    "beforeP95Ns": {
+      "min": 1024800,
+      "median": 1099100,
+      "max": 2538800
+    },
+    "afterP95Ns": {
+      "min": 581900,
+      "median": 662400,
+      "max": 1376400
+    },
+    "allocationRatio": 0.9999233506410592,
+    "p95Ratio": 0.6026749158402329,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 5,
+    "lowerAllocationPairs": 5,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 0.6356516874883461,
+        "allocationRatio": 0.9999630264892659
+      },
+      {
+        "run": 2,
+        "p95Ratio": 0.5321626785551815,
+        "allocationRatio": 0.9999233506410592
+      },
+      {
+        "run": 3,
+        "p95Ratio": 0.6463700234192038,
+        "allocationRatio": 0.9999314658993252
+      },
+      {
+        "run": 4,
+        "p95Ratio": 0.4751755675322554,
+        "allocationRatio": 0.9998250763037
+      },
+      {
+        "run": 5,
+        "p95Ratio": 0.5421458956987553,
+        "allocationRatio": 0.9998620662298463
+      }
+    ]
+  }
+]

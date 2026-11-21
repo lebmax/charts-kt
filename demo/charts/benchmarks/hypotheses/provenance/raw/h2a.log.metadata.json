@@ -1,0 +1,18 @@
+{
+  "startedUtc": "2026-11-21T10:39:27.0622144Z",
+  "module": "maps-kt-charts-plotly",
+  "pairs": 5,
+  "methods": [
+    "*CoordinateHypothesesPipelinePerformanceTest.staticNumeric*",
+    "*CoordinateHypothesesPipelinePerformanceTest.liveNumericRolling100k",
+    "*CoordinateHypothesesPipelinePerformanceTest.styleOnlyNegativeControl",
+    "*CoordinateHypothesesPipelinePerformanceTest.oneAxisConversionNegativeControl"
+  ],
+  "cases": "",
+  "baselineRevision": "ae5048f",
+  "candidateRevision": "H2a-candidate",
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "harness": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-experiments\\snapshots\\H2a",
+  "finishedUtc": "2026-11-21T10:41:57.5821797Z",
+  "exitCode": 0
+}

@@ -1,0 +1,16 @@
+{
+  "startedUtc": "2026-11-21T11:44:16.0847016Z",
+  "module": "maps-kt-charts-core",
+  "pairs": 5,
+  "methods": [
+    "*BoundsImportHypothesesPipelinePerformanceTest.freshAppendResolveBoundsScenarios",
+    "*BoundsImportHypothesesPipelinePerformanceTest.freshAppendMetadataControl100k"
+  ],
+  "cases": "bounds\\.append-resolve\\.implicit-width-bars\\.rolling\\.n100000|bounds\\.append-metadata\\..*",
+  "baselineRevision": "H1-H2a-H3b-H4-H6-no-gap",
+  "candidateRevision": "H5-lazy-block-gap",
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "harness": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-experiments\\snapshots\\RetentionHarness",
+  "finishedUtc": "2026-11-21T11:45:14.7392228Z",
+  "exitCode": 0
+}

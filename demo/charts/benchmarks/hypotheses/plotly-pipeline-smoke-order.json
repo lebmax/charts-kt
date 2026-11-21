@@ -1,0 +1,16 @@
+[
+  {
+    "taskRun": "1",
+    "pair": "1",
+    "variant": "baseline",
+    "revision": "H4-validated",
+    "module": "maps-kt-charts-plotly"
+  },
+  {
+    "taskRun": "2",
+    "pair": "1",
+    "variant": "candidate",
+    "revision": "Final-candidate",
+    "module": "maps-kt-charts-plotly"
+  }
+]

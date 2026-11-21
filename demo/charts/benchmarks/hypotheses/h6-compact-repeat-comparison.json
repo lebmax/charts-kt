@@ -1,0 +1,282 @@
+[
+  {
+    "scenario": "bounds.import.n100000",
+    "beforeBytes": {
+      "min": 1226978,
+      "median": 1226983,
+      "max": 1227001
+    },
+    "afterBytes": {
+      "min": 1225564,
+      "median": 1225573,
+      "max": 1225578
+    },
+    "beforeP95Ns": {
+      "min": 540200,
+      "median": 604900,
+      "max": 775000
+    },
+    "afterP95Ns": {
+      "min": 554600,
+      "median": 578100,
+      "max": 652600
+    },
+    "allocationRatio": 0.9988508398241867,
+    "p95Ratio": 0.9556951562241692,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 3,
+    "lowerAllocationPairs": 5,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 0.8416774193548388,
+        "allocationRatio": 0.9988402485111905
+      },
+      {
+        "run": 2,
+        "p95Ratio": 0.9303040103492884,
+        "allocationRatio": 0.998840261743878
+      },
+      {
+        "run": 3,
+        "p95Ratio": 1.0788560092577286,
+        "allocationRatio": 0.9988508398241867
+      },
+      {
+        "run": 4,
+        "p95Ratio": 1.0266567937800815,
+        "allocationRatio": 0.9988540951834507
+      },
+      {
+        "run": 5,
+        "p95Ratio": 0.9850059635372295,
+        "allocationRatio": 0.9988549129937627
+      }
+    ]
+  },
+  {
+    "scenario": "bounds.import.n16",
+    "beforeBytes": {
+      "min": 3272,
+      "median": 3272,
+      "max": 3296
+    },
+    "afterBytes": {
+      "min": 1288,
+      "median": 1312,
+      "max": 1312
+    },
+    "beforeP95Ns": {
+      "min": 700,
+      "median": 800,
+      "max": 1000
+    },
+    "afterP95Ns": {
+      "min": 400,
+      "median": 400,
+      "max": 700
+    },
+    "allocationRatio": 0.40097799511002447,
+    "p95Ratio": 0.5,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 5,
+    "lowerAllocationPairs": 5,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 0.8571428571428571,
+        "allocationRatio": 0.39805825242718446
+      },
+      {
+        "run": 2,
+        "p95Ratio": 0.875,
+        "allocationRatio": 0.39364303178484106
+      },
+      {
+        "run": 3,
+        "p95Ratio": 0.4,
+        "allocationRatio": 0.40097799511002447
+      },
+      {
+        "run": 4,
+        "p95Ratio": 0.5,
+        "allocationRatio": 0.39364303178484106
+      },
+      {
+        "run": 5,
+        "p95Ratio": 0.5,
+        "allocationRatio": 0.40097799511002447
+      }
+    ]
+  },
+  {
+    "scenario": "bounds.import.n4096",
+    "beforeBytes": {
+      "min": 51136,
+      "median": 51160,
+      "max": 51168
+    },
+    "afterBytes": {
+      "min": 51136,
+      "median": 51160,
+      "max": 51168
+    },
+    "beforeP95Ns": {
+      "min": 18400,
+      "median": 19200,
+      "max": 22900
+    },
+    "afterP95Ns": {
+      "min": 18800,
+      "median": 21500,
+      "max": 25000
+    },
+    "allocationRatio": 1.0,
+    "p95Ratio": 1.1197916666666667,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 1,
+    "lowerAllocationPairs": 2,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 1.3513513513513513,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 2,
+        "p95Ratio": 0.9170305676855895,
+        "allocationRatio": 1.0006257822277846
+      },
+      {
+        "run": 3,
+        "p95Ratio": 1.0217391304347827,
+        "allocationRatio": 0.9998436522826767
+      },
+      {
+        "run": 4,
+        "p95Ratio": 1.1510416666666667,
+        "allocationRatio": 0.9993746091307066
+      },
+      {
+        "run": 5,
+        "p95Ratio": 1.1197916666666667,
+        "allocationRatio": 1.0004693366708386
+      }
+    ]
+  },
+  {
+    "scenario": "bounds.import.n600",
+    "beforeBytes": {
+      "min": 10136,
+      "median": 10160,
+      "max": 10168
+    },
+    "afterBytes": {
+      "min": 8440,
+      "median": 8464,
+      "max": 8472
+    },
+    "beforeP95Ns": {
+      "min": 3300,
+      "median": 4100,
+      "max": 5000
+    },
+    "afterP95Ns": {
+      "min": 3400,
+      "median": 4300,
+      "max": 5500
+    },
+    "allocationRatio": 0.8330708661417323,
+    "p95Ratio": 1.048780487804878,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 1,
+    "lowerAllocationPairs": 5,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 1.1063829787234043,
+        "allocationRatio": 0.8330708661417323
+      },
+      {
+        "run": 2,
+        "p95Ratio": 1.162162162162162,
+        "allocationRatio": 0.8358326756116812
+      },
+      {
+        "run": 3,
+        "p95Ratio": 0.9024390243902439,
+        "allocationRatio": 0.8324154209284028
+      },
+      {
+        "run": 4,
+        "p95Ratio": 1.1,
+        "allocationRatio": 0.8300550747442959
+      },
+      {
+        "run": 5,
+        "p95Ratio": 1.0303030303030303,
+        "allocationRatio": 0.835043409629045
+      }
+    ]
+  },
+  {
+    "scenario": "storage.small-window.rolling.w600.b1",
+    "beforeBytes": {
+      "min": 3450,
+      "median": 3482,
+      "max": 3482
+    },
+    "afterBytes": {
+      "min": 3450,
+      "median": 3482,
+      "max": 3482
+    },
+    "beforeP95Ns": {
+      "min": 2300,
+      "median": 2700,
+      "max": 3000
+    },
+    "afterP95Ns": {
+      "min": 2300,
+      "median": 2800,
+      "max": 3200
+    },
+    "allocationRatio": 1.0,
+    "p95Ratio": 1.037037037037037,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 3,
+    "lowerAllocationPairs": 1,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 1.391304347826087,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 2,
+        "p95Ratio": 1.0,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 3,
+        "p95Ratio": 0.9333333333333333,
+        "allocationRatio": 0.9908098793796669
+      },
+      {
+        "run": 4,
+        "p95Ratio": 0.9583333333333334,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 5,
+        "p95Ratio": 0.9259259259259259,
+        "allocationRatio": 1.0
+      }
+    ]
+  }
+]

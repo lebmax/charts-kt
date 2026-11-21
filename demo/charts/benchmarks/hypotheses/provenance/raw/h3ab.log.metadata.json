@@ -1,0 +1,20 @@
+{
+  "startedUtc": "2026-11-21T10:56:43.6905593Z",
+  "module": "maps-kt-charts",
+  "pairs": 5,
+  "methods": [
+    "*DecimationHypothesesPipelinePerformanceTest.uncached100kFull*",
+    "*DecimationHypothesesPipelinePerformanceTest.uncached100kTenPercentWidth390",
+    "*DecimationHypothesesPipelinePerformanceTest.dataRevisionMiss",
+    "*DecimationHypothesesPipelinePerformanceTest.panMiss",
+    "*DecimationHypothesesPipelinePerformanceTest.cached600Control",
+    "*DecimationHypothesesPipelinePerformanceTest.unsorted100kControl"
+  ],
+  "cases": "",
+  "baselineRevision": "H3a-candidate",
+  "candidateRevision": "H3ab-candidate",
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "harness": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-experiments\\snapshots\\H3ab",
+  "finishedUtc": "2026-11-21T10:59:27.9139067Z",
+  "exitCode": 0
+}

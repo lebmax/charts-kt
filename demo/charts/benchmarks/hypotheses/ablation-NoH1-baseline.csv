@@ -1,0 +1,6 @@
+"scenario","run","processId","operations","meanNs","medianNs","p95Ns","bytesPerOperation","gcDelta","warmupStable"
+"pipeline.plotly.append.numericArea.w100000.b100.v3","1","21488","504","1984393","1779000","3319000","9634488","35","true"
+"pipeline.plotly.append.numericArea.w100000.b100.v3","2","42220","497","2014058","1807000","3298100","9634508","31","true"
+"pipeline.plotly.append.numericArea.w100000.b100.v3","3","50120","509","1966988","1751900","3290600","9634183","35","true"
+"pipeline.plotly.append.numericArea.w100000.b100.v3","4","8444","495","2020945","1801400","3359300","9634505","34","true"
+"pipeline.plotly.append.numericArea.w100000.b100.v3","5","42284","507","1975357","1776500","3245300","9634490","35","true"

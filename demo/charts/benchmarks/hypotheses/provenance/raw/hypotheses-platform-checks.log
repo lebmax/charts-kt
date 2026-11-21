@@ -1,0 +1,200 @@
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :kotlinKotlinNpmCachesSetup
+> Task :kotlinNodeJsSetup UP-TO-DATE
+> Task :kotlinRestoreYarnLock SKIPPED
+> Task :kotlinYarnSetup UP-TO-DATE
+> Task :maps-kt-charts-core:jsPackageJson UP-TO-DATE
+> Task :maps-kt-charts-core:jsTestPackageJson UP-TO-DATE
+> Task :maps-kt-charts-plotly:jsPackageJson UP-TO-DATE
+> Task :maps-kt-charts-plotly:jsTestPackageJson UP-TO-DATE
+> Task :trajectory-kt:jsPackageJson UP-TO-DATE
+> Task :maps-kt-core:jsPackageJson UP-TO-DATE
+> Task :maps-kt-core:jsTestPackageJson UP-TO-DATE
+> Task :trajectory-kt:jsTestPackageJson UP-TO-DATE
+> Task :maps-kt-charts-core:jsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-charts-core:jsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-charts-plotly:jsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-charts-plotly:jsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-core:jsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-core:jsTestPublicPackageJson UP-TO-DATE
+> Task :trajectory-kt:jsPublicPackageJson UP-TO-DATE
+> Task :trajectory-kt:jsTestPublicPackageJson UP-TO-DATE
+> Task :kotlinPackageJsonUmbrella UP-TO-DATE
+> Task :rootPackageJson UP-TO-DATE
+> Task :kotlinNpmInstall UP-TO-DATE
+> Task :kotlinStoreYarnLock
+> Task :maps-kt-charts-core:kmpPartiallyResolvedDependenciesChecker
+> Task :maps-kt-charts-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :maps-kt-charts-core:compileKotlinJs
+> Task :maps-kt-charts-core:jsProcessResources NO-SOURCE
+> Task :maps-kt-charts-core:jsMainClasses
+> Task :maps-kt-charts-core:compileTestKotlinJs
+> Task :maps-kt-charts-core:jsTestProcessResources NO-SOURCE
+> Task :maps-kt-charts-core:jsTestClasses
+> Task :maps-kt-charts-core:compileTestDevelopmentExecutableKotlinJs
+> Task :maps-kt-charts-core:jsTestTestDevelopmentExecutableCompileSync
+> Task :maps-kt-charts-core:kotlinNodeJsSetup UP-TO-DATE
+
+
+space.kscience.maps.charts.XyTraversalTest.customXyDataKeepsCheapCoordinateAccessAndComputedPointsUsable[js, browser, ChromeHeadless157.0.0.0, Windows10] FAILED
+    AssertionError at C:/Users/Axiom/AppData/Local/Temp/_karma_webpack_912980/commons.js:52698
+
+> Task :maps-kt-charts-core:jsBrowserTest
+
+76 tests completed, 1 failed
+There were failing tests. See the report at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-core/build/reports/tests/jsBrowserTest/index.html
+
+> Task :maps-kt-charts-core:jsTest
+> Task :maps-kt-charts-core:compileKotlinJvm UP-TO-DATE
+> Task :maps-kt-charts-core:compileJvmMainJava NO-SOURCE
+> Task :maps-kt-charts-core:jvmProcessResources NO-SOURCE
+> Task :maps-kt-charts-core:processJvmMainResources SKIPPED
+> Task :maps-kt-charts-core:jvmMainClasses UP-TO-DATE
+> Task :maps-kt-charts-core:jvmJar UP-TO-DATE
+> Task :maps-kt-charts-core:compileTestKotlinJvm UP-TO-DATE
+> Task :maps-kt-charts-core:compileJvmTestJava NO-SOURCE
+> Task :maps-kt-charts-core:jvmTestProcessResources NO-SOURCE
+> Task :maps-kt-charts-core:processJvmTestResources SKIPPED
+> Task :maps-kt-charts-core:jvmTestClasses UP-TO-DATE
+> Task :maps-kt-charts-core:jvmTest UP-TO-DATE
+> Task :kotlinWasmKotlinNpmCachesSetup
+> Task :kotlinWasmNodeJsSetup UP-TO-DATE
+> Task :kotlinWasmRestoreYarnLock SKIPPED
+> Task :kotlinWasmYarnSetup UP-TO-DATE
+> Task :maps-kt-charts-core:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-charts:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-charts:wasmJsTestPackageJson UP-TO-DATE
+> Task :maps-kt-charts-core:wasmJsTestPackageJson UP-TO-DATE
+> Task :trajectory-kt:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-core:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-features:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-compose:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-compose:wasmJsTestPackageJson UP-TO-DATE
+> Task :maps-kt-core:wasmJsTestPackageJson UP-TO-DATE
+> Task :maps-kt-features:wasmJsTestPackageJson UP-TO-DATE
+> Task :maps-kt-geojson:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-geojson:wasmJsTestPackageJson UP-TO-DATE
+> Task :maps-kt-scheme:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-scheme:wasmJsTestPackageJson UP-TO-DATE
+> Task :trajectory-kt:wasmJsTestPackageJson UP-TO-DATE
+> Task :demo:charts:wasmJsPackageJson UP-TO-DATE
+> Task :demo:charts:wasmJsTestPackageJson UP-TO-DATE
+> Task :demo:maps-wasm:wasmJsPackageJson UP-TO-DATE
+> Task :demo:maps-wasm:wasmJsTestPackageJson UP-TO-DATE
+> Task :maps-kt-charts:wasmJsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-charts:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-charts-core:wasmJsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-charts-core:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-compose:wasmJsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-compose:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-core:wasmJsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-core:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-features:wasmJsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-features:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-geojson:wasmJsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-geojson:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-scheme:wasmJsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-scheme:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :trajectory-kt:wasmJsPublicPackageJson UP-TO-DATE
+> Task :trajectory-kt:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :demo:charts:wasmJsPublicPackageJson UP-TO-DATE
+> Task :demo:charts:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :demo:maps-wasm:wasmJsPublicPackageJson UP-TO-DATE
+> Task :demo:maps-wasm:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :kotlinWasmPackageJsonUmbrella UP-TO-DATE
+> Task :wasmRootPackageJson UP-TO-DATE
+> Task :kotlinWasmNpmInstall UP-TO-DATE
+> Task :kotlinWasmStoreYarnLock
+> Task :kotlinWasmToolingSetup UP-TO-DATE
+> Task :maps-kt-charts-core:compileKotlinWasmJs
+> Task :maps-kt-charts-core:wasmJsProcessResources NO-SOURCE
+> Task :maps-kt-charts-core:wasmJsMainClasses
+> Task :maps-kt-charts-core:compileTestKotlinWasmJs
+> Task :maps-kt-charts-core:kotlinWasmNodeJsSetup UP-TO-DATE
+> Task :maps-kt-charts-core:wasmJsTestProcessResources NO-SOURCE
+> Task :maps-kt-charts-core:wasmJsTestClasses
+> Task :maps-kt-charts-core:compileTestDevelopmentExecutableKotlinWasmJs
+> Task :maps-kt-charts-core:wasmJsTestTestDevelopmentExecutableCompileSync
+
+> Task :maps-kt-charts-core:wasmJsBrowserTest
+
+
+space.kscience.maps.charts.XyTraversalTest.customXyDataKeepsCheapCoordinateAccessAndComputedPointsUsable[wasmJs, browser, ChromeHeadless157.0.0.0, Windows10] FAILED
+    RuntimeError at C:/Users/Axiom/AppData/Local/Temp/_karma_webpack_292298/88d6bc3c39d30c6e9f24.wasm:-1
+
+> Task :maps-kt-charts-core:wasmJsBrowserTest
+
+76 tests completed, 1 failed
+There were failing tests. See the report at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-core/build/reports/tests/wasmJsBrowserTest/index.html
+
+> Task :maps-kt-charts-core:wasmJsTest
+> Task :maps-kt-charts-core:allTests FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+89 actionable tasks: 18 executed, 71 up-to-date
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':maps-kt-charts-core:allTests'.
+> There were failing tests. See the report at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-core/build/reports/tests/allTests/index.html
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 51s
