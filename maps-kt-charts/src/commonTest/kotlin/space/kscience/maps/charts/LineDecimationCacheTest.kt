@@ -4,8 +4,24 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotSame
 import kotlin.test.assertSame
+import kotlin.test.assertFailsWith
 
 class LineDecimationCacheTest {
+    @Test
+    fun invalidPixelWidthsRemainRejectedForWholeRangeResults() {
+        for (points in listOf(listOf(ChartPoint(0, 1), ChartPoint(1, 2)), listOf(ChartPoint(1, 2), ChartPoint(0, 1)))) {
+            val store = ChartDataStore()
+            val key = store.addXy("data", xyData(points))
+            val layer = LineChartLayer("line", key)
+            val chart = resolveChart(ChartSpec(listOf(layer)), store.snapshot).requireResolved()
+            for (width in listOf(0, -1)) {
+                assertFailsWith<IllegalArgumentException> {
+                    LineDecimationCache().get(chart, layer, ChartRange(0.0, 1.0), ChartScale.Linear, width)
+                }
+            }
+        }
+    }
+
     @Test
     fun hitsPromoteEntriesWithoutChangingBoundedEviction() {
         val store = ChartDataStore()

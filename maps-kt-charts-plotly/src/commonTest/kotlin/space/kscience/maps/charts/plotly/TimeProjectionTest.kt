@@ -20,8 +20,55 @@ import space.kscience.maps.charts.xyData
 import space.kscience.plotly.models.FillType
 import space.kscience.plotly.models.Scatter
 import kotlin.time.Instant
+import kotlinx.datetime.TimeZone
 
 class TimeProjectionTest {
+    @Test
+    fun sharedTimeStringsStillHaveSeparatePublishedValueContainers() {
+        val store = ChartDataStore()
+        val key = store.addXy("time", xyData(listOf(ChartPoint(1000, 2), ChartPoint(2000, 3))))
+        val plot = chart {
+            xAxis = ChartAxis(scale = ChartScale.Time())
+            line("first", key)
+            scatter("second", key)
+        }.toPlotly(store.snapshot)
+        val first = plot.data[0].x
+        val second = plot.data[1].x
+        assertSame(first.value, first.value)
+        assertNotSame(first.value, second.value)
+        assertNotSame(requireNotNull(first.value).list, requireNotNull(second.value).list)
+        val input = mutableListOf("external-first", "external-second")
+        first.strings = input
+        input[0] = "mutated-after-publishing"
+        assertEquals(listOf("external-first", "external-second"), first.strings.toList())
+        assertEquals(listOf(isoTimestamp(1000.0), isoTimestamp(2000.0)), second.strings.toList())
+    }
+
+    @Test
+    fun changingTimeZoneKeepsUtcIsoCoordinatesAcrossTheYearBoundary() = runTest {
+        val store = ChartDataStore()
+        val epoch = Instant.parse("2024-12-31T23:59:59.999Z").toEpochMilliseconds()
+        val key = store.addXy("time", xyData(listOf(ChartPoint(epoch.toDouble(), 2.0), ChartPoint((epoch + 1).toDouble(), 3.0))))
+        val snapshot = store.snapshot
+        val spec = chart {
+            xAxis = ChartAxis(scale = ChartScale.Time())
+            line("line", key)
+            area("area", key, baseline = 1.0)
+        }
+        val controller = ChartController(spec, store)
+        val binding = controller.bindPlotly(this)
+        try {
+            for (zone in listOf(TimeZone.of("Europe/Berlin"), TimeZone.UTC)) {
+                controller.replaceSpec(spec.copy(xAxis = ChartAxis(scale = ChartScale.Time(zone))))
+                runCurrent()
+                assertEquals(listOf("2024-12-31T23:59:59.999Z", "2025-01-01T00:00:00Z"), binding.plot.data[0].x.strings.toList())
+                assertSame(snapshot, store.snapshot)
+            }
+        } finally {
+            binding.close()
+        }
+    }
+
     @Test
     fun emptyAndSinglePointAreasPreserveTimeClosure() {
         for (points in listOf(emptyList(), listOf(ChartPoint(1000, 2000)))) {

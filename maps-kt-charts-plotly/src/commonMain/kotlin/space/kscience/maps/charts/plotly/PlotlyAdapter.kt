@@ -155,7 +155,7 @@ public class PlotlyBinding internal constructor(
                 timeCoordinates = reconcileTrace(oldTrace, oldLayer, layer, previous, next, stackContextChanged, bases, timeCoordinates)
                 oldTrace
             } else {
-                if (timeCoordinates == null && next.spec.projectsTime(layer, true, true)) timeCoordinates = TimeCoordinateContext()
+                if (timeCoordinates == null && next.spec.reusesTime(layer, true, true)) timeCoordinates = TimeCoordinateContext()
                 createTrace(layer, next, bases, timeCoordinates)
             }
             layer.id to trace
@@ -215,7 +215,7 @@ private fun reconcileTrace(
     val baseChanged = nextLayer is BarChartLayer && (dataChanged || layerKindChanged || stackContextChanged || barBaselineChanged)
     val widthChanged = dataChanged || layerKindChanged || barWidthChanged
     if (xCoordinatesChanged || yCoordinatesChanged || baseChanged || widthChanged) {
-        if (projections == null && next.spec.projectsTime(nextLayer, xCoordinatesChanged, yCoordinatesChanged)) {
+        if (projections == null && next.spec.reusesTime(nextLayer, xCoordinatesChanged, yCoordinatesChanged)) {
             projections = TimeCoordinateContext()
         }
         applyLayerCoordinates(
@@ -547,9 +547,16 @@ private fun ChartSpec.projectsTime(layer: ChartLayer, xChanged: Boolean, yChange
         yChanged && yAxis.scale is ChartScale.Time && layer !is BarChartLayer)
 
 private fun ChartSpec.timeCoordinateContext(): TimeCoordinateContext? =
-    if ((xAxis.scale is ChartScale.Time || yAxis.scale is ChartScale.Time) && layers.any { projectsTime(it, true, true) }) {
+    if ((xAxis.scale is ChartScale.Time || yAxis.scale is ChartScale.Time) && layers.any { reusesTime(it, true, true) }) {
         TimeCoordinateContext()
     } else null
+
+private fun ChartSpec.reusesTime(layer: ChartLayer, xChanged: Boolean, yChanged: Boolean): Boolean {
+    if (layer !is XYChartLayer || !projectsTime(layer, xChanged, yChanged)) return false
+    return layers.any { other ->
+        other !== layer && other is XYChartLayer && other.data === layer.data && projectsTime(other, xChanged, yChanged)
+    }
+}
 
 /** Owned only by one synchronous conversion; no snapshot history survives it. */
 private class TimeCoordinateContext {

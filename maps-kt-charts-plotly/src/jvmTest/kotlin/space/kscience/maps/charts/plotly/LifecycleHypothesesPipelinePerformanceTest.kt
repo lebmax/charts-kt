@@ -15,13 +15,19 @@ import kotlin.test.assertFalse
 import kotlin.test.assertSame
 import space.kscience.maps.charts.*
 import space.kscience.maps.charts.benchmarks.ChartBenchmark
+import kotlin.time.Instant
 
 class LifecycleHypothesesPipelinePerformanceTest {
     @Test
-    fun closedBindingsReleaseControllersAndSupersededPayloads() {
+    fun closedBindingsReleaseControllersAndSupersededPayloads() = verifyReleased(time = false)
+
+    @Test
+    fun closedTimeBindingsReleaseControllersAndSupersededPayloads() = verifyReleased(time = true)
+
+    private fun verifyReleased(time: Boolean) {
         if (!ChartBenchmark.enabled) return
 
-        val fixture = completedLifecycleFixture()
+        val fixture = completedLifecycleFixture(time)
         val heapBefore = usedHeapBytes()
         for (attempt in 0 until MAX_GC_RETRIES) {
             if (fixture.weakReferences.all { it.get() == null }) break
@@ -34,7 +40,7 @@ class LifecycleHypothesesPipelinePerformanceTest {
         val heapAfter = usedHeapBytes()
         println(
             "CHART_LIFECYCLE,cycles=$LIFECYCLE_CYCLES,cleared=$cleared," +
-                "heapBefore=$heapBefore,heapAfter=$heapAfter",
+                "heapBefore=$heapBefore,heapAfter=$heapAfter,time=$time",
         )
         assertEquals(
             fixture.weakReferences.size,
@@ -52,17 +58,19 @@ class LifecycleHypothesesPipelinePerformanceTest {
         Reference.reachabilityFence(fixture)
     }
 
-    private fun completedLifecycleFixture(): LifecycleFixture = runBlocking { runLifecycleCycles() }
+    private fun completedLifecycleFixture(time: Boolean): LifecycleFixture = runBlocking { runLifecycleCycles(time) }
 
-    private suspend fun runLifecycleCycles(): LifecycleFixture {
+    private suspend fun runLifecycleCycles(time: Boolean): LifecycleFixture {
         val storeA = ChartDataStore()
         val storeB = ChartDataStore()
         val keyA = storeA.addXy("a", xyData(listOf(INITIAL_SAMPLE_A)))
         val keyB = storeB.addXy("b", xyData(listOf(SAMPLE_B)))
         val source = composeChartDataSources(storeA, storeB)
         val spec = chart {
+            if (time) xAxis = ChartAxis(scale = ChartScale.Time())
             line("a", keyA)
             line("b", keyB)
+            if (time) area("area-a", keyA, baseline = 1.0)
         }
         val snapshotB = storeB.snapshot
         val payloadB = snapshotB.require(keyB).data
@@ -79,6 +87,7 @@ class LifecycleHypothesesPipelinePerformanceTest {
                 snapshotB = snapshotB,
                 payloadB = payloadB,
                 cycle = cycle,
+                time = time,
             )
         }
 
@@ -112,6 +121,7 @@ class LifecycleHypothesesPipelinePerformanceTest {
         snapshotB: ChartDataSnapshot,
         payloadB: XyData,
         cycle: Int,
+        time: Boolean,
     ): List<WeakReference<Any>> {
         val oldSnapshotA = storeA.snapshot
         val oldPayloadA = oldSnapshotA.require(keyA).data
@@ -149,14 +159,18 @@ class LifecycleHypothesesPipelinePerformanceTest {
             assertEquals(nextSourceRevision, binding.appliedDataRevision.value)
             assertEquals(nextSample, currentPayloadA.points.last())
             assertEquals((cycle + 1).toLong(), currentPayloadA.sampleIdAt(currentPayloadA.size - 1))
-            assertEquals(nextSample.x, binding.plot.data[0].x.doubles.last())
+            if (time) {
+                assertEquals(Instant.fromEpochMilliseconds(nextSample.x.toLong()).toString(), binding.plot.data[0].x.strings.last())
+            } else assertEquals(nextSample.x, binding.plot.data[0].x.doubles.last())
             assertEquals(nextSample.y, binding.plot.data[0].y.doubles.last())
 
             assertSame(snapshotB, storeB.snapshot)
             assertSame(payloadB, storeB.snapshot.require(keyB).data)
             assertSame(payloadB, source.snapshot.require(keyB).data)
             assertEquals(SAMPLE_B, payloadB.points.last())
-            assertEquals(SAMPLE_B.x, binding.plot.data[1].x.doubles.last())
+            if (time) {
+                assertEquals(Instant.fromEpochMilliseconds(SAMPLE_B.x.toLong()).toString(), binding.plot.data[1].x.strings.last())
+            } else assertEquals(SAMPLE_B.x, binding.plot.data[1].x.doubles.last())
             assertEquals(SAMPLE_B.y, binding.plot.data[1].y.doubles.last())
 
             assertEquals(oldDataRevision, oldSnapshotA.revision)
