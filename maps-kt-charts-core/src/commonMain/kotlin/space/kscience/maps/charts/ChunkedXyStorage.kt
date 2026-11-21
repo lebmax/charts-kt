@@ -56,6 +56,46 @@ internal class ChunkedXyStorage private constructor(
         return blocks[position ushr BLOCK_SHIFT].points[position and BLOCK_MASK]!!
     }
 
+    fun listIterator(index: Int): ListIterator<ChartPoint> {
+        if (index < 0 || index > size) throw IndexOutOfBoundsException("Index $index, size $size")
+        return object : ListIterator<ChartPoint> {
+            private var cursor = index
+            private var blockIndex = (headOffset + index) ushr BLOCK_SHIFT
+            private var slot = (headOffset + index) and BLOCK_MASK
+            private var values = blocks.getOrNull(blockIndex)?.points
+
+            override fun hasNext(): Boolean = cursor < size
+            override fun hasPrevious(): Boolean = cursor > 0
+            override fun nextIndex(): Int = cursor
+            override fun previousIndex(): Int = cursor - 1
+
+            override fun next(): ChartPoint {
+                if (!hasNext()) throw NoSuchElementException()
+                if (slot == BLOCK_SIZE) {
+                    blockIndex++
+                    slot = 0
+                    values = blocks[blockIndex].points
+                }
+                val point = values!![slot]!!
+                slot++
+                cursor++
+                return point
+            }
+
+            override fun previous(): ChartPoint {
+                if (!hasPrevious()) throw NoSuchElementException()
+                if (slot == 0) {
+                    blockIndex--
+                    slot = BLOCK_SIZE
+                    values = blocks[blockIndex].points
+                }
+                slot--
+                cursor--
+                return values!![slot]!!
+            }
+        }
+    }
+
     fun idAt(index: Int): Long {
         checkIndex(index)
         val position = headOffset + index

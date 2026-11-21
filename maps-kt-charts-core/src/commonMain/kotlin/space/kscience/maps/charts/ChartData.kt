@@ -59,6 +59,9 @@ internal class OwnedXyData private constructor(
     override val points: List<ChartPoint> = object : AbstractList<ChartPoint>() {
         override val size: Int get() = storage.size
         override fun get(index: Int): ChartPoint = storage.pointAt(index)
+        override fun iterator(): Iterator<ChartPoint> = storage.listIterator(0)
+        override fun listIterator(): ListIterator<ChartPoint> = storage.listIterator(0)
+        override fun listIterator(index: Int): ListIterator<ChartPoint> = storage.listIterator(index)
     }
 
     fun append(appends: List<AppendOperation>): OwnedXyData {
