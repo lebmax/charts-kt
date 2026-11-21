@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "primed_width.current_only",
+    "beforeDeltaBytes": {
+      "min": 3361264,
+      "median": 3381472,
+      "max": 3382584
+    },
+    "afterDeltaBytes": {
+      "min": 3319800,
+      "median": 3362040,
+      "max": 3430920
+    },
+    "deltaRatio": 0.994253390239517,
+    "note": "Used-heap delta after requested GC; not an exact object-graph size or native-memory measurement."
+  },
+  {
+    "scenario": "primed_width.retained_snapshots",
+    "beforeDeltaBytes": {
+      "min": 3753792,
+      "median": 3754296,
+      "max": 3805568
+    },
+    "afterDeltaBytes": {
+      "min": 3753248,
+      "median": 3753952,
+      "max": 3775168
+    },
+    "deltaRatio": 0.9999083716361203,
+    "note": "Used-heap delta after requested GC; not an exact object-graph size or native-memory measurement."
+  }
+]

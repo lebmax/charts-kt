@@ -1,0 +1,6 @@
+"scenario","run","processId","operations","meanNs","medianNs","p95Ns","bytesPerOperation","gcDelta","warmupStable"
+"bounds.append-metadata.rolling.n100000.b1.control","1","21428","310160","3224","3100","3900","4941","5","true"
+"bounds.append-metadata.rolling.n100000.b1.control","2","10560","306333","3264","3300","3900","4941","5","true"
+"bounds.append-metadata.rolling.n100000.b1.control","3","51040","289905","3449","3300","3900","4919","5","true"
+"bounds.append-metadata.rolling.n100000.b1.control","4","43168","245199","4078","4200","4900","4989","4","true"
+"bounds.append-metadata.rolling.n100000.b1.control","5","22940","304146","3288","3200","3800","4941","5","true"

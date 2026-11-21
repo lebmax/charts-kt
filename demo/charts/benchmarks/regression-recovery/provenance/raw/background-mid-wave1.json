@@ -1,0 +1,1058 @@
+[
+  {
+    "ProcessName": "browser",
+    "Id": 9756,
+    "CPU": 1226.359375,
+    "WorkingSetBytes": 422912000
+  },
+  {
+    "ProcessName": "ChatGPT",
+    "Id": 41576,
+    "CPU": 750.1875,
+    "WorkingSetBytes": 719994880
+  },
+  {
+    "ProcessName": "java",
+    "Id": 21868,
+    "CPU": 613.109375,
+    "WorkingSetBytes": 1621192704
+  },
+  {
+    "ProcessName": "codex",
+    "Id": 43204,
+    "CPU": 565.09375,
+    "WorkingSetBytes": 761548800
+  },
+  {
+    "ProcessName": "java",
+    "Id": 45668,
+    "CPU": 325.21875,
+    "WorkingSetBytes": 1298092032
+  },
+  {
+    "ProcessName": "explorer",
+    "Id": 9220,
+    "CPU": 284.703125,
+    "WorkingSetBytes": 379080704
+  },
+  {
+    "ProcessName": "java",
+    "Id": 33872,
+    "CPU": 209.15625,
+    "WorkingSetBytes": 1509040128
+  },
+  {
+    "ProcessName": "Telegram",
+    "Id": 3432,
+    "CPU": 193.21875,
+    "WorkingSetBytes": 212385792
+  },
+  {
+    "ProcessName": "ChatGPT",
+    "Id": 23460,
+    "CPU": 177.8125,
+    "WorkingSetBytes": 339791872
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 14904,
+    "CPU": 165.75,
+    "WorkingSetBytes": 74055680
+  },
+  {
+    "ProcessName": "ipf_helper",
+    "Id": 7568,
+    "CPU": 152.28125,
+    "WorkingSetBytes": 13144064
+  },
+  {
+    "ProcessName": "ChatGPT",
+    "Id": 31676,
+    "CPU": 132.296875,
+    "WorkingSetBytes": 111460352
+  },
+  {
+    "ProcessName": "java",
+    "Id": 34924,
+    "CPU": 130.0,
+    "WorkingSetBytes": 60022784
+  },
+  {
+    "ProcessName": "ChatGPT",
+    "Id": 15820,
+    "CPU": 90.375,
+    "WorkingSetBytes": 116469760
+  },
+  {
+    "ProcessName": "ChatGPT",
+    "Id": 32988,
+    "CPU": 84.78125,
+    "WorkingSetBytes": 234840064
+  },
+  {
+    "ProcessName": "com.docker.backend",
+    "Id": 49424,
+    "CPU": 78.25,
+    "WorkingSetBytes": 155480064
+  },
+  {
+    "ProcessName": "java",
+    "Id": 34568,
+    "CPU": 64.578125,
+    "WorkingSetBytes": 472719360
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 41796,
+    "CPU": 61.734375,
+    "WorkingSetBytes": 544628736
+  },
+  {
+    "ProcessName": "java",
+    "Id": 12200,
+    "CPU": 61.265625,
+    "WorkingSetBytes": 504385536
+  },
+  {
+    "ProcessName": "sihost",
+    "Id": 5876,
+    "CPU": 58.046875,
+    "WorkingSetBytes": 53702656
+  },
+  {
+    "ProcessName": "ctfmon",
+    "Id": 14180,
+    "CPU": 47.765625,
+    "WorkingSetBytes": 35880960
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 11320,
+    "CPU": 34.765625,
+    "WorkingSetBytes": 24993792
+  },
+  {
+    "ProcessName": "python",
+    "Id": 14144,
+    "CPU": 28.46875,
+    "WorkingSetBytes": 71528448
+  },
+  {
+    "ProcessName": "svchost",
+    "Id": 7880,
+    "CPU": 28.359375,
+    "WorkingSetBytes": 52371456
+  },
+  {
+    "ProcessName": "TextInputHost",
+    "Id": 10316,
+    "CPU": 26.953125,
+    "WorkingSetBytes": 89329664
+  },
+  {
+    "ProcessName": "python",
+    "Id": 39256,
+    "CPU": 26.1875,
+    "WorkingSetBytes": 38289408
+  },
+  {
+    "ProcessName": "taskhostw",
+    "Id": 8204,
+    "CPU": 25.296875,
+    "WorkingSetBytes": 23457792
+  },
+  {
+    "ProcessName": "PowerMgr",
+    "Id": 8224,
+    "CPU": 25.109375,
+    "WorkingSetBytes": 11071488
+  },
+  {
+    "ProcessName": "python",
+    "Id": 5284,
+    "CPU": 22.84375,
+    "WorkingSetBytes": 73822208
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 14112,
+    "CPU": 21.921875,
+    "WorkingSetBytes": 107704320
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 26820,
+    "CPU": 21.515625,
+    "WorkingSetBytes": 90497024
+  },
+  {
+    "ProcessName": "python",
+    "Id": 21644,
+    "CPU": 20.734375,
+    "WorkingSetBytes": 36290560
+  },
+  {
+    "ProcessName": "java",
+    "Id": 32324,
+    "CPU": 18.8125,
+    "WorkingSetBytes": 27697152
+  },
+  {
+    "ProcessName": "ChatGPT",
+    "Id": 36740,
+    "CPU": 18.25,
+    "WorkingSetBytes": 49033216
+  },
+  {
+    "ProcessName": "ChatGPT",
+    "Id": 8124,
+    "CPU": 17.59375,
+    "WorkingSetBytes": 200871936
+  },
+  {
+    "ProcessName": "msrdc",
+    "Id": 32520,
+    "CPU": 16.65625,
+    "WorkingSetBytes": 46456832
+  },
+  {
+    "ProcessName": "Docker Desktop",
+    "Id": 23224,
+    "CPU": 16.515625,
+    "WorkingSetBytes": 114348032
+  },
+  {
+    "ProcessName": "python",
+    "Id": 16160,
+    "CPU": 14.8125,
+    "WorkingSetBytes": 75952128
+  },
+  {
+    "ProcessName": "python",
+    "Id": 51080,
+    "CPU": 14.0,
+    "WorkingSetBytes": 36380672
+  },
+  {
+    "ProcessName": "python",
+    "Id": 10308,
+    "CPU": 13.9375,
+    "WorkingSetBytes": 36306944
+  },
+  {
+    "ProcessName": "python",
+    "Id": 22948,
+    "CPU": 13.890625,
+    "WorkingSetBytes": 36667392
+  },
+  {
+    "ProcessName": "python",
+    "Id": 41544,
+    "CPU": 13.8125,
+    "WorkingSetBytes": 74629120
+  },
+  {
+    "ProcessName": "StartMenuExperienceHost",
+    "Id": 12748,
+    "CPU": 13.421875,
+    "WorkingSetBytes": 174731264
+  },
+  {
+    "ProcessName": "java",
+    "Id": 52700,
+    "CPU": 13.40625,
+    "WorkingSetBytes": 415199232
+  },
+  {
+    "ProcessName": "svchost",
+    "Id": 6364,
+    "CPU": 13.359375,
+    "WorkingSetBytes": 45580288
+  },
+  {
+    "ProcessName": "python",
+    "Id": 32944,
+    "CPU": 11.9375,
+    "WorkingSetBytes": 72540160
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 9280,
+    "CPU": 11.390625,
+    "WorkingSetBytes": 21938176
+  },
+  {
+    "ProcessName": "gitcontribute",
+    "Id": 9640,
+    "CPU": 11.359375,
+    "WorkingSetBytes": 76533760
+  },
+  {
+    "ProcessName": "SearchHost",
+    "Id": 12708,
+    "CPU": 10.03125,
+    "WorkingSetBytes": 142434304
+  },
+  {
+    "ProcessName": "java",
+    "Id": 48388,
+    "CPU": 9.484375,
+    "WorkingSetBytes": 161751040
+  },
+  {
+    "ProcessName": "java",
+    "Id": 35868,
+    "CPU": 9.40625,
+    "WorkingSetBytes": 161812480
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 51208,
+    "CPU": 9.25,
+    "WorkingSetBytes": 100356096
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 38536,
+    "CPU": 9.15625,
+    "WorkingSetBytes": 159309824
+  },
+  {
+    "ProcessName": "python",
+    "Id": 42668,
+    "CPU": 9.109375,
+    "WorkingSetBytes": 673546240
+  },
+  {
+    "ProcessName": "java",
+    "Id": 12128,
+    "CPU": 8.875,
+    "WorkingSetBytes": 159305728
+  },
+  {
+    "ProcessName": "python",
+    "Id": 2664,
+    "CPU": 8.546875,
+    "WorkingSetBytes": 42307584
+  },
+  {
+    "ProcessName": "LockApp",
+    "Id": 8000,
+    "CPU": 8.453125,
+    "WorkingSetBytes": 128774144
+  },
+  {
+    "ProcessName": "python",
+    "Id": 37100,
+    "CPU": 8.203125,
+    "WorkingSetBytes": 673558528
+  },
+  {
+    "ProcessName": "codex-code-mode-host",
+    "Id": 21776,
+    "CPU": 8.09375,
+    "WorkingSetBytes": 33030144
+  },
+  {
+    "ProcessName": "python",
+    "Id": 40048,
+    "CPU": 8.046875,
+    "WorkingSetBytes": 673579008
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 22432,
+    "CPU": 8.015625,
+    "WorkingSetBytes": 101171200
+  },
+  {
+    "ProcessName": "RtkAudUService64",
+    "Id": 18352,
+    "CPU": 7.984375,
+    "WorkingSetBytes": 12267520
+  },
+  {
+    "ProcessName": "python",
+    "Id": 23132,
+    "CPU": 7.78125,
+    "WorkingSetBytes": 98742272
+  },
+  {
+    "ProcessName": "python",
+    "Id": 35296,
+    "CPU": 7.75,
+    "WorkingSetBytes": 110501888
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 13644,
+    "CPU": 7.734375,
+    "WorkingSetBytes": 322949120
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 14928,
+    "CPU": 7.671875,
+    "WorkingSetBytes": 82591744
+  },
+  {
+    "ProcessName": "RuntimeBroker",
+    "Id": 13060,
+    "CPU": 7.578125,
+    "WorkingSetBytes": 63873024
+  },
+  {
+    "ProcessName": "MicrosoftStartFeedProvider",
+    "Id": 13556,
+    "CPU": 7.578125,
+    "WorkingSetBytes": 51785728
+  },
+  {
+    "ProcessName": "python",
+    "Id": 27720,
+    "CPU": 7.375,
+    "WorkingSetBytes": 153649152
+  },
+  {
+    "ProcessName": "python",
+    "Id": 16096,
+    "CPU": 7.28125,
+    "WorkingSetBytes": 673415168
+  },
+  {
+    "ProcessName": "gitcontribute",
+    "Id": 12116,
+    "CPU": 7.0625,
+    "WorkingSetBytes": 69935104
+  },
+  {
+    "ProcessName": "java",
+    "Id": 36988,
+    "CPU": 7.0,
+    "WorkingSetBytes": 146968576
+  },
+  {
+    "ProcessName": "java",
+    "Id": 47960,
+    "CPU": 6.703125,
+    "WorkingSetBytes": 272269312
+  },
+  {
+    "ProcessName": "RuntimeBroker",
+    "Id": 14936,
+    "CPU": 6.6875,
+    "WorkingSetBytes": 31653888
+  },
+  {
+    "ProcessName": "java",
+    "Id": 36604,
+    "CPU": 6.578125,
+    "WorkingSetBytes": 147836928
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 6000,
+    "CPU": 6.53125,
+    "WorkingSetBytes": 104943616
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 14620,
+    "CPU": 6.140625,
+    "WorkingSetBytes": 43028480
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 52548,
+    "CPU": 6.09375,
+    "WorkingSetBytes": 105041920
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 10320,
+    "CPU": 6.03125,
+    "WorkingSetBytes": 11833344
+  },
+  {
+    "ProcessName": "WidgetService",
+    "Id": 15332,
+    "CPU": 5.90625,
+    "WorkingSetBytes": 35328000
+  },
+  {
+    "ProcessName": "node",
+    "Id": 20784,
+    "CPU": 5.859375,
+    "WorkingSetBytes": 68263936
+  },
+  {
+    "ProcessName": "python",
+    "Id": 36928,
+    "CPU": 5.828125,
+    "WorkingSetBytes": 110780416
+  },
+  {
+    "ProcessName": "python",
+    "Id": 47848,
+    "CPU": 5.734375,
+    "WorkingSetBytes": 166477824
+  },
+  {
+    "ProcessName": "python",
+    "Id": 47584,
+    "CPU": 5.71875,
+    "WorkingSetBytes": 42422272
+  },
+  {
+    "ProcessName": "python",
+    "Id": 45236,
+    "CPU": 5.671875,
+    "WorkingSetBytes": 110419968
+  },
+  {
+    "ProcessName": "python",
+    "Id": 17180,
+    "CPU": 5.671875,
+    "WorkingSetBytes": 673284096
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 10104,
+    "CPU": 5.640625,
+    "WorkingSetBytes": 70553600
+  },
+  {
+    "ProcessName": "python",
+    "Id": 46828,
+    "CPU": 5.640625,
+    "WorkingSetBytes": 42295296
+  },
+  {
+    "ProcessName": "openvpn-gui",
+    "Id": 16852,
+    "CPU": 5.578125,
+    "WorkingSetBytes": 21598208
+  },
+  {
+    "ProcessName": "python",
+    "Id": 29728,
+    "CPU": 5.46875,
+    "WorkingSetBytes": 117944320
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 27284,
+    "CPU": 5.453125,
+    "WorkingSetBytes": 43012096
+  },
+  {
+    "ProcessName": "python",
+    "Id": 19136,
+    "CPU": 5.34375,
+    "WorkingSetBytes": 113369088
+  },
+  {
+    "ProcessName": "python",
+    "Id": 30464,
+    "CPU": 5.21875,
+    "WorkingSetBytes": 673370112
+  },
+  {
+    "ProcessName": "python",
+    "Id": 48904,
+    "CPU": 5.203125,
+    "WorkingSetBytes": 113532928
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 50784,
+    "CPU": 4.875,
+    "WorkingSetBytes": 105041920
+  },
+  {
+    "ProcessName": "ShellHost",
+    "Id": 13804,
+    "CPU": 4.859375,
+    "WorkingSetBytes": 177217536
+  },
+  {
+    "ProcessName": "gitcontribute",
+    "Id": 40484,
+    "CPU": 4.78125,
+    "WorkingSetBytes": 75759616
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 13536,
+    "CPU": 4.71875,
+    "WorkingSetBytes": 18653184
+  },
+  {
+    "ProcessName": "python",
+    "Id": 26704,
+    "CPU": 4.703125,
+    "WorkingSetBytes": 164749312
+  },
+  {
+    "ProcessName": "conhost",
+    "Id": 30284,
+    "CPU": 4.671875,
+    "WorkingSetBytes": 16609280
+  },
+  {
+    "ProcessName": "java",
+    "Id": 51720,
+    "CPU": 4.65625,
+    "WorkingSetBytes": 161095680
+  },
+  {
+    "ProcessName": "python",
+    "Id": 34892,
+    "CPU": 4.640625,
+    "WorkingSetBytes": 38141952
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 10512,
+    "CPU": 4.609375,
+    "WorkingSetBytes": 86278144
+  },
+  {
+    "ProcessName": "python",
+    "Id": 36680,
+    "CPU": 4.53125,
+    "WorkingSetBytes": 38158336
+  },
+  {
+    "ProcessName": "python",
+    "Id": 22840,
+    "CPU": 4.484375,
+    "WorkingSetBytes": 109846528
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 5244,
+    "CPU": 4.46875,
+    "WorkingSetBytes": 43466752
+  },
+  {
+    "ProcessName": "python",
+    "Id": 40940,
+    "CPU": 4.4375,
+    "WorkingSetBytes": 611852288
+  },
+  {
+    "ProcessName": "gitcontribute",
+    "Id": 21168,
+    "CPU": 4.3125,
+    "WorkingSetBytes": 69431296
+  },
+  {
+    "ProcessName": "python",
+    "Id": 47028,
+    "CPU": 4.078125,
+    "WorkingSetBytes": 166522880
+  },
+  {
+    "ProcessName": "python",
+    "Id": 9856,
+    "CPU": 4.03125,
+    "WorkingSetBytes": 167571456
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 21780,
+    "CPU": 3.984375,
+    "WorkingSetBytes": 122875904
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 46624,
+    "CPU": 3.9375,
+    "WorkingSetBytes": 121974784
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 34040,
+    "CPU": 3.90625,
+    "WorkingSetBytes": 120279040
+  },
+  {
+    "ProcessName": "java",
+    "Id": 49464,
+    "CPU": 3.78125,
+    "WorkingSetBytes": 118972416
+  },
+  {
+    "ProcessName": "python",
+    "Id": 20948,
+    "CPU": 3.53125,
+    "WorkingSetBytes": 57864192
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 21604,
+    "CPU": 3.515625,
+    "WorkingSetBytes": 73142272
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 47012,
+    "CPU": 3.484375,
+    "WorkingSetBytes": 121348096
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 14448,
+    "CPU": 3.359375,
+    "WorkingSetBytes": 43970560
+  },
+  {
+    "ProcessName": "python",
+    "Id": 45000,
+    "CPU": 3.234375,
+    "WorkingSetBytes": 116609024
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 23868,
+    "CPU": 3.21875,
+    "WorkingSetBytes": 201793536
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 35324,
+    "CPU": 3.203125,
+    "WorkingSetBytes": 43933696
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 3952,
+    "CPU": 3.171875,
+    "WorkingSetBytes": 73994240
+  },
+  {
+    "ProcessName": "tposd",
+    "Id": 10804,
+    "CPU": 3.140625,
+    "WorkingSetBytes": 17772544
+  },
+  {
+    "ProcessName": "LenovoVantage-(GenericMessagingAddin)",
+    "Id": 2704,
+    "CPU": 3.109375,
+    "WorkingSetBytes": 8167424
+  },
+  {
+    "ProcessName": "gitcontribute",
+    "Id": 2300,
+    "CPU": 3.109375,
+    "WorkingSetBytes": 135741440
+  },
+  {
+    "ProcessName": "node",
+    "Id": 46976,
+    "CPU": 3.03125,
+    "WorkingSetBytes": 68734976
+  },
+  {
+    "ProcessName": "AppActions",
+    "Id": 18060,
+    "CPU": 3.03125,
+    "WorkingSetBytes": 42692608
+  },
+  {
+    "ProcessName": "com.docker.backend",
+    "Id": 43956,
+    "CPU": 3.015625,
+    "WorkingSetBytes": 64737280
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 41052,
+    "CPU": 2.984375,
+    "WorkingSetBytes": 43909120
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 48352,
+    "CPU": 2.9375,
+    "WorkingSetBytes": 99160064
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 12836,
+    "CPU": 2.9375,
+    "WorkingSetBytes": 4595712
+  },
+  {
+    "ProcessName": "gitcontribute",
+    "Id": 21180,
+    "CPU": 2.921875,
+    "WorkingSetBytes": 133259264
+  },
+  {
+    "ProcessName": "gitcontribute",
+    "Id": 12612,
+    "CPU": 2.921875,
+    "WorkingSetBytes": 148566016
+  },
+  {
+    "ProcessName": "svchost",
+    "Id": 11784,
+    "CPU": 2.828125,
+    "WorkingSetBytes": 32198656
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 43376,
+    "CPU": 2.734375,
+    "WorkingSetBytes": 48869376
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 30380,
+    "CPU": 2.71875,
+    "WorkingSetBytes": 70270976
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 51268,
+    "CPU": 2.609375,
+    "WorkingSetBytes": 120655872
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 40212,
+    "CPU": 2.46875,
+    "WorkingSetBytes": 10153984
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 13052,
+    "CPU": 2.3125,
+    "WorkingSetBytes": 5734400
+  },
+  {
+    "ProcessName": "python",
+    "Id": 36840,
+    "CPU": 2.3125,
+    "WorkingSetBytes": 52105216
+  },
+  {
+    "ProcessName": "python",
+    "Id": 11612,
+    "CPU": 2.21875,
+    "WorkingSetBytes": 25534464
+  },
+  {
+    "ProcessName": "docker-agent",
+    "Id": 2644,
+    "CPU": 2.203125,
+    "WorkingSetBytes": 53874688
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 14644,
+    "CPU": 2.171875,
+    "WorkingSetBytes": 68833280
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 15968,
+    "CPU": 2.078125,
+    "WorkingSetBytes": 47255552
+  },
+  {
+    "ProcessName": "Docker Desktop",
+    "Id": 27780,
+    "CPU": 2.0625,
+    "WorkingSetBytes": 84340736
+  },
+  {
+    "ProcessName": "ApplicationFrameHost",
+    "Id": 19464,
+    "CPU": 1.96875,
+    "WorkingSetBytes": 57393152
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 3896,
+    "CPU": 1.96875,
+    "WorkingSetBytes": 91410432
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 34668,
+    "CPU": 1.953125,
+    "WorkingSetBytes": 91709440
+  },
+  {
+    "ProcessName": "ShellExperienceHost",
+    "Id": 16048,
+    "CPU": 1.890625,
+    "WorkingSetBytes": 98426880
+  },
+  {
+    "ProcessName": "svchost",
+    "Id": 14576,
+    "CPU": 1.890625,
+    "WorkingSetBytes": 21975040
+  },
+  {
+    "ProcessName": "python",
+    "Id": 46548,
+    "CPU": 1.875,
+    "WorkingSetBytes": 25559040
+  },
+  {
+    "ProcessName": "pwsh",
+    "Id": 13448,
+    "CPU": 1.859375,
+    "WorkingSetBytes": 100163584
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 32100,
+    "CPU": 1.796875,
+    "WorkingSetBytes": 48500736
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 41636,
+    "CPU": 1.765625,
+    "WorkingSetBytes": 82735104
+  },
+  {
+    "ProcessName": "codex-computer-use-swift",
+    "Id": 37172,
+    "CPU": 1.703125,
+    "WorkingSetBytes": 41996288
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 17144,
+    "CPU": 1.65625,
+    "WorkingSetBytes": 7049216
+  },
+  {
+    "ProcessName": "com.docker.build",
+    "Id": 27520,
+    "CPU": 1.65625,
+    "WorkingSetBytes": 38973440
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 37268,
+    "CPU": 1.640625,
+    "WorkingSetBytes": 48504832
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 26964,
+    "CPU": 1.640625,
+    "WorkingSetBytes": 33566720
+  },
+  {
+    "ProcessName": "CrossDeviceResume",
+    "Id": 9952,
+    "CPU": 1.59375,
+    "WorkingSetBytes": 53030912
+  },
+  {
+    "ProcessName": "svchost",
+    "Id": 10260,
+    "CPU": 1.5625,
+    "WorkingSetBytes": 15724544
+  },
+  {
+    "ProcessName": "browser",
+    "Id": 34660,
+    "CPU": 1.546875,
+    "WorkingSetBytes": 71331840
+  },
+  {
+    "ProcessName": "WidgetBoard",
+    "Id": 12084,
+    "CPU": 1.453125,
+    "WorkingSetBytes": 36769792
+  },
+  {
+    "ProcessName": "ChatGPT",
+    "Id": 29628,
+    "CPU": 1.421875,
+    "WorkingSetBytes": 21151744
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 3144,
+    "CPU": 1.421875,
+    "WorkingSetBytes": 81793024
+  },
+  {
+    "ProcessName": "wsl",
+    "Id": 12048,
+    "CPU": 1.34375,
+    "WorkingSetBytes": 12177408
+  },
+  {
+    "ProcessName": "gitcontribute",
+    "Id": 31060,
+    "CPU": 1.328125,
+    "WorkingSetBytes": 88113152
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 40016,
+    "CPU": 1.296875,
+    "WorkingSetBytes": 48328704
+  },
+  {
+    "ProcessName": "RuntimeBroker",
+    "Id": 50536,
+    "CPU": 1.265625,
+    "WorkingSetBytes": 41582592
+  },
+  {
+    "ProcessName": "wslrelay",
+    "Id": 19080,
+    "CPU": 1.1875,
+    "WorkingSetBytes": 9482240
+  },
+  {
+    "ProcessName": "msedgewebview2",
+    "Id": 50480,
+    "CPU": 1.15625,
+    "WorkingSetBytes": 83935232
+  },
+  {
+    "ProcessName": "audiodg",
+    "Id": 18088,
+    "CPU": 1.109375,
+    "WorkingSetBytes": 26804224
+  },
+  {
+    "ProcessName": "svchost",
+    "Id": 8792,
+    "CPU": 1.078125,
+    "WorkingSetBytes": 18280448
+  },
+  {
+    "ProcessName": "pwsh",
+    "Id": 48892,
+    "CPU": 1.078125,
+    "WorkingSetBytes": 84975616
+  },
+  {
+    "ProcessName": "msrdc",
+    "Id": 49388,
+    "CPU": 1.046875,
+    "WorkingSetBytes": 64143360
+  },
+  {
+    "ProcessName": "svchost",
+    "Id": 13148,
+    "CPU": 1.046875,
+    "WorkingSetBytes": 26419200
+  }
+]

@@ -1,0 +1,567 @@
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :kotlinKotlinNpmCachesSetup
+> Task :kotlinNodeJsSetup UP-TO-DATE
+> Task :kotlinRestoreYarnLock UP-TO-DATE
+> Task :kotlinYarnSetup UP-TO-DATE
+> Task :maps-kt-charts-core:jsPackageJson UP-TO-DATE
+> Task :maps-kt-charts-core:jsTestPackageJson UP-TO-DATE
+> Task :maps-kt-charts-plotly:jsPackageJson UP-TO-DATE
+> Task :maps-kt-charts-plotly:jsTestPackageJson UP-TO-DATE
+> Task :trajectory-kt:jsPackageJson UP-TO-DATE
+> Task :maps-kt-core:jsPackageJson UP-TO-DATE
+> Task :maps-kt-core:jsTestPackageJson UP-TO-DATE
+> Task :trajectory-kt:jsTestPackageJson UP-TO-DATE
+> Task :maps-kt-charts-core:jsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-charts-core:jsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-charts-plotly:jsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-charts-plotly:jsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-core:jsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-core:jsTestPublicPackageJson UP-TO-DATE
+> Task :trajectory-kt:jsPublicPackageJson UP-TO-DATE
+> Task :trajectory-kt:jsTestPublicPackageJson UP-TO-DATE
+> Task :kotlinPackageJsonUmbrella UP-TO-DATE
+> Task :rootPackageJson UP-TO-DATE
+> Task :kotlinNpmInstall UP-TO-DATE
+> Task :kotlinStoreYarnLock UP-TO-DATE
+> Task :maps-kt-charts-core:kmpPartiallyResolvedDependenciesChecker
+> Task :maps-kt-charts-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :maps-kt-charts-core:compileKotlinJs UP-TO-DATE
+> Task :maps-kt-charts-plotly:kmpPartiallyResolvedDependenciesChecker
+> Task :maps-kt-charts-plotly:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :maps-kt-charts-plotly:compileKotlinJs UP-TO-DATE
+> Task :maps-kt-charts-plotly:jsProcessResources NO-SOURCE
+> Task :maps-kt-charts-plotly:jsMainClasses UP-TO-DATE
+
+> Task :maps-kt-charts-plotly:compileTestKotlinJs
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/CoordinateMaterializationTest.kt:117:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/CoordinateMaterializationTest.kt:119:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/CoordinateMaterializationTest.kt:130:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/CoordinateMaterializationTest.kt:155:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/CoordinateMaterializationTest.kt:168:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/TimeProjectionTest.kt:91:17 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/TimeProjectionTest.kt:129:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/TimeProjectionTest.kt:132:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/TimeProjectionTest.kt:135:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/TimeProjectionTest.kt:139:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/TimeProjectionTest.kt:216:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/TimeProjectionTest.kt:222:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/TimeProjectionTest.kt:243:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/TimeProjectionTest.kt:272:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/TimeProjectionTest.kt:283:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/TimeProjectionTest.kt:310:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/TimeProjectionTest.kt:320:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/TimeProjectionTest.kt:330:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Axiom/OpenideProjects/maps-kt/maps-kt-charts-plotly/src/commonTest/kotlin/space/kscience/maps/charts/plotly/TimeProjectionTest.kt:340:13 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+
+> Task :maps-kt-charts-plotly:jsTestProcessResources NO-SOURCE
+> Task :maps-kt-charts-plotly:jsTestClasses
+> Task :maps-kt-charts-plotly:compileTestDevelopmentExecutableKotlinJs
+> Task :maps-kt-charts-plotly:jsTestTestDevelopmentExecutableCompileSync
+> Task :maps-kt-charts-plotly:kotlinNodeJsSetup UP-TO-DATE
+
+> Task :maps-kt-charts-plotly:jsBrowserTest
+> Task :maps-kt-charts-plotly:jsTest
+> Task :maps-kt-charts-core:compileKotlinJvm UP-TO-DATE
+> Task :maps-kt-charts-core:compileJvmMainJava NO-SOURCE
+> Task :maps-kt-charts-core:jvmProcessResources NO-SOURCE
+> Task :maps-kt-charts-core:processJvmMainResources SKIPPED
+> Task :maps-kt-charts-core:jvmMainClasses UP-TO-DATE
+> Task :maps-kt-charts-core:jvmJar UP-TO-DATE
+> Task :maps-kt-charts-plotly:compileKotlinJvm
+> Task :maps-kt-charts-plotly:compileJvmMainJava NO-SOURCE
+> Task :maps-kt-charts-plotly:jvmProcessResources NO-SOURCE
+> Task :maps-kt-charts-plotly:processJvmMainResources SKIPPED
+> Task :maps-kt-charts-plotly:jvmMainClasses
+> Task :maps-kt-charts-plotly:jvmJar
+> Task :maps-kt-charts-plotly:compileTestKotlinJvm
+> Task :maps-kt-charts-plotly:compileJvmTestJava NO-SOURCE
+> Task :maps-kt-charts-plotly:jvmTestProcessResources NO-SOURCE
+> Task :maps-kt-charts-plotly:processJvmTestResources SKIPPED
+> Task :maps-kt-charts-plotly:jvmTestClasses
+> Task :maps-kt-charts-plotly:jvmTest
+> Task :maps-kt-charts-plotly:allTests
+> Task :maps-kt-charts-core:jvmApiBuild UP-TO-DATE
+> Task :maps-kt-charts-core:jvmApiCheck
+> Task :maps-kt-charts-core:klibApiExtractForValidation SKIPPED
+> Task :maps-kt-charts-core:jsProcessResources NO-SOURCE
+> Task :maps-kt-charts-core:jsMainClasses UP-TO-DATE
+> Task :maps-kt-charts-core:jsApiBuild SKIPPED
+> Task :maps-kt-charts-core:compileKotlinWasmJs UP-TO-DATE
+> Task :maps-kt-charts-core:wasmJsProcessResources NO-SOURCE
+> Task :maps-kt-charts-core:wasmJsMainClasses UP-TO-DATE
+> Task :maps-kt-charts-core:wasmJsApiBuild SKIPPED
+> Task :maps-kt-charts-core:klibApiMerge SKIPPED
+> Task :maps-kt-charts-core:klibApiCheck SKIPPED
+> Task :maps-kt-charts-core:apiCheck
+> Task :maps-kt-charts:kmpPartiallyResolvedDependenciesChecker
+> Task :maps-kt-charts:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :maps-kt-charts:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :maps-kt-charts:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :maps-kt-charts:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :maps-kt-charts:generateResourceAccessorsForCommonMain SKIPPED
+> Task :maps-kt-charts:convertXmlValueResourcesForJvmMain NO-SOURCE
+> Task :maps-kt-charts:copyNonXmlValueResourcesForJvmMain NO-SOURCE
+> Task :maps-kt-charts:prepareComposeResourcesTaskForJvmMain NO-SOURCE
+> Task :maps-kt-charts:generateResourceAccessorsForJvmMain SKIPPED
+> Task :maps-kt-charts:generateActualResourceCollectorsForJvmMain SKIPPED
+> Task :maps-kt-charts:generateComposeResClass SKIPPED
+> Task :maps-kt-charts:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :maps-kt-charts:compileKotlinJvm UP-TO-DATE
+> Task :maps-kt-charts:compileJvmMainJava NO-SOURCE
+> Task :maps-kt-charts:assembleJvmMainResources UP-TO-DATE
+> Task :maps-kt-charts:jvmProcessResources UP-TO-DATE
+> Task :maps-kt-charts:processJvmMainResources SKIPPED
+> Task :maps-kt-charts:jvmMainClasses UP-TO-DATE
+> Task :maps-kt-charts:jvmApiBuild UP-TO-DATE
+> Task :maps-kt-charts:jvmApiCheck
+> Task :maps-kt-charts:klibApiExtractForValidation SKIPPED
+> Task :maps-kt-charts:convertXmlValueResourcesForWasmJsMain NO-SOURCE
+> Task :maps-kt-charts:copyNonXmlValueResourcesForWasmJsMain NO-SOURCE
+> Task :maps-kt-charts:prepareComposeResourcesTaskForWasmJsMain NO-SOURCE
+> Task :maps-kt-charts:generateResourceAccessorsForWasmJsMain SKIPPED
+> Task :maps-kt-charts:convertXmlValueResourcesForWebMain NO-SOURCE
+> Task :maps-kt-charts:copyNonXmlValueResourcesForWebMain NO-SOURCE
+> Task :maps-kt-charts:prepareComposeResourcesTaskForWebMain NO-SOURCE
+> Task :maps-kt-charts:generateResourceAccessorsForWebMain SKIPPED
+> Task :maps-kt-charts:generateActualResourceCollectorsForWasmJsMain SKIPPED
+> Task :maps-kt-charts:compileKotlinWasmJs UP-TO-DATE
+> Task :maps-kt-charts:wasmJsResolveResourcesFromDependencies UP-TO-DATE
+> Task :maps-kt-charts:assembleWasmJsMainResources UP-TO-DATE
+> Task :maps-kt-charts:wasmJsResolveSelfResourcesCopyHierarchicalMultiplatformResources UP-TO-DATE
+> Task :maps-kt-charts:wasmJsAggregateResources UP-TO-DATE
+> Task :maps-kt-charts:wasmJsProcessResources UP-TO-DATE
+> Task :maps-kt-charts:wasmJsMainClasses UP-TO-DATE
+> Task :maps-kt-charts:wasmJsApiBuild SKIPPED
+> Task :maps-kt-charts:klibApiMerge SKIPPED
+> Task :maps-kt-charts:klibApiCheck SKIPPED
+> Task :maps-kt-charts:apiCheck
+> Task :maps-kt-charts-plotly:jvmApiBuild UP-TO-DATE
+> Task :maps-kt-charts-plotly:jvmApiCheck
+> Task :maps-kt-charts-plotly:klibApiExtractForValidation SKIPPED
+> Task :maps-kt-charts-plotly:jsApiBuild SKIPPED
+> Task :maps-kt-charts-plotly:klibApiMerge SKIPPED
+> Task :maps-kt-charts-plotly:klibApiCheck SKIPPED
+> Task :maps-kt-charts-plotly:apiCheck
+> Task :assemble UP-TO-DATE
+> Task :check UP-TO-DATE
+> Task :build UP-TO-DATE
+> Task :maps-kt-charts-core:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :maps-kt-charts-core:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :maps-kt-charts-core:metadataCommonMainProcessResources NO-SOURCE
+> Task :maps-kt-charts-core:metadataCommonMainClasses UP-TO-DATE
+> Task :maps-kt-charts-core:transformWebMainDependenciesMetadata UP-TO-DATE
+> Task :maps-kt-charts-core:compileWebMainKotlinMetadata NO-SOURCE
+> Task :maps-kt-charts-core:generateProjectStructureMetadata UP-TO-DATE
+> Task :maps-kt-charts-core:metadataWebMainProcessResources NO-SOURCE
+> Task :maps-kt-charts-core:metadataWebMainClasses UP-TO-DATE
+> Task :maps-kt-charts-core:allMetadataJar UP-TO-DATE
+> Task :maps-kt-charts-core:exportCommonSourceSetsMetadataLocationsForMetadataApiElements UP-TO-DATE
+> Task :maps-kt-charts:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :maps-kt-charts:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :maps-kt-charts-core:exportRootPublicationCoordinatesForMetadataApiElements UP-TO-DATE
+> Task :maps-kt-charts:generateProjectStructureMetadata UP-TO-DATE
+> Task :maps-kt-charts:metadataCommonMainProcessResources NO-SOURCE
+> Task :maps-kt-charts:metadataCommonMainClasses UP-TO-DATE
+> Task :maps-kt-charts:allMetadataJar UP-TO-DATE
+> Task :maps-kt-charts:jvmJar UP-TO-DATE
+> Task :kotlinWasmKotlinNpmCachesSetup
+> Task :maps-kt-charts-core:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-charts:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-charts:wasmJsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-charts:wasmJsJar UP-TO-DATE
+> Task :maps-kt-charts:assemble UP-TO-DATE
+> Task :maps-kt-charts:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :maps-kt-charts:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :maps-kt-charts:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :maps-kt-charts:generateResourceAccessorsForCommonTest SKIPPED
+> Task :maps-kt-charts:convertXmlValueResourcesForJvmTest NO-SOURCE
+> Task :maps-kt-charts:copyNonXmlValueResourcesForJvmTest NO-SOURCE
+> Task :maps-kt-charts:prepareComposeResourcesTaskForJvmTest NO-SOURCE
+> Task :maps-kt-charts:generateResourceAccessorsForJvmTest SKIPPED
+> Task :maps-kt-charts:compileTestKotlinJvm UP-TO-DATE
+> Task :maps-kt-charts:compileJvmTestJava NO-SOURCE
+> Task :maps-kt-charts:assembleJvmTestResources UP-TO-DATE
+> Task :maps-kt-charts:jvmTestProcessResources UP-TO-DATE
+> Task :maps-kt-charts:processJvmTestResources SKIPPED
+> Task :maps-kt-charts:jvmTestClasses UP-TO-DATE
+> Task :maps-kt-charts:jvmTest UP-TO-DATE
+> Task :kotlinWasmNodeJsSetup UP-TO-DATE
+> Task :kotlinWasmRestoreYarnLock UP-TO-DATE
+> Task :kotlinWasmYarnSetup UP-TO-DATE
+> Task :maps-kt-charts:wasmJsTestPackageJson UP-TO-DATE
+> Task :maps-kt-charts-core:wasmJsTestPackageJson UP-TO-DATE
+> Task :trajectory-kt:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-core:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-features:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-compose:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-compose:wasmJsTestPackageJson UP-TO-DATE
+> Task :maps-kt-core:wasmJsTestPackageJson UP-TO-DATE
+> Task :maps-kt-features:wasmJsTestPackageJson UP-TO-DATE
+> Task :maps-kt-geojson:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-geojson:wasmJsTestPackageJson UP-TO-DATE
+> Task :maps-kt-scheme:wasmJsPackageJson UP-TO-DATE
+> Task :maps-kt-scheme:wasmJsTestPackageJson UP-TO-DATE
+> Task :trajectory-kt:wasmJsTestPackageJson UP-TO-DATE
+> Task :demo:charts:wasmJsPackageJson UP-TO-DATE
+> Task :demo:charts:wasmJsTestPackageJson UP-TO-DATE
+> Task :demo:maps-wasm:wasmJsPackageJson UP-TO-DATE
+> Task :demo:maps-wasm:wasmJsTestPackageJson UP-TO-DATE
+> Task :maps-kt-charts:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-charts-core:wasmJsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-charts-core:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-compose:wasmJsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-compose:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-core:wasmJsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-core:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-features:wasmJsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-features:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-geojson:wasmJsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-geojson:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :maps-kt-scheme:wasmJsPublicPackageJson UP-TO-DATE
+> Task :maps-kt-scheme:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :trajectory-kt:wasmJsPublicPackageJson UP-TO-DATE
+> Task :trajectory-kt:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :demo:charts:wasmJsPublicPackageJson UP-TO-DATE
+> Task :demo:charts:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :demo:maps-wasm:wasmJsPublicPackageJson UP-TO-DATE
+> Task :demo:maps-wasm:wasmJsTestPublicPackageJson UP-TO-DATE
+> Task :kotlinWasmPackageJsonUmbrella UP-TO-DATE
+> Task :wasmRootPackageJson UP-TO-DATE
+> Task :kotlinWasmNpmInstall UP-TO-DATE
+> Task :kotlinWasmStoreYarnLock UP-TO-DATE
+> Task :kotlinWasmToolingSetup UP-TO-DATE
+> Task :maps-kt-charts:convertXmlValueResourcesForWasmJsTest NO-SOURCE
+> Task :maps-kt-charts:copyNonXmlValueResourcesForWasmJsTest NO-SOURCE
+> Task :maps-kt-charts:prepareComposeResourcesTaskForWasmJsTest NO-SOURCE
+> Task :maps-kt-charts:generateResourceAccessorsForWasmJsTest SKIPPED
+> Task :maps-kt-charts:convertXmlValueResourcesForWebTest NO-SOURCE
+> Task :maps-kt-charts:copyNonXmlValueResourcesForWebTest NO-SOURCE
+> Task :maps-kt-charts:prepareComposeResourcesTaskForWebTest NO-SOURCE
+> Task :maps-kt-charts:generateResourceAccessorsForWebTest SKIPPED
+> Task :maps-kt-charts:compileTestKotlinWasmJs UP-TO-DATE
+> Task :maps-kt-charts:kotlinWasmNodeJsSetup UP-TO-DATE
+> Task :maps-kt-charts:assembleWasmJsTestResources UP-TO-DATE
+> Task :maps-kt-charts:wasmJsTestProcessResources UP-TO-DATE
+> Task :maps-kt-charts:wasmJsTestClasses UP-TO-DATE
+> Task :maps-kt-charts:compileTestDevelopmentExecutableKotlinWasmJs UP-TO-DATE
+> Task :maps-kt-charts:unpackSkikoWasmRuntime UP-TO-DATE
+> Task :maps-kt-charts:processSkikoRuntimeForKWasm UP-TO-DATE
+> Task :maps-kt-charts:wasmJsTestTestDevelopmentExecutableCompileSync UP-TO-DATE
+> Task :maps-kt-charts:wasmJsBrowserTest UP-TO-DATE
+> Task :maps-kt-charts:wasmJsTest UP-TO-DATE
+> Task :maps-kt-charts:allTests UP-TO-DATE
+> Task :maps-kt-charts:check
+> Task :maps-kt-charts:build
+> Task :maps-kt-charts-core:jsJar UP-TO-DATE
+> Task :maps-kt-charts-core:wasmJsJar UP-TO-DATE
+> Task :maps-kt-charts-core:assemble UP-TO-DATE
+> Task :maps-kt-charts-core:compileTestKotlinJs UP-TO-DATE
+> Task :maps-kt-charts-core:jsTestProcessResources NO-SOURCE
+> Task :maps-kt-charts-core:jsTestClasses UP-TO-DATE
+> Task :maps-kt-charts-core:compileTestDevelopmentExecutableKotlinJs UP-TO-DATE
+> Task :maps-kt-charts-core:jsTestTestDevelopmentExecutableCompileSync UP-TO-DATE
+> Task :maps-kt-charts-core:kotlinNodeJsSetup UP-TO-DATE
+> Task :maps-kt-charts-core:jsBrowserTest UP-TO-DATE
+> Task :maps-kt-charts-core:jsTest UP-TO-DATE
+> Task :maps-kt-charts-core:compileTestKotlinJvm UP-TO-DATE
+> Task :maps-kt-charts-core:compileJvmTestJava NO-SOURCE
+> Task :maps-kt-charts-core:jvmTestProcessResources NO-SOURCE
+> Task :maps-kt-charts-core:processJvmTestResources SKIPPED
+> Task :maps-kt-charts-core:jvmTestClasses UP-TO-DATE
+> Task :maps-kt-charts-core:jvmTest UP-TO-DATE
+> Task :maps-kt-charts-core:compileTestKotlinWasmJs UP-TO-DATE
+> Task :maps-kt-charts-core:kotlinWasmNodeJsSetup UP-TO-DATE
+> Task :maps-kt-charts-core:wasmJsTestProcessResources NO-SOURCE
+> Task :maps-kt-charts-core:wasmJsTestClasses UP-TO-DATE
+> Task :maps-kt-charts-core:compileTestDevelopmentExecutableKotlinWasmJs UP-TO-DATE
+> Task :maps-kt-charts-core:wasmJsTestTestDevelopmentExecutableCompileSync UP-TO-DATE
+> Task :maps-kt-charts-core:wasmJsBrowserTest UP-TO-DATE
+> Task :maps-kt-charts-core:wasmJsTest UP-TO-DATE
+> Task :maps-kt-charts-core:allTests UP-TO-DATE
+> Task :maps-kt-charts-core:check
+> Task :maps-kt-charts-core:build
+> Task :maps-kt-charts-plotly:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :maps-kt-charts-plotly:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :maps-kt-charts-plotly:generateProjectStructureMetadata UP-TO-DATE
+> Task :maps-kt-charts-plotly:metadataCommonMainProcessResources NO-SOURCE
+> Task :maps-kt-charts-plotly:metadataCommonMainClasses UP-TO-DATE
+> Task :maps-kt-charts-plotly:allMetadataJar UP-TO-DATE
+> Task :maps-kt-charts-plotly:jsJar UP-TO-DATE
+> Task :maps-kt-charts-plotly:assemble
+> Task :maps-kt-charts-plotly:check
+> Task :maps-kt-charts-plotly:build
+> Task :maps-kt-compose:kmpPartiallyResolvedDependenciesChecker
+> Task :maps-kt-compose:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :maps-kt-compose:generateComposeResClass SKIPPED
+> Task :maps-kt-compose:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :maps-kt-compose:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :maps-kt-compose:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :maps-kt-compose:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :maps-kt-compose:generateResourceAccessorsForCommonMain SKIPPED
+> Task :maps-kt-core:kmpPartiallyResolvedDependenciesChecker
+> Task :maps-kt-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :trajectory-kt:kmpPartiallyResolvedDependenciesChecker
+> Task :trajectory-kt:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :trajectory-kt:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :trajectory-kt:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :trajectory-kt:commonizeNativeDistribution UP-TO-DATE
+> Task :trajectory-kt:metadataCommonMainProcessResources NO-SOURCE
+> Task :trajectory-kt:metadataCommonMainClasses UP-TO-DATE
+> Task :trajectory-kt:transformNativeMainDependenciesMetadata UP-TO-DATE
+> Task :trajectory-kt:compileNativeMainKotlinMetadata NO-SOURCE
+> Task :trajectory-kt:transformWebMainDependenciesMetadata UP-TO-DATE
+> Task :trajectory-kt:compileWebMainKotlinMetadata NO-SOURCE
+> Task :trajectory-kt:generateProjectStructureMetadata UP-TO-DATE
+> Task :trajectory-kt:metadataNativeMainProcessResources NO-SOURCE
+> Task :trajectory-kt:metadataNativeMainClasses UP-TO-DATE
+> Task :trajectory-kt:metadataWebMainProcessResources NO-SOURCE
+> Task :trajectory-kt:metadataWebMainClasses UP-TO-DATE
+> Task :trajectory-kt:allMetadataJar UP-TO-DATE
+> Task :trajectory-kt:transformAppleMainDependenciesMetadata UP-TO-DATE
+> Task :trajectory-kt:compileAppleMainKotlinMetadata NO-SOURCE
+> Task :trajectory-kt:metadataAppleMainProcessResources NO-SOURCE
+> Task :trajectory-kt:metadataAppleMainClasses UP-TO-DATE
+> Task :trajectory-kt:transformIosMainDependenciesMetadata UP-TO-DATE
+> Task :trajectory-kt:compileIosMainKotlinMetadata NO-SOURCE
+> Task :trajectory-kt:transformMacosMainDependenciesMetadata UP-TO-DATE
+> Task :trajectory-kt:compileMacosMainKotlinMetadata NO-SOURCE
+> Task :trajectory-kt:metadataIosMainProcessResources NO-SOURCE
+> Task :trajectory-kt:metadataIosMainClasses UP-TO-DATE
+> Task :trajectory-kt:metadataMacosMainProcessResources NO-SOURCE
+> Task :trajectory-kt:metadataMacosMainClasses UP-TO-DATE
+> Task :trajectory-kt:exportCommonSourceSetsMetadataLocationsForMetadataApiElements UP-TO-DATE
+> Task :trajectory-kt:iosArm64MetadataElements UP-TO-DATE
+> Task :trajectory-kt:iosSimulatorArm64MetadataElements UP-TO-DATE
+> Task :trajectory-kt:iosX64MetadataElements UP-TO-DATE
+> Task :trajectory-kt:linuxX64MetadataElements UP-TO-DATE
+> Task :trajectory-kt:macosArm64MetadataElements UP-TO-DATE
+> Task :trajectory-kt:macosX64MetadataElements UP-TO-DATE
+> Task :trajectory-kt:mingwX64MetadataElements UP-TO-DATE
+> Task :maps-kt-core:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :maps-kt-core:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :maps-kt-core:commonizeNativeDistribution UP-TO-DATE
+> Task :maps-kt-core:metadataCommonMainProcessResources NO-SOURCE
+> Task :maps-kt-core:metadataCommonMainClasses UP-TO-DATE
+> Task :maps-kt-core:transformNativeMainDependenciesMetadata UP-TO-DATE
+> Task :maps-kt-core:compileNativeMainKotlinMetadata NO-SOURCE
+> Task :maps-kt-core:transformWebMainDependenciesMetadata UP-TO-DATE
+> Task :maps-kt-core:compileWebMainKotlinMetadata NO-SOURCE
+> Task :trajectory-kt:exportRootPublicationCoordinatesForMetadataApiElements UP-TO-DATE
+> Task :maps-kt-core:generateProjectStructureMetadata UP-TO-DATE
+> Task :maps-kt-core:metadataNativeMainProcessResources NO-SOURCE
+> Task :maps-kt-core:metadataNativeMainClasses UP-TO-DATE
+> Task :maps-kt-core:metadataWebMainProcessResources NO-SOURCE
+> Task :maps-kt-core:metadataWebMainClasses UP-TO-DATE
+> Task :maps-kt-core:allMetadataJar UP-TO-DATE
+> Task :maps-kt-core:transformAppleMainDependenciesMetadata UP-TO-DATE
+> Task :maps-kt-core:compileAppleMainKotlinMetadata NO-SOURCE
+> Task :maps-kt-core:metadataAppleMainProcessResources NO-SOURCE
+> Task :maps-kt-core:metadataAppleMainClasses UP-TO-DATE
+> Task :maps-kt-core:transformIosMainDependenciesMetadata UP-TO-DATE
+> Task :maps-kt-core:compileIosMainKotlinMetadata NO-SOURCE
+> Task :maps-kt-core:transformMacosMainDependenciesMetadata UP-TO-DATE
+> Task :maps-kt-core:compileMacosMainKotlinMetadata NO-SOURCE
+> Task :maps-kt-core:metadataIosMainProcessResources NO-SOURCE
+> Task :maps-kt-core:metadataIosMainClasses UP-TO-DATE
+> Task :maps-kt-core:metadataMacosMainProcessResources NO-SOURCE
+> Task :maps-kt-core:metadataMacosMainClasses UP-TO-DATE
+> Task :maps-kt-core:exportCommonSourceSetsMetadataLocationsForMetadataApiElements UP-TO-DATE
+> Task :maps-kt-features:kmpPartiallyResolvedDependenciesChecker
+> Task :maps-kt-features:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :maps-kt-features:generateComposeResClass SKIPPED
+> Task :maps-kt-features:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :maps-kt-features:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :maps-kt-features:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :maps-kt-features:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :maps-kt-features:generateResourceAccessorsForCommonMain SKIPPED
+> Task :maps-kt-features:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :maps-kt-features:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :maps-kt-features:generateProjectStructureMetadata UP-TO-DATE
+> Task :maps-kt-features:metadataCommonMainProcessResources NO-SOURCE
+> Task :maps-kt-features:metadataCommonMainClasses UP-TO-DATE
+> Task :maps-kt-features:allMetadataJar UP-TO-DATE
+> Task :maps-kt-features:exportCommonSourceSetsMetadataLocationsForMetadataApiElements UP-TO-DATE
+> Task :maps-kt-compose:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :maps-kt-compose:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :maps-kt-core:exportRootPublicationCoordinatesForMetadataApiElements UP-TO-DATE
+> Task :maps-kt-features:exportRootPublicationCoordinatesForMetadataApiElements UP-TO-DATE
+> Task :maps-kt-compose:generateProjectStructureMetadata UP-TO-DATE
+> Task :maps-kt-compose:metadataCommonMainProcessResources NO-SOURCE
+> Task :maps-kt-compose:metadataCommonMainClasses UP-TO-DATE
+> Task :maps-kt-compose:allMetadataJar UP-TO-DATE
+> Task :maps-kt-compose:convertXmlValueResourcesForJvmMain NO-SOURCE
+> Task :maps-kt-compose:copyNonXmlValueResourcesForJvmMain NO-SOURCE
+> Task :maps-kt-compose:prepareComposeResourcesTaskForJvmMain NO-SOURCE
+> Task :maps-kt-compose:generateResourceAccessorsForJvmMain SKIPPED
+> Task :maps-kt-compose:generateActualResourceCollectorsForJvmMain SKIPPED
+> Task :trajectory-kt:compileKotlinJvm UP-TO-DATE
+> Task :trajectory-kt:compileJvmMainJava NO-SOURCE
+> Task :trajectory-kt:jvmProcessResources NO-SOURCE
+> Task :trajectory-kt:processJvmMainResources SKIPPED
+> Task :trajectory-kt:jvmMainClasses UP-TO-DATE
+> Task :trajectory-kt:jvmJar UP-TO-DATE
+> Task :maps-kt-core:compileKotlinJvm UP-TO-DATE
+> Task :maps-kt-core:compileJvmMainJava NO-SOURCE
+> Task :maps-kt-core:jvmProcessResources NO-SOURCE
+> Task :maps-kt-core:processJvmMainResources SKIPPED
+> Task :maps-kt-core:jvmMainClasses UP-TO-DATE
+> Task :maps-kt-core:jvmJar UP-TO-DATE
+> Task :maps-kt-features:convertXmlValueResourcesForJvmMain NO-SOURCE
+> Task :maps-kt-features:copyNonXmlValueResourcesForJvmMain NO-SOURCE
+> Task :maps-kt-features:prepareComposeResourcesTaskForJvmMain NO-SOURCE
+> Task :maps-kt-features:generateResourceAccessorsForJvmMain SKIPPED
+> Task :maps-kt-features:generateActualResourceCollectorsForJvmMain SKIPPED
+> Task :maps-kt-features:compileKotlinJvm UP-TO-DATE
+> Task :maps-kt-features:compileJvmMainJava NO-SOURCE
+> Task :maps-kt-features:assembleJvmMainResources UP-TO-DATE
+> Task :maps-kt-features:jvmProcessResources UP-TO-DATE
+> Task :maps-kt-features:processJvmMainResources SKIPPED
+> Task :maps-kt-features:jvmMainClasses UP-TO-DATE
+> Task :maps-kt-features:jvmJar UP-TO-DATE
+> Task :maps-kt-compose:compileKotlinJvm UP-TO-DATE
+> Task :maps-kt-compose:compileJvmMainJava NO-SOURCE
+> Task :maps-kt-compose:assembleJvmMainResources UP-TO-DATE
+> Task :maps-kt-compose:jvmProcessResources UP-TO-DATE
+> Task :maps-kt-compose:processJvmMainResources SKIPPED
+> Task :maps-kt-compose:jvmMainClasses UP-TO-DATE
+> Task :maps-kt-compose:jvmJar UP-TO-DATE
+> Task :maps-kt-compose:convertXmlValueResourcesForWasmJsMain NO-SOURCE
+> Task :maps-kt-compose:copyNonXmlValueResourcesForWasmJsMain NO-SOURCE
+> Task :maps-kt-compose:prepareComposeResourcesTaskForWasmJsMain NO-SOURCE
+> Task :maps-kt-compose:generateResourceAccessorsForWasmJsMain SKIPPED
+> Task :maps-kt-compose:convertXmlValueResourcesForWebMain NO-SOURCE
+> Task :maps-kt-compose:copyNonXmlValueResourcesForWebMain NO-SOURCE
+> Task :maps-kt-compose:prepareComposeResourcesTaskForWebMain NO-SOURCE
+> Task :maps-kt-compose:generateResourceAccessorsForWebMain SKIPPED
+> Task :maps-kt-compose:generateActualResourceCollectorsForWasmJsMain SKIPPED
+> Task :trajectory-kt:compileKotlinWasmJs UP-TO-DATE
+> Task :maps-kt-core:compileKotlinWasmJs UP-TO-DATE
+> Task :maps-kt-features:convertXmlValueResourcesForWasmJsMain NO-SOURCE
+> Task :maps-kt-features:copyNonXmlValueResourcesForWasmJsMain NO-SOURCE
+> Task :maps-kt-features:prepareComposeResourcesTaskForWasmJsMain NO-SOURCE
+> Task :maps-kt-features:generateResourceAccessorsForWasmJsMain SKIPPED
+> Task :maps-kt-features:convertXmlValueResourcesForWebMain NO-SOURCE
+> Task :maps-kt-features:copyNonXmlValueResourcesForWebMain NO-SOURCE
+> Task :maps-kt-features:prepareComposeResourcesTaskForWebMain NO-SOURCE
+> Task :maps-kt-features:generateResourceAccessorsForWebMain SKIPPED
+> Task :maps-kt-features:generateActualResourceCollectorsForWasmJsMain SKIPPED
+> Task :maps-kt-features:compileKotlinWasmJs UP-TO-DATE
+> Task :maps-kt-compose:compileKotlinWasmJs UP-TO-DATE
+> Task :maps-kt-features:assembleWasmJsMainResources UP-TO-DATE
+> Task :maps-kt-features:wasmJsCopyHierarchicalMultiplatformResources UP-TO-DATE
+> Task :maps-kt-features:wasmJsZipMultiplatformResourcesForPublication UP-TO-DATE
+> Task :maps-kt-compose:wasmJsResolveResourcesFromDependencies UP-TO-DATE
+> Task :maps-kt-compose:assembleWasmJsMainResources UP-TO-DATE
+> Task :maps-kt-compose:wasmJsResolveSelfResourcesCopyHierarchicalMultiplatformResources UP-TO-DATE
+> Task :maps-kt-compose:wasmJsAggregateResources UP-TO-DATE
+> Task :maps-kt-compose:wasmJsProcessResources UP-TO-DATE
+> Task :maps-kt-compose:wasmJsMainClasses UP-TO-DATE
+> Task :maps-kt-compose:wasmJsJar UP-TO-DATE
+> Task :maps-kt-compose:assemble UP-TO-DATE
+> Task :maps-kt-compose:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :maps-kt-compose:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :maps-kt-compose:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :maps-kt-compose:generateResourceAccessorsForCommonTest SKIPPED
+> Task :maps-kt-compose:convertXmlValueResourcesForJvmTest NO-SOURCE
+> Task :maps-kt-compose:copyNonXmlValueResourcesForJvmTest NO-SOURCE
+> Task :maps-kt-compose:prepareComposeResourcesTaskForJvmTest NO-SOURCE
+> Task :maps-kt-compose:generateResourceAccessorsForJvmTest SKIPPED
+> Task :maps-kt-compose:compileTestKotlinJvm UP-TO-DATE
+> Task :maps-kt-compose:compileJvmTestJava NO-SOURCE
+> Task :maps-kt-compose:assembleJvmTestResources UP-TO-DATE
+> Task :maps-kt-compose:jvmTestProcessResources UP-TO-DATE
+> Task :maps-kt-compose:processJvmTestResources SKIPPED
+> Task :maps-kt-compose:jvmTestClasses UP-TO-DATE
+> Task :maps-kt-compose:jvmTest UP-TO-DATE
+> Task :maps-kt-compose:convertXmlValueResourcesForWasmJsTest NO-SOURCE
+> Task :maps-kt-compose:copyNonXmlValueResourcesForWasmJsTest NO-SOURCE
+> Task :maps-kt-compose:prepareComposeResourcesTaskForWasmJsTest NO-SOURCE
+> Task :maps-kt-compose:generateResourceAccessorsForWasmJsTest SKIPPED
+> Task :maps-kt-compose:convertXmlValueResourcesForWebTest NO-SOURCE
+> Task :maps-kt-compose:copyNonXmlValueResourcesForWebTest NO-SOURCE
+> Task :maps-kt-compose:prepareComposeResourcesTaskForWebTest NO-SOURCE
+> Task :maps-kt-compose:generateResourceAccessorsForWebTest SKIPPED
+> Task :maps-kt-compose:compileTestKotlinWasmJs NO-SOURCE
+> Task :maps-kt-compose:kotlinWasmNodeJsSetup UP-TO-DATE
+> Task :maps-kt-compose:assembleWasmJsTestResources UP-TO-DATE
+> Task :maps-kt-compose:wasmJsTestProcessResources UP-TO-DATE
+> Task :maps-kt-compose:wasmJsTestClasses UP-TO-DATE
+> Task :maps-kt-compose:compileTestDevelopmentExecutableKotlinWasmJs NO-SOURCE
+> Task :maps-kt-compose:unpackSkikoWasmRuntime UP-TO-DATE
+> Task :maps-kt-compose:processSkikoRuntimeForKWasm UP-TO-DATE
+> Task :maps-kt-compose:wasmJsTestTestDevelopmentExecutableCompileSync UP-TO-DATE
+> Task :maps-kt-compose:wasmJsBrowserTest SKIPPED
+> Task :maps-kt-compose:wasmJsTest NO-SOURCE
+> Task :maps-kt-compose:allTests UP-TO-DATE
+> Task :maps-kt-compose:jvmApiBuild UP-TO-DATE
+> Task :maps-kt-compose:jvmApiCheck FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':maps-kt-compose:jvmApiCheck'.
+> Expected file with API declarations 'maps-kt-compose\api\maps-kt-compose.api' does not exist.
+  Please ensure that ':apiDump' was executed in order to get an API dump to compare the build against
+
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+238 actionable tasks: 23 executed, 215 up-to-date
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 22s

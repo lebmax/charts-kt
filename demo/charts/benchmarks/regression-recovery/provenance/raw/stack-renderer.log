@@ -1,0 +1,159 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,0a0728f-cache-entry,maps-kt-charts
+
+StackedRendererPipelinePerformanceTest > appendResolveAndPrepareIndependentSources() STANDARD_OUT
+    CHART_PROCESS,5508,17.0.18,1073741824
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.stack,2438,410198,378000,503400,394609,3,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.overlay,4170,239848,211200,312600,50331,1,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.stack,77,13274393,10007300,32992100,19859991,12,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.overlay,1405,712094,616300,1130500,2078423,23,true
+
+> Task :maps-kt-charts:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,d569e08-sorted-stack,maps-kt-charts
+
+StackedRendererPipelinePerformanceTest > appendResolveAndPrepareIndependentSources() STANDARD_OUT
+    CHART_PROCESS,22668,17.0.18,1073741824
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.stack,2395,417731,386600,578600,85374,1,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.overlay,4032,248017,218600,357200,50403,0,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.stack,254,3942421,3704500,5547700,3894199,3,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.overlay,1400,714757,667100,892700,2078423,9,true
+
+> Task :maps-kt-charts:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,d569e08-sorted-stack,maps-kt-charts
+
+StackedRendererPipelinePerformanceTest > appendResolveAndPrepareIndependentSources() STANDARD_OUT
+    CHART_PROCESS,33700,17.0.18,1073741824
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.stack,3300,303068,273800,418700,85306,1,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.overlay,4205,237820,207700,303300,50355,1,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.stack,277,3618120,3467200,4578200,3894059,3,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.overlay,949,1054480,1006900,1313100,2078400,6,true
+
+> Task :maps-kt-charts:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,0a0728f-cache-entry,maps-kt-charts
+
+StackedRendererPipelinePerformanceTest > appendResolveAndPrepareIndependentSources() STANDARD_OUT
+    CHART_PROCESS,4584,17.0.18,1073741824
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.stack,2120,471803,437800,674800,397100,2,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.overlay,3647,274225,237400,371400,50403,1,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.stack,59,17134286,13036000,40340800,19863119,36,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.overlay,1435,697259,605800,1192600,2078421,25,true
+
+> Task :maps-kt-charts:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,0a0728f-cache-entry,maps-kt-charts
+
+StackedRendererPipelinePerformanceTest > appendResolveAndPrepareIndependentSources() STANDARD_OUT
+    CHART_PROCESS,5696,17.0.18,1073741824
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.stack,2381,420122,377400,614800,395068,3,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.overlay,4257,234927,206400,302400,50331,1,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.stack,59,17196749,13770600,37045100,19856608,11,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.overlay,1365,732821,658800,1098000,2078423,16,true
+
+> Task :maps-kt-charts:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,d569e08-sorted-stack,maps-kt-charts
+
+StackedRendererPipelinePerformanceTest > appendResolveAndPrepareIndependentSources() STANDARD_OUT
+    CHART_PROCESS,18552,17.0.18,1073741824
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.stack,2460,406552,376600,516200,85441,1,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.overlay,3403,293899,263200,418600,50403,0,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.stack,318,3149465,2872500,5103600,3894373,5,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.overlay,1504,665160,605100,984000,2078422,10,true
+
+> Task :maps-kt-charts:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,d569e08-sorted-stack,maps-kt-charts
+
+StackedRendererPipelinePerformanceTest > appendResolveAndPrepareIndependentSources() STANDARD_OUT
+    CHART_PROCESS,50824,17.0.18,1073741824
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.stack,3082,324469,302300,443000,85314,0,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.overlay,4134,241921,204100,378200,50379,1,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.stack,328,3050608,2720000,4999700,3891027,4,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.overlay,1501,667239,600400,1053700,2078422,10,true
+
+> Task :maps-kt-charts:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,0a0728f-cache-entry,maps-kt-charts
+
+StackedRendererPipelinePerformanceTest > appendResolveAndPrepareIndependentSources() STANDARD_OUT
+    CHART_PROCESS,51644,17.0.18,1073741824
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.stack,2311,432826,393400,572100,394795,3,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.overlay,3812,262396,232500,369900,50403,1,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.stack,54,18545725,15782600,38657500,19858261,19,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.overlay,1417,706001,620000,1209200,2078423,19,true
+
+> Task :maps-kt-charts:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,0a0728f-cache-entry,maps-kt-charts
+
+StackedRendererPipelinePerformanceTest > appendResolveAndPrepareIndependentSources() STANDARD_OUT
+    CHART_PROCESS,29780,17.0.18,1073741824
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.stack,2320,431480,390900,567000,418041,4,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.overlay,3418,292615,263800,409500,73179,1,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.stack,62,16247340,12859600,34804600,19856834,12,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.overlay,1326,754619,690900,1181900,2078421,16,true
+
+> Task :maps-kt-charts:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,d569e08-sorted-stack,maps-kt-charts
+
+StackedRendererPipelinePerformanceTest > appendResolveAndPrepareIndependentSources() STANDARD_OUT
+    CHART_PROCESS,28736,17.0.18,1073741824
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.stack,3142,318275,286800,462400,85212,0,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n600.v3.overlay,3495,286177,243200,418800,50283,1,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.stack,230,4348014,4216700,5448700,3896196,2,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.overlay,1144,874656,799200,1210600,2078398,8,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 51s
+10 actionable tasks: 10 executed

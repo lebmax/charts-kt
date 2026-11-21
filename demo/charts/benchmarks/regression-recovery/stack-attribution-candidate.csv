@@ -1,0 +1,6 @@
+"scenario","run","processId","operations","meanNs","medianNs","p95Ns","bytesPerOperation","gcDelta","warmupStable"
+"bounds.stackedBounds.cachedEffectiveBounds.aligned.layers8.n100000.control","1","2804","12012143","83","0","100","88","4","true"
+"bounds.stackedBounds.freshResolve.aligned.layers2.n600.stack","1","2804","36186","27635","25100","38500","103224","11","true"
+"bounds.stackedBounds.freshResolve.aligned.layers2.n600.overlay","1","2804","5553918","180","100","200","704","13","true"
+"bounds.stackedBounds.freshResolve.aligned.layers2.n100000.stack","1","2804","94","10675425","7157500","34626100","15907949","42","true"
+"bounds.stackedBounds.freshResolve.aligned.layers2.n100000.overlay","1","2804","5234515","191","100","300","704","24","true"

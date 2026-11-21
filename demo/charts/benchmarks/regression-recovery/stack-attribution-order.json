@@ -1,0 +1,22 @@
+[
+  {
+    "taskRun": "1",
+    "pair": "1",
+    "variant": "baseline",
+    "revision": "0a0728f",
+    "module": "maps-kt-charts-core",
+    "processId": 20804,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "2",
+    "pair": "1",
+    "variant": "candidate",
+    "revision": "0a0728f",
+    "module": "maps-kt-charts-core",
+    "processId": 2804,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  }
+]

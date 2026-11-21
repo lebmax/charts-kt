@@ -1,0 +1,17 @@
+{
+  "startedUtc": "2026-11-21T15:06:21.5273576Z",
+  "module": "maps-kt-charts",
+  "pairs": 5,
+  "methods": [
+    "*DecimationHypothesesPipelinePerformanceTest*",
+    "*GeometryHypothesesPipelinePerformanceTest*",
+    "*StackedRendererPipelinePerformanceTest*"
+  ],
+  "cases": "(renderer[.]decimation[.](cached[.]w600|control[.]unsorted100k)[.]batch1024[.]p95_batch|pipeline[.]append[.]resolve[.]prepare[.]paths[.]n(600|100000)[.]v3)",
+  "baselineRevision": "f3e933f",
+  "candidateRevision": "4619ad6",
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "harness": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\Selected",
+  "finishedUtc": "2026-11-21T15:08:11.6602103Z",
+  "exitCode": 0
+}

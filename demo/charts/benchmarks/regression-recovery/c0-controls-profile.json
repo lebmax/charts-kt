@@ -1,0 +1,192 @@
+{
+  "inputSha256": "fd306665f00f864622408f0501910ec0d8adfb1310f3a2263abe5b68c192662c",
+  "note": "One instrumented JVM, scenario interval (warm-up plus measurement), scenario thread only. Allocation weights are sampled estimates, not object counts or exact B/op. Millisecond timestamp filtering can include boundary samples. Truncated stacks and JFR overhead limit attribution; not a paired timing result.",
+  "scenarios": [
+    {
+      "scenario": "renderer.decimation.cached.w600.batch1024.p95_batch",
+      "duration": "PT2.0165S",
+      "allocationSamples": 68,
+      "sampledAllocationWeight": 35718632,
+      "allocationClasses": [
+        {
+          "name": "space/kscience/maps/charts/LineDecimationCache$Key",
+          "value": 32453376
+        },
+        {
+          "name": "[J",
+          "value": 1600032
+        },
+        {
+          "name": "[B",
+          "value": 1079400
+        },
+        {
+          "name": "java/util/ArrayList$Itr",
+          "value": 523696
+        },
+        {
+          "name": "[Ljava/lang/Object;",
+          "value": 62128
+        }
+      ],
+      "allocationSites": [
+        {
+          "name": "space/kscience/maps/charts/LineDecimationCache.get",
+          "value": 32453376
+        },
+        {
+          "name": "java/util/Arrays.copyOf",
+          "value": 1355712
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.measure",
+          "value": 800016
+        },
+        {
+          "name": "jdk/internal/org/objectweb/asm/ByteVector.<init>",
+          "value": 523704
+        },
+        {
+          "name": "java/util/ArrayList.iterator",
+          "value": 523696
+        },
+        {
+          "name": "java/util/ArrayList.<init>",
+          "value": 62128
+        }
+      ],
+      "allocationFirstChartOrDateFrame": [
+        {
+          "name": "space/kscience/maps/charts/LineDecimationCache.get",
+          "value": 32977072
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.measure",
+          "value": 1600032
+        },
+        {
+          "name": "<outside captured chart/date frames>",
+          "value": 1079400
+        },
+        {
+          "name": "space/kscience/maps/charts/DecimationHypothesesPipelinePerformanceTest.sortedSignal",
+          "value": 62128
+        }
+      ],
+      "executionSamples": 85,
+      "executionTopFrames": [
+        {
+          "name": "kotlin/jvm/internal/Intrinsics.areEqual",
+          "value": 67
+        },
+        {
+          "name": "java/util/HashMap.getNode",
+          "value": 10
+        },
+        {
+          "name": "space/kscience/maps/charts/DecimationHypothesesPipelinePerformanceTest.cachedControl$lambda$0",
+          "value": 7
+        },
+        {
+          "name": "space/kscience/maps/charts/LineDecimationCache.get",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "scenario": "renderer.decimation.control.unsorted100k.batch1024.p95_batch",
+      "duration": "PT2.0035358S",
+      "allocationSamples": 699,
+      "sampledAllocationWeight": 14951122976,
+      "allocationClasses": [
+        {
+          "name": "space/kscience/maps/charts/LineDecimationCache",
+          "value": 4525211656
+        },
+        {
+          "name": "space/kscience/maps/charts/LineDecimationCache$Key",
+          "value": 4388279704
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartRange",
+          "value": 3665312280
+        },
+        {
+          "name": "[Ljava/lang/Object;",
+          "value": 1628676456
+        },
+        {
+          "name": "space/kscience/maps/charts/LineDecimationCache$Entry",
+          "value": 649376960
+        },
+        {
+          "name": "space/kscience/maps/charts/LineDecimationRequest",
+          "value": 83267984
+        },
+        {
+          "name": "java/util/ArrayList$Itr",
+          "value": 10997936
+        }
+      ],
+      "allocationSites": [
+        {
+          "name": "space/kscience/maps/charts/LineDecimationCache.get",
+          "value": 5120924648
+        },
+        {
+          "name": "space/kscience/maps/charts/DecimationHypothesesPipelinePerformanceTest.unsortedControl$lambda$1",
+          "value": 4525211656
+        },
+        {
+          "name": "space/kscience/maps/charts/DecimationHypothesesPipelinePerformanceTest.fullRange",
+          "value": 3665312280
+        },
+        {
+          "name": "java/util/ArrayList.grow",
+          "value": 1628676456
+        },
+        {
+          "name": "java/util/ArrayList.iterator",
+          "value": 10997936
+        }
+      ],
+      "allocationFirstChartOrDateFrame": [
+        {
+          "name": "space/kscience/maps/charts/LineDecimationCache.get",
+          "value": 6760599040
+        },
+        {
+          "name": "space/kscience/maps/charts/DecimationHypothesesPipelinePerformanceTest.unsortedControl$lambda$1",
+          "value": 4525211656
+        },
+        {
+          "name": "space/kscience/maps/charts/DecimationHypothesesPipelinePerformanceTest.fullRange",
+          "value": 3665312280
+        }
+      ],
+      "executionSamples": 88,
+      "executionTopFrames": [
+        {
+          "name": "space/kscience/maps/charts/LineDecimationCache.<init>",
+          "value": 64
+        },
+        {
+          "name": "space/kscience/maps/charts/LineDecimationCache.get",
+          "value": 13
+        },
+        {
+          "name": "space/kscience/maps/charts/DecimationHypothesesPipelinePerformanceTest.unsortedControl$lambda$1",
+          "value": 6
+        },
+        {
+          "name": "kotlin/jvm/internal/Intrinsics.areEqual",
+          "value": 4
+        },
+        {
+          "name": "space/kscience/maps/charts/LineDecimationKt.indexRange",
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

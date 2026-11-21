@@ -4,7 +4,8 @@ param(
     [string]$BrowserCaptures = 'demo/charts/build/screenshots/hypotheses',
     [string]$ProductionBundle = 'demo/charts/build/dist/wasmJs/productionExecutable',
     [string]$ProfileRecording = 'maps-kt-charts-plotly/build/reports/chart-benchmarks/chartBenchmarkRun1.jfr',
-    [string]$SelectedRevision
+    [string]$SelectedRevision,
+    [string[]]$AdditionalProfiles = @()
 )
 
 Set-StrictMode -Version Latest
@@ -19,6 +20,11 @@ Get-ChildItem -LiteralPath $root -File | Where-Object {
     $_.Extension -ne '.jfr' -and $_.Name -notmatch '-events\.json$'
 } | ForEach-Object {
     Copy-Item -LiteralPath $_.FullName -Destination $raw
+}
+Get-ChildItem -LiteralPath $root -Directory | Where-Object Name -like 'verification*' | ForEach-Object {
+    $logs = Join-Path $raw $_.Name
+    [void][IO.Directory]::CreateDirectory($logs)
+    Get-ChildItem -LiteralPath $_.FullName -File | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $logs }
 }
 Get-ChildItem -LiteralPath (Split-Path $root) -File | Where-Object {
     $_.Name -match '^(h[1-6]-|wave2-|control-|final-capture|hypotheses-)' -and
@@ -67,14 +73,17 @@ $snapshots = Get-ChildItem -LiteralPath (Join-Path $root 'snapshots') -Filter ma
     }
 }
 @($snapshots) | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath (Join-Path $destination 'runtime-snapshots.json') -Encoding utf8
-if (Test-Path -LiteralPath $ProfileRecording) {
+foreach ($profile in @($ProfileRecording) + $AdditionalProfiles) {
+    if (-not (Test-Path -LiteralPath $profile)) { continue }
     $manifest = Get-Content -LiteralPath (Join-Path $root 'snapshots/Selected/maps-kt-charts-plotly/manifest.json') -Raw | ConvertFrom-Json
     $decoder = Join-Path (Split-Path $manifest.javaExecutable) 'jfr.exe'
     $decoded = Join-Path $destination 'plotly-time-events.json'
-    & $decoder print --json --events 'jdk.ObjectAllocationSample,jdk.ExecutionSample,charts.Scenario' $ProfileRecording |
+    & $decoder print --json --events 'jdk.ObjectAllocationSample,jdk.ExecutionSample,charts.Scenario' $profile |
         Set-Content -LiteralPath $decoded -Encoding utf8
     if ($LASTEXITCODE -ne 0) { throw 'JFR decoding failed' }
-    Compress-Archive -LiteralPath $decoded -DestinationPath (Join-Path $destination 'plotly-time-events.zip')
+    $archive = if ($profile -eq $ProfileRecording) { 'plotly-time-events.zip' }
+        else { [IO.Path]::GetFileNameWithoutExtension($profile) + '-events.zip' }
+    Compress-Archive -LiteralPath $decoded -DestinationPath (Join-Path $destination $archive)
     Remove-Item -LiteralPath $decoded
 }
 if (Test-Path -LiteralPath $BrowserCaptures) {

@@ -1,0 +1,199 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,0a0728f,maps-kt-charts
+
+RegressionControlsPipelinePerformanceTest > matchedCacheLifecycle() STANDARD_OUT
+    CHART_PROCESS,52304,17.0.18,1073741824
+    CHART_PERF,regression.cache.sorted.n600.fresh.batch1024.p95_batch,37441,26709,24300,31200,229385,27,true
+    CHART_PERF,regression.cache.inversion.n600.fresh.batch1024.p95_batch,38173,26197,24000,30500,229376,28,true
+
+RegressionControlsPipelinePerformanceTest > unsorted100kLongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.inversion.n100000.fresh.batch8192.p95_batch,4782,209225,191700,273500,1835008,28,true
+
+RegressionControlsPipelinePerformanceTest > cached600LongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.sorted.n600.reuse.batch8192.p95_batch,9012,110966,103100,148600,393216,11,true
+
+> Task :maps-kt-charts:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,0a0728f,maps-kt-charts
+
+RegressionControlsPipelinePerformanceTest > matchedCacheLifecycle() STANDARD_OUT
+    CHART_PROCESS,45676,17.0.18,1073741824
+    CHART_PERF,regression.cache.sorted.n600.fresh.batch1024.p95_batch,37031,27004,24500,35400,229385,27,true
+    CHART_PERF,regression.cache.inversion.n600.fresh.batch1024.p95_batch,39477,25331,23500,27900,229376,28,true
+
+RegressionControlsPipelinePerformanceTest > unsorted100kLongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.inversion.n100000.fresh.batch8192.p95_batch,5049,198088,180200,251900,1835008,28,true
+
+RegressionControlsPipelinePerformanceTest > cached600LongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.sorted.n600.reuse.batch8192.p95_batch,7267,137620,121400,231700,393216,9,true
+
+> Task :maps-kt-charts:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,0a0728f,maps-kt-charts
+
+RegressionControlsPipelinePerformanceTest > matchedCacheLifecycle() STANDARD_OUT
+    CHART_PROCESS,21036,17.0.18,1073741824
+    CHART_PERF,regression.cache.sorted.n600.fresh.batch1024.p95_batch,37736,26500,23800,36100,229385,27,true
+    CHART_PERF,regression.cache.inversion.n600.fresh.batch1024.p95_batch,36906,27099,24000,41100,229376,27,true
+
+RegressionControlsPipelinePerformanceTest > unsorted100kLongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.inversion.n100000.fresh.batch8192.p95_batch,4570,218949,191300,360600,1835008,27,true
+
+RegressionControlsPipelinePerformanceTest > cached600LongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.sorted.n600.reuse.batch8192.p95_batch,7912,126397,106300,252000,393216,10,true
+
+> Task :maps-kt-charts:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,0a0728f,maps-kt-charts
+
+RegressionControlsPipelinePerformanceTest > matchedCacheLifecycle() STANDARD_OUT
+    CHART_PROCESS,14188,17.0.18,1073741824
+    CHART_PERF,regression.cache.sorted.n600.fresh.batch1024.p95_batch,35008,28565,25000,46400,229386,25,true
+    CHART_PERF,regression.cache.inversion.n600.fresh.batch1024.p95_batch,38397,26044,23100,36800,229376,28,true
+
+RegressionControlsPipelinePerformanceTest > unsorted100kLongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.inversion.n100000.fresh.batch8192.p95_batch,4775,209426,185600,350800,1835008,28,true
+
+RegressionControlsPipelinePerformanceTest > cached600LongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.sorted.n600.reuse.batch8192.p95_batch,8212,121783,108600,195100,393216,10,true
+
+> Task :maps-kt-charts:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,0a0728f,maps-kt-charts
+
+RegressionControlsPipelinePerformanceTest > matchedCacheLifecycle() STANDARD_OUT
+    CHART_PROCESS,19964,17.0.18,1073741824
+    CHART_PERF,regression.cache.sorted.n600.fresh.batch1024.p95_batch,37549,26631,23900,34600,229385,27,true
+    CHART_PERF,regression.cache.inversion.n600.fresh.batch1024.p95_batch,35461,28234,24600,42800,229376,26,true
+
+RegressionControlsPipelinePerformanceTest > unsorted100kLongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.inversion.n100000.fresh.batch8192.p95_batch,4550,219788,194900,344700,1835008,26,true
+
+RegressionControlsPipelinePerformanceTest > cached600LongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.sorted.n600.reuse.batch8192.p95_batch,7928,126164,111800,212800,393216,10,true
+
+> Task :maps-kt-charts:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,0a0728f,maps-kt-charts
+
+RegressionControlsPipelinePerformanceTest > matchedCacheLifecycle() STANDARD_OUT
+    CHART_PROCESS,35000,17.0.18,1073741824
+    CHART_PERF,regression.cache.sorted.n600.fresh.batch1024.p95_batch,35704,28008,24900,42200,229386,26,true
+    CHART_PERF,regression.cache.inversion.n600.fresh.batch1024.p95_batch,37214,26872,23900,38400,229376,27,true
+
+RegressionControlsPipelinePerformanceTest > unsorted100kLongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.inversion.n100000.fresh.batch8192.p95_batch,4806,208092,187400,282400,1835008,28,true
+
+RegressionControlsPipelinePerformanceTest > cached600LongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.sorted.n600.reuse.batch8192.p95_batch,8133,122956,108500,193600,393216,10,true
+
+> Task :maps-kt-charts:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,0a0728f,maps-kt-charts
+
+RegressionControlsPipelinePerformanceTest > matchedCacheLifecycle() STANDARD_OUT
+    CHART_PROCESS,4088,17.0.18,1073741824
+    CHART_PERF,regression.cache.sorted.n600.fresh.batch1024.p95_batch,37315,26798,23900,35800,229385,27,true
+    CHART_PERF,regression.cache.inversion.n600.fresh.batch1024.p95_batch,38357,26071,23400,32200,229376,28,true
+
+RegressionControlsPipelinePerformanceTest > unsorted100kLongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.inversion.n100000.fresh.batch8192.p95_batch,4750,210545,186800,333000,1835008,28,true
+
+RegressionControlsPipelinePerformanceTest > cached600LongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.sorted.n600.reuse.batch8192.p95_batch,7935,126026,109500,213700,393216,10,true
+
+> Task :maps-kt-charts:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,0a0728f,maps-kt-charts
+
+RegressionControlsPipelinePerformanceTest > matchedCacheLifecycle() STANDARD_OUT
+    CHART_PROCESS,33392,17.0.18,1073741824
+    CHART_PERF,regression.cache.sorted.n600.fresh.batch1024.p95_batch,36346,27514,24000,44400,229386,27,true
+    CHART_PERF,regression.cache.inversion.n600.fresh.batch1024.p95_batch,37187,26891,24200,34100,229376,27,true
+
+RegressionControlsPipelinePerformanceTest > unsorted100kLongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.inversion.n100000.fresh.batch8192.p95_batch,4614,216807,190900,366000,1835008,26,true
+
+RegressionControlsPipelinePerformanceTest > cached600LongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.sorted.n600.reuse.batch8192.p95_batch,8782,113872,100900,191800,393216,11,true
+
+> Task :maps-kt-charts:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,0a0728f,maps-kt-charts
+
+RegressionControlsPipelinePerformanceTest > matchedCacheLifecycle() STANDARD_OUT
+    CHART_PROCESS,37820,17.0.18,1073741824
+    CHART_PERF,regression.cache.sorted.n600.fresh.batch1024.p95_batch,37406,26733,24000,36000,229385,27,true
+    CHART_PERF,regression.cache.inversion.n600.fresh.batch1024.p95_batch,37843,26425,23400,38800,229376,28,true
+
+RegressionControlsPipelinePerformanceTest > unsorted100kLongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.inversion.n100000.fresh.batch8192.p95_batch,4768,209733,182400,366300,1835008,27,true
+
+RegressionControlsPipelinePerformanceTest > cached600LongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.sorted.n600.reuse.batch8192.p95_batch,8629,115896,101500,185900,393216,11,true
+
+> Task :maps-kt-charts:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,0a0728f,maps-kt-charts
+
+RegressionControlsPipelinePerformanceTest > matchedCacheLifecycle() STANDARD_OUT
+    CHART_PROCESS,35444,17.0.18,1073741824
+    CHART_PERF,regression.cache.sorted.n600.fresh.batch1024.p95_batch,37361,26766,24100,35900,229385,28,true
+    CHART_PERF,regression.cache.inversion.n600.fresh.batch1024.p95_batch,37444,26727,23600,38300,229376,28,true
+
+RegressionControlsPipelinePerformanceTest > unsorted100kLongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.inversion.n100000.fresh.batch8192.p95_batch,4630,215987,189600,353400,1835008,27,true
+
+RegressionControlsPipelinePerformanceTest > cached600LongerBatch() STANDARD_OUT
+    CHART_PERF,regression.cache.sorted.n600.reuse.batch8192.p95_batch,8580,116556,103600,197500,393216,11,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 38s
+10 actionable tasks: 10 executed

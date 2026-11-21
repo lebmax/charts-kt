@@ -1,0 +1,50 @@
+    CHART_PROCESS,49840,17.0.18,1073741824
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5990368,used_after_bytes=9350760,delta_bytes=3360392
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5715224,used_after_bytes=9465856,delta_bytes=3750632
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 26s
+10 actionable tasks: 10 executed
+20 heap records; 20 release checks; 2 scenarios
+    CHART_PROCESS,48220,17.0.18,1073741824
+    CHART_STORAGE_HEAP,primed_width.current_only,used_before_bytes=5979128,used_after_bytes=9341168,delta_bytes=3362040
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,primed_width.retained_snapshots,used_before_bytes=5704200,used_after_bytes=9457624,delta_bytes=3753424
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 25s
+10 actionable tasks: 10 executed
+20 heap records; 20 release checks; 2 scenarios
+    CHART_PROCESS,17524,17.0.18,1073741824
+    CHART_LIFECYCLE,cycles=100,cleared=300,heapBefore=48816064,heapAfter=6986632,time=false
+
+LifecycleHypothesesPipelinePerformanceTest > closedTimeBindingsReleaseControllersAndSupersededPayloads() STANDARD_OUT
+    CHART_LIFECYCLE,cycles=100,cleared=300,heapBefore=10908024,heapAfter=6937232,time=true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 19s
+2 actionable tasks: 2 executed

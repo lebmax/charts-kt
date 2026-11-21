@@ -1,0 +1,170 @@
+[
+  {
+    "capture": "anchor-A-plotly-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "anchor-A-renderer-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "anchor-B-plotly-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "anchor-B-renderer-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "anchor-without-h6-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "cache-entry-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "cache-whole-range-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "noise-controls-long-valid-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "noise-plotly-isolated-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "noise-plotly-order.json",
+    "forks": 7,
+    "distinctPids": 7,
+    "excludedOverlap": true,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "noise-renderer-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "prepared-value-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "stack-attribution-order.json",
+    "forks": 2,
+    "distinctPids": 2,
+    "excludedOverlap": false,
+    "diagnosticOnly": true
+  },
+  {
+    "capture": "stack-fallback-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "stack-merge-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "stack-renderer-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "time-projection-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "time-shared-only-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "wave1-core-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "wave1-plotly-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "wave1-renderer-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "wave2-core-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "wave2-plotly-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  },
+  {
+    "capture": "wave2-renderer-order.json",
+    "forks": 10,
+    "distinctPids": 10,
+    "excludedOverlap": false,
+    "diagnosticOnly": false
+  }
+]

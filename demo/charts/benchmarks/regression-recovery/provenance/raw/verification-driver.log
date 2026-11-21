@@ -1,0 +1,2 @@
+Verified alltests-core: build\chart-regression\verify-alltests-core.log
+Verified alltests-renderer: build\chart-regression\verify-alltests-renderer.log

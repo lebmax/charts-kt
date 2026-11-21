@@ -1,0 +1,338 @@
+[
+  {
+    "scenario": "bounds.append-metadata.rolling.n100000.b1.control",
+    "beforeBytes": {
+      "min": 4941,
+      "median": 4941,
+      "max": 4941
+    },
+    "afterBytes": {
+      "min": 4989,
+      "median": 4989,
+      "max": 4989
+    },
+    "beforeP95Ns": {
+      "min": 3700,
+      "median": 3900,
+      "max": 4400
+    },
+    "afterP95Ns": {
+      "min": 3500,
+      "median": 3900,
+      "max": 4300
+    },
+    "allocationRatio": 1.0097146326654522,
+    "p95Ratio": 1.0,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 3,
+    "lowerAllocationPairs": 0,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 1.162162162162162,
+        "allocationRatio": 1.0097146326654522
+      },
+      {
+        "run": 2,
+        "p95Ratio": 1.0263157894736843,
+        "allocationRatio": 1.0097146326654522
+      },
+      {
+        "run": 3,
+        "p95Ratio": 0.8974358974358975,
+        "allocationRatio": 1.0097146326654522
+      },
+      {
+        "run": 4,
+        "p95Ratio": 0.9772727272727273,
+        "allocationRatio": 1.0097146326654522
+      },
+      {
+        "run": 5,
+        "p95Ratio": 0.9024390243902439,
+        "allocationRatio": 1.0097146326654522
+      }
+    ]
+  },
+  {
+    "scenario": "bounds.append-resolve.explicit-width-bars.rolling.n100000",
+    "beforeBytes": {
+      "min": 5540,
+      "median": 5540,
+      "max": 5540
+    },
+    "afterBytes": {
+      "min": 5540,
+      "median": 5540,
+      "max": 5540
+    },
+    "beforeP95Ns": {
+      "min": 4000,
+      "median": 4700,
+      "max": 5800
+    },
+    "afterP95Ns": {
+      "min": 4300,
+      "median": 4400,
+      "max": 5300
+    },
+    "allocationRatio": 1.0,
+    "p95Ratio": 0.9361702127659575,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 4,
+    "lowerAllocationPairs": 0,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 1.325,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 2,
+        "p95Ratio": 0.7586206896551724,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 3,
+        "p95Ratio": 0.9361702127659575,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 4,
+        "p95Ratio": 0.9607843137254902,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 5,
+        "p95Ratio": 0.9347826086956522,
+        "allocationRatio": 1.0
+      }
+    ]
+  },
+  {
+    "scenario": "bounds.append-resolve.implicit-width-bars.rolling.n100000",
+    "beforeBytes": {
+      "min": 5588,
+      "median": 5588,
+      "max": 5588
+    },
+    "afterBytes": {
+      "min": 5588,
+      "median": 5588,
+      "max": 5588
+    },
+    "beforeP95Ns": {
+      "min": 5100,
+      "median": 5800,
+      "max": 7500
+    },
+    "afterP95Ns": {
+      "min": 5600,
+      "median": 6100,
+      "max": 7400
+    },
+    "allocationRatio": 1.0,
+    "p95Ratio": 1.0517241379310345,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 2,
+    "lowerAllocationPairs": 0,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 1.0517241379310345,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 2,
+        "p95Ratio": 1.0,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 3,
+        "p95Ratio": 0.9032258064516129,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 4,
+        "p95Ratio": 1.4509803921568627,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 5,
+        "p95Ratio": 0.8133333333333334,
+        "allocationRatio": 1.0
+      }
+    ]
+  },
+  {
+    "scenario": "bounds.append-resolve.line.rolling.n100000",
+    "beforeBytes": {
+      "min": 5364,
+      "median": 5364,
+      "max": 5364
+    },
+    "afterBytes": {
+      "min": 5364,
+      "median": 5364,
+      "max": 5364
+    },
+    "beforeP95Ns": {
+      "min": 4300,
+      "median": 5000,
+      "max": 5100
+    },
+    "afterP95Ns": {
+      "min": 4200,
+      "median": 4400,
+      "max": 4500
+    },
+    "allocationRatio": 1.0,
+    "p95Ratio": 0.88,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 4,
+    "lowerAllocationPairs": 0,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 0.8823529411764706,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 2,
+        "p95Ratio": 0.88,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 3,
+        "p95Ratio": 0.9565217391304348,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 4,
+        "p95Ratio": 0.84,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 5,
+        "p95Ratio": 1.0,
+        "allocationRatio": 1.0
+      }
+    ]
+  },
+  {
+    "scenario": "bounds.effectiveBounds.cachedDataBoundsAndWidth.control.implicitBars.n100000",
+    "beforeBytes": {
+      "min": 88,
+      "median": 88,
+      "max": 88
+    },
+    "afterBytes": {
+      "min": 88,
+      "median": 88,
+      "max": 88
+    },
+    "beforeP95Ns": {
+      "min": 100,
+      "median": 100,
+      "max": 100
+    },
+    "afterP95Ns": {
+      "min": 100,
+      "median": 100,
+      "max": 100
+    },
+    "allocationRatio": 1.0,
+    "p95Ratio": 1.0,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 0,
+    "lowerAllocationPairs": 0,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 1.0,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 2,
+        "p95Ratio": 1.0,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 3,
+        "p95Ratio": 1.0,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 4,
+        "p95Ratio": 1.0,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 5,
+        "p95Ratio": 1.0,
+        "allocationRatio": 1.0
+      }
+    ]
+  },
+  {
+    "scenario": "storage.small-window.rolling.w600.b100",
+    "beforeBytes": {
+      "min": 7871,
+      "median": 7871,
+      "max": 7871
+    },
+    "afterBytes": {
+      "min": 7871,
+      "median": 7871,
+      "max": 7871
+    },
+    "beforeP95Ns": {
+      "min": 2800,
+      "median": 3200,
+      "max": 3400
+    },
+    "afterP95Ns": {
+      "min": 2900,
+      "median": 3300,
+      "max": 3800
+    },
+    "allocationRatio": 1.0,
+    "p95Ratio": 1.03125,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 2,
+    "lowerAllocationPairs": 0,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 0.9705882352941176,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 2,
+        "p95Ratio": 1.09375,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 3,
+        "p95Ratio": 0.9354838709677419,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 4,
+        "p95Ratio": 1.0714285714285714,
+        "allocationRatio": 1.0
+      },
+      {
+        "run": 5,
+        "p95Ratio": 1.1875,
+        "allocationRatio": 1.0
+      }
+    ]
+  }
+]

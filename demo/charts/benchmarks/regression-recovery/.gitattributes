@@ -1,0 +1,2 @@
+* -text whitespace=cr-at-eol
+prepared-value-candidate.patch -text -whitespace

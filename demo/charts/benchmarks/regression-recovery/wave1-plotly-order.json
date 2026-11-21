@@ -1,0 +1,102 @@
+[
+  {
+    "taskRun": "1",
+    "pair": "1",
+    "variant": "baseline",
+    "revision": "0a0728f",
+    "module": "maps-kt-charts-plotly",
+    "processId": 41268,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "2",
+    "pair": "1",
+    "variant": "candidate",
+    "revision": "4619ad6",
+    "module": "maps-kt-charts-plotly",
+    "processId": 25172,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "3",
+    "pair": "2",
+    "variant": "candidate",
+    "revision": "4619ad6",
+    "module": "maps-kt-charts-plotly",
+    "processId": 37680,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "4",
+    "pair": "2",
+    "variant": "baseline",
+    "revision": "0a0728f",
+    "module": "maps-kt-charts-plotly",
+    "processId": 7188,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "5",
+    "pair": "3",
+    "variant": "baseline",
+    "revision": "0a0728f",
+    "module": "maps-kt-charts-plotly",
+    "processId": 48456,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "6",
+    "pair": "3",
+    "variant": "candidate",
+    "revision": "4619ad6",
+    "module": "maps-kt-charts-plotly",
+    "processId": 33224,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "7",
+    "pair": "4",
+    "variant": "candidate",
+    "revision": "4619ad6",
+    "module": "maps-kt-charts-plotly",
+    "processId": 44652,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "8",
+    "pair": "4",
+    "variant": "baseline",
+    "revision": "0a0728f",
+    "module": "maps-kt-charts-plotly",
+    "processId": 3420,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "9",
+    "pair": "5",
+    "variant": "baseline",
+    "revision": "0a0728f",
+    "module": "maps-kt-charts-plotly",
+    "processId": 11700,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "10",
+    "pair": "5",
+    "variant": "candidate",
+    "revision": "4619ad6",
+    "module": "maps-kt-charts-plotly",
+    "processId": 25396,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  }
+]

@@ -1,0 +1,1 @@
+{"results":[{"viewport":{"width":1440,"height":900},"canvas":{"x":0,"y":0,"width":1440,"height":900},"frameCadence":{"medianMs":16.699999999999818,"p95Ms":17.100000000000364}},{"viewport":{"width":390,"height":844},"canvas":{"x":0,"y":0,"width":390,"height":844},"frameCadence":{"medianMs":16.699999999999818,"p95Ms":16.800000000000182}}],"errors":[]}

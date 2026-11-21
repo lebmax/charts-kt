@@ -1,0 +1,239 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts-core:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,0a0728f,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PROCESS,24276,17.0.18,1073741824
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,312823,3196,3100,3700,4941,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PERF,bounds.effectiveBounds.cachedDataBoundsAndWidth.control.implicitBars.n100000,12023608,83,0,100,88,3,true
+
+BoundsImportHypothesesPipelinePerformanceTest > smallWindowAppendControls() STANDARD_OUT
+    CHART_PERF,storage.small-window.rolling.w600.b100,375541,2662,2300,3400,7871,9,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.line.rolling.n100000,231076,4327,4100,5100,5364,4,true
+    CHART_PERF,bounds.append-resolve.explicit-width-bars.rolling.n100000,279164,3582,3500,4000,5540,5,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,211976,4717,4500,5800,5588,4,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,4619ad6,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PROCESS,52628,17.0.18,1073741824
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,269036,3717,3700,4300,4989,4,true
+
+BoundsImportHypothesesPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PERF,bounds.effectiveBounds.cachedDataBoundsAndWidth.control.implicitBars.n100000,8654759,115,0,100,88,3,true
+
+BoundsImportHypothesesPipelinePerformanceTest > smallWindowAppendControls() STANDARD_OUT
+    CHART_PERF,storage.small-window.rolling.w600.b100,370692,2697,2400,3300,7871,10,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.line.rolling.n100000,260808,3834,3800,4500,5364,5,true
+    CHART_PERF,bounds.append-resolve.explicit-width-bars.rolling.n100000,235053,4254,3800,5300,5540,4,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,199824,5004,4900,6100,5588,3,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,4619ad6,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PROCESS,51500,17.0.18,1073741824
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,297382,3362,3400,3900,4989,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PERF,bounds.effectiveBounds.cachedDataBoundsAndWidth.control.implicitBars.n100000,11548056,86,0,100,88,4,true
+
+BoundsImportHypothesesPipelinePerformanceTest > smallWindowAppendControls() STANDARD_OUT
+    CHART_PERF,storage.small-window.rolling.w600.b100,369939,2704,2400,3500,7871,10,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.line.rolling.n100000,266643,3750,3600,4400,5364,5,true
+    CHART_PERF,bounds.append-resolve.explicit-width-bars.rolling.n100000,263552,3794,3700,4400,5540,5,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,200986,4975,4800,5700,5588,3,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,0a0728f,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PROCESS,44352,17.0.18,1073741824
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,287737,3475,3400,3800,4941,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PERF,bounds.effectiveBounds.cachedDataBoundsAndWidth.control.implicitBars.n100000,11105615,90,0,100,88,3,true
+
+BoundsImportHypothesesPipelinePerformanceTest > smallWindowAppendControls() STANDARD_OUT
+    CHART_PERF,storage.small-window.rolling.w600.b100,381988,2617,2300,3200,7871,10,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.line.rolling.n100000,275041,3635,3300,5000,5364,5,true
+    CHART_PERF,bounds.append-resolve.explicit-width-bars.rolling.n100000,285385,3504,3300,5800,5540,6,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,215744,4635,4400,5700,5588,4,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,0a0728f,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PROCESS,44676,17.0.18,1073741824
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,294696,3393,3300,3900,4941,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PERF,bounds.effectiveBounds.cachedDataBoundsAndWidth.control.implicitBars.n100000,12095347,82,0,100,88,3,true
+
+BoundsImportHypothesesPipelinePerformanceTest > smallWindowAppendControls() STANDARD_OUT
+    CHART_PERF,storage.small-window.rolling.w600.b100,380110,2630,2400,3100,7871,9,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.line.rolling.n100000,245899,4066,3800,4600,5364,4,true
+    CHART_PERF,bounds.append-resolve.explicit-width-bars.rolling.n100000,266792,3748,3600,4700,5540,5,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,209611,4770,4600,6200,5588,4,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,4619ad6,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PROCESS,51908,17.0.18,1073741824
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,317087,3153,3000,3500,4989,6,true
+
+BoundsImportHypothesesPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PERF,bounds.effectiveBounds.cachedDataBoundsAndWidth.control.implicitBars.n100000,11227911,89,0,100,88,3,true
+
+BoundsImportHypothesesPipelinePerformanceTest > smallWindowAppendControls() STANDARD_OUT
+    CHART_PERF,storage.small-window.rolling.w600.b100,364685,2742,2400,2900,7871,9,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.line.rolling.n100000,271612,3681,3600,4400,5364,5,true
+    CHART_PERF,bounds.append-resolve.explicit-width-bars.rolling.n100000,270322,3699,3500,4400,5540,5,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,204175,4897,4700,5600,5588,4,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,4619ad6,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PROCESS,33868,17.0.18,1073741824
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,285153,3507,3700,4300,4989,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PERF,bounds.effectiveBounds.cachedDataBoundsAndWidth.control.implicitBars.n100000,11538791,86,0,100,88,3,true
+
+BoundsImportHypothesesPipelinePerformanceTest > smallWindowAppendControls() STANDARD_OUT
+    CHART_PERF,storage.small-window.rolling.w600.b100,388555,2573,2300,3000,7871,10,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.line.rolling.n100000,266794,3748,3500,4200,5364,4,true
+    CHART_PERF,bounds.append-resolve.explicit-width-bars.rolling.n100000,263960,3788,3700,4900,5540,5,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,189476,5277,4900,7400,5588,4,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,0a0728f,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PROCESS,39884,17.0.18,1073741824
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,295377,3385,3200,4400,4941,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PERF,bounds.effectiveBounds.cachedDataBoundsAndWidth.control.implicitBars.n100000,9415980,106,0,100,88,3,true
+
+BoundsImportHypothesesPipelinePerformanceTest > smallWindowAppendControls() STANDARD_OUT
+    CHART_PERF,storage.small-window.rolling.w600.b100,383707,2606,2300,2800,7871,9,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.line.rolling.n100000,259527,3853,3800,5000,5364,4,true
+    CHART_PERF,bounds.append-resolve.explicit-width-bars.rolling.n100000,262577,3808,3600,5100,5540,5,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,214165,4669,4600,5100,5588,4,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,0a0728f,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PROCESS,52140,17.0.18,1073741824
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,317032,3154,3100,4100,4941,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PERF,bounds.effectiveBounds.cachedDataBoundsAndWidth.control.implicitBars.n100000,11762297,85,0,100,88,3,true
+
+BoundsImportHypothesesPipelinePerformanceTest > smallWindowAppendControls() STANDARD_OUT
+    CHART_PERF,storage.small-window.rolling.w600.b100,392165,2549,2300,3200,7871,10,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.line.rolling.n100000,270552,3696,3500,4300,5364,4,true
+    CHART_PERF,bounds.append-resolve.explicit-width-bars.rolling.n100000,233135,4289,3900,4600,5540,4,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,159106,6285,6200,7500,5588,3,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,4619ad6,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PROCESS,18336,17.0.18,1073741824
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,298354,3351,3300,3700,4989,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PERF,bounds.effectiveBounds.cachedDataBoundsAndWidth.control.implicitBars.n100000,11462408,87,0,100,88,4,true
+
+BoundsImportHypothesesPipelinePerformanceTest > smallWindowAppendControls() STANDARD_OUT
+    CHART_PERF,storage.small-window.rolling.w600.b100,327212,3056,2500,3800,7871,8,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.line.rolling.n100000,270264,3700,3600,4300,5364,5,true
+    CHART_PERF,bounds.append-resolve.explicit-width-bars.rolling.n100000,264921,3774,3800,4300,5540,4,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,209318,4777,4700,6100,5588,4,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 26s
+10 actionable tasks: 10 executed

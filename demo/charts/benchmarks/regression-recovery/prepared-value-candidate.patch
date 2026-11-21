@@ -1,0 +1,49 @@
+diff --git a/maps-kt-charts-plotly/src/commonMain/kotlin/space/kscience/maps/charts/plotly/PlotlyAdapter.kt b/maps-kt-charts-plotly/src/commonMain/kotlin/space/kscience/maps/charts/plotly/PlotlyAdapter.kt
+index 9e6de01..59b9fe4 100644
+--- a/maps-kt-charts-plotly/src/commonMain/kotlin/space/kscience/maps/charts/plotly/PlotlyAdapter.kt
++++ b/maps-kt-charts-plotly/src/commonMain/kotlin/space/kscience/maps/charts/plotly/PlotlyAdapter.kt
+@@ -522,19 +522,21 @@ private fun TraceValues.setCoordinates(
+     val data = snapshot.data
+     if (scale is ChartScale.Time && context != null) {
+         val values = context.values(snapshot, x, scale)
+-        strings = if (areaBaseline != null && areaBaseline != 0.0 && data.size > 0) {
+-            ArrayList<String>(values.size + 2).apply {
+-                addAll(values)
++        val closesArea = areaBaseline != null && areaBaseline != 0.0 && data.size > 0
++        val owned = ArrayList<Value>(values.size + if (closesArea) 2 else 0).apply {
++            addAll(values)
++            if (closesArea) {
+                 if (x) {
+                     add(values.last())
+                     add(values.first())
+                 } else {
+-                    val baseline = areaBaseline.toIsoTimestamp()
++                    val baseline = requireNotNull(areaBaseline).toIsoTimestamp().asValue()
+                     add(baseline)
+                     add(baseline)
+                 }
+             }
+-        } else values
++        }
++        value = ListValue(owned)
+         return
+     }
+     val values = if (areaBaseline != null) areaCoordinates(data, areaBaseline, x)
+@@ -560,14 +562,14 @@ private fun ChartSpec.reusesTime(layer: ChartLayer, xChanged: Boolean, yChanged:
+ 
+ /** Owned only by one synchronous conversion; no snapshot history survives it. */
+ private class TimeCoordinateContext {
+-    private class Entry(val snapshot: DatasetSnapshot<XyData>, val x: Boolean, val scale: ChartScale.Time, val values: List<String>)
++    private class Entry(val snapshot: DatasetSnapshot<XyData>, val x: Boolean, val scale: ChartScale.Time, val values: List<Value>)
+     private val entries = ArrayList<Entry>(1)
+ 
+-    fun values(snapshot: DatasetSnapshot<XyData>, x: Boolean, scale: ChartScale.Time): List<String> {
++    fun values(snapshot: DatasetSnapshot<XyData>, x: Boolean, scale: ChartScale.Time): List<Value> {
+         entries.firstOrNull { it.snapshot === snapshot && it.x == x && it.scale == scale }?.let { return it.values }
+         val data = snapshot.data
+         val coordinates = DoubleArray(data.size) { index -> if (x) data.xAt(index) else data.yAt(index) }
+-        val values = coordinates.map(Double::toIsoTimestamp)
++        val values = coordinates.map { it.toIsoTimestamp().asValue() }
+         entries.add(Entry(snapshot, x, scale, values))
+         return values
+     }

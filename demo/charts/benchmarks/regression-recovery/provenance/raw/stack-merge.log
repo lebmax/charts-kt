@@ -1,0 +1,199 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts-core:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,0a0728f,maps-kt-charts-core
+
+StackedBoundsPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PROCESS,32504,17.0.18,1073741824
+    CHART_PERF,bounds.stackedBounds.cachedEffectiveBounds.aligned.layers8.n100000.control,12105185,82,0,100,88,3,true
+
+StackedBoundsPipelinePerformanceTest > freshResolveStackVsOverlayScenarios() STANDARD_OUT
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n600.stack,37100,26954,25000,31300,103224,12,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n100000.stack,98,10250253,6542700,32723900,15907947,48,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers8.n100000.stack,43,23555234,18201000,46606100,44709114,20,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.disjoint.layers8.n100000.stack,10,102786380,106090600,158670600,87192711,13,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.sparse.layers2.n100000.stack,57,17667105,10792600,54775600,21785930,28,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,d569e08-sorted-stack,maps-kt-charts-core
+
+StackedBoundsPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PROCESS,41548,17.0.18,1073741824
+    CHART_PERF,bounds.stackedBounds.cachedEffectiveBounds.aligned.layers8.n100000.control,12065760,82,0,100,88,3,true
+
+StackedBoundsPipelinePerformanceTest > freshResolveStackVsOverlayScenarios() STANDARD_OUT
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n600.stack,130123,7685,7100,9900,1096,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n100000.stack,738,1356663,1234600,2372900,1101,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers8.n100000.stack,170,5909691,5848600,7630100,2376,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.disjoint.layers8.n100000.stack,51,19921550,19589400,21426500,2434,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.sparse.layers2.n100000.stack,583,1716099,1659200,1807900,1103,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,d569e08-sorted-stack,maps-kt-charts-core
+
+StackedBoundsPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PROCESS,9468,17.0.18,1073741824
+    CHART_PERF,bounds.stackedBounds.cachedEffectiveBounds.aligned.layers8.n100000.control,12594104,79,0,100,88,3,true
+
+StackedBoundsPipelinePerformanceTest > freshResolveStackVsOverlayScenarios() STANDARD_OUT
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n600.stack,118137,8464,7400,13500,1096,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n100000.stack,756,1323150,1261000,2042800,1101,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers8.n100000.stack,171,5870017,5788900,6369000,2376,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.disjoint.layers8.n100000.stack,59,17036405,16823700,18692100,2423,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.sparse.layers2.n100000.stack,573,1745988,1712900,1807900,1103,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,0a0728f,maps-kt-charts-core
+
+StackedBoundsPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PROCESS,34148,17.0.18,1073741824
+    CHART_PERF,bounds.stackedBounds.cachedEffectiveBounds.aligned.layers8.n100000.control,12235603,81,0,100,88,3,true
+
+StackedBoundsPipelinePerformanceTest > freshResolveStackVsOverlayScenarios() STANDARD_OUT
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n600.stack,36125,27681,24600,41000,103224,12,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n100000.stack,117,8783184,5057400,34858900,15907940,22,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers8.n100000.stack,44,22937097,18838300,40637800,44709112,22,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.disjoint.layers8.n100000.stack,10,101317200,110505000,144577300,87192711,17,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.sparse.layers2.n100000.stack,57,17801998,11058200,52126400,21785930,33,false
+
+> Task :maps-kt-charts-core:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,0a0728f,maps-kt-charts-core
+
+StackedBoundsPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PROCESS,28548,17.0.18,1073741824
+    CHART_PERF,bounds.stackedBounds.cachedEffectiveBounds.aligned.layers8.n100000.control,12411787,80,0,100,88,3,true
+
+StackedBoundsPipelinePerformanceTest > freshResolveStackVsOverlayScenarios() STANDARD_OUT
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n600.stack,35423,28230,25300,44800,103224,11,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n100000.stack,103,9793261,6645100,28305900,15907945,34,false
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers8.n100000.stack,39,25690600,22119900,44181000,44709124,25,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.disjoint.layers8.n100000.stack,10,110010090,108143500,132161000,87192711,21,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.sparse.layers2.n100000.stack,56,18405169,11011500,45848200,21785931,49,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,d569e08-sorted-stack,maps-kt-charts-core
+
+StackedBoundsPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PROCESS,18492,17.0.18,1073741824
+    CHART_PERF,bounds.stackedBounds.cachedEffectiveBounds.aligned.layers8.n100000.control,12471386,80,0,100,88,4,true
+
+StackedBoundsPipelinePerformanceTest > freshResolveStackVsOverlayScenarios() STANDARD_OUT
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n600.stack,120153,8322,7600,11200,1096,1,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n100000.stack,747,1339993,1279300,1735300,1101,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers8.n100000.stack,158,6341611,6118600,7819200,2378,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.disjoint.layers8.n100000.stack,58,17357500,16946400,19288500,2424,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.sparse.layers2.n100000.stack,564,1773846,1758700,1833600,1103,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,d569e08-sorted-stack,maps-kt-charts-core
+
+StackedBoundsPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PROCESS,40436,17.0.18,1073741824
+    CHART_PERF,bounds.stackedBounds.cachedEffectiveBounds.aligned.layers8.n100000.control,12377363,80,0,100,88,3,true
+
+StackedBoundsPipelinePerformanceTest > freshResolveStackVsOverlayScenarios() STANDARD_OUT
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n600.stack,120883,8272,7500,12900,1184,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n100000.stack,760,1316774,1243100,1990200,1189,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers8.n100000.stack,153,6588845,6391900,8396000,2467,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.disjoint.layers8.n100000.stack,58,17292615,16967500,19250800,2512,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.sparse.layers2.n100000.stack,583,1717422,1654100,2023000,1191,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,0a0728f,maps-kt-charts-core
+
+StackedBoundsPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PROCESS,15952,17.0.18,1073741824
+    CHART_PERF,bounds.stackedBounds.cachedEffectiveBounds.aligned.layers8.n100000.control,11970043,83,0,100,88,3,true
+
+StackedBoundsPipelinePerformanceTest > freshResolveStackVsOverlayScenarios() STANDARD_OUT
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n600.stack,34266,29183,26900,32400,103224,12,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n100000.stack,73,13752957,10291700,37835300,15907961,45,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers8.n100000.stack,34,29623138,25947000,49503200,44709140,13,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.disjoint.layers8.n100000.stack,9,123827100,122415600,176641200,87192758,14,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.sparse.layers2.n100000.stack,43,23331125,16010200,48111100,21785954,20,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,0a0728f,maps-kt-charts-core
+
+StackedBoundsPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PROCESS,22580,17.0.18,1073741824
+    CHART_PERF,bounds.stackedBounds.cachedEffectiveBounds.aligned.layers8.n100000.control,12208822,81,0,100,88,4,true
+
+StackedBoundsPipelinePerformanceTest > freshResolveStackVsOverlayScenarios() STANDARD_OUT
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n600.stack,34330,29129,26700,33700,103224,11,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n100000.stack,78,12869080,9755800,32274800,15907958,33,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers8.n100000.stack,34,30239697,28507700,49259600,44709140,31,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.disjoint.layers8.n100000.stack,7,168206557,170938100,281839100,87192892,15,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.sparse.layers2.n100000.stack,26,38689992,30508000,76745500,21786018,18,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,d569e08-sorted-stack,maps-kt-charts-core
+
+StackedBoundsPipelinePerformanceTest > cachedEffectiveBoundsControl() STANDARD_OUT
+    CHART_PROCESS,3376,17.0.18,1073741824
+    CHART_PERF,bounds.stackedBounds.cachedEffectiveBounds.aligned.layers8.n100000.control,7602642,131,0,100,88,2,true
+
+StackedBoundsPipelinePerformanceTest > freshResolveStackVsOverlayScenarios() STANDARD_OUT
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n600.stack,113162,8836,8000,9900,1184,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers2.n100000.stack,735,1361107,1267700,2026900,1189,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.aligned.layers8.n100000.stack,148,6777165,6537200,8654800,2468,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.disjoint.layers8.n100000.stack,58,17526703,17275500,19496400,2512,0,true
+    CHART_PERF,bounds.stackedBounds.freshResolve.sparse.layers2.n100000.stack,537,1864531,1729800,3459700,1191,0,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 29s
+10 actionable tasks: 10 executed

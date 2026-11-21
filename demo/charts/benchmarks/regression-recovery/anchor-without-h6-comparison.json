@@ -1,0 +1,56 @@
+{
+  "scenario": "bounds.append-metadata.rolling.n100000.b1.control",
+  "beforeBytes": {
+    "min": 4919,
+    "median": 4941,
+    "max": 4989
+  },
+  "afterBytes": {
+    "min": 4941,
+    "median": 4989,
+    "max": 4989
+  },
+  "beforeP95Ns": {
+    "min": 3800,
+    "median": 3900,
+    "max": 4900
+  },
+  "afterP95Ns": {
+    "min": 3600,
+    "median": 3800,
+    "max": 4200
+  },
+  "allocationRatio": 1.0097146326654522,
+  "p95Ratio": 0.9743589743589743,
+  "beforeStableForks": 5,
+  "afterStableForks": 5,
+  "fasterPairs": 3,
+  "lowerAllocationPairs": 0,
+  "pairs": [
+    {
+      "run": 1,
+      "p95Ratio": 0.9743589743589743,
+      "allocationRatio": 1.0
+    },
+    {
+      "run": 2,
+      "p95Ratio": 0.9230769230769231,
+      "allocationRatio": 1.0097146326654522
+    },
+    {
+      "run": 3,
+      "p95Ratio": 1.0769230769230769,
+      "allocationRatio": 1.0044724537507623
+    },
+    {
+      "run": 4,
+      "p95Ratio": 0.7551020408163265,
+      "allocationRatio": 1.0
+    },
+    {
+      "run": 5,
+      "p95Ratio": 1.0263157894736843,
+      "allocationRatio": 1.0097146326654522
+    }
+  ]
+}
