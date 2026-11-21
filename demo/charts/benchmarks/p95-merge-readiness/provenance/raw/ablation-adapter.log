@@ -1,0 +1,299 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,R0-core-C0-adapter,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,13184,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > styleOnlyNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.style-only.100k,52271,19131,17000,27000,17525,3,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,47,21479002,19314100,31638400,72001455,10,true
+
+CoordinateHypothesesPipelinePerformanceTest > oneAxisConversionNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.one-axis.100k,119,8407964,9214600,15178700,23375986,7,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,516,1940227,1762900,3384100,9633717,38,true
+
+CoordinateHypothesesPipelinePerformanceTest > staticTime600Control() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.static.time.600,4475,223500,210500,263500,476190,6,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w600.b1.v1,40025,24984,23200,30000,31743,4,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,4619ad6,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,4412,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > styleOnlyNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.style-only.100k,51944,19252,17400,25400,17525,3,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,73,13704608,12010500,22464100,40408259,9,true
+
+CoordinateHypothesesPipelinePerformanceTest > oneAxisConversionNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.one-axis.100k,123,8156998,11295200,14588000,23660323,9,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,514,1946416,1729700,3298100,9633618,34,true
+
+CoordinateHypothesesPipelinePerformanceTest > staticTime600Control() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.static.time.600,4551,219750,199100,319100,476174,6,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w600.b1.v1,39124,25560,22800,38800,31759,3,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,4619ad6,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,17156,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > styleOnlyNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.style-only.100k,57143,17500,16600,19500,17525,3,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,81,12408432,11611500,17904600,40408226,11,true
+
+CoordinateHypothesesPipelinePerformanceTest > oneAxisConversionNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.one-axis.100k,124,8143899,11530600,14586100,23520428,8,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,540,1852504,1687300,3158200,9633616,36,true
+
+CoordinateHypothesesPipelinePerformanceTest > staticTime600Control() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.static.time.600,4409,226820,205200,336400,476175,5,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w600.b1.v1,40833,24490,23000,29900,31759,3,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,R0-core-C0-adapter,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,35836,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > styleOnlyNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.style-only.100k,56030,17850,16600,20400,17477,3,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,49,20604910,19117200,26047200,72001462,11,true
+
+CoordinateHypothesesPipelinePerformanceTest > oneAxisConversionNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.one-axis.100k,123,8130773,5124700,14306400,23380614,9,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,524,1909761,1710700,3172200,9633608,50,true
+
+CoordinateHypothesesPipelinePerformanceTest > staticTime600Control() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.static.time.600,4451,224673,203500,313900,476158,7,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w600.b1.v1,41000,24390,23000,29300,31703,4,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,R0-core-C0-adapter,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,34928,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > styleOnlyNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.style-only.100k,51953,19248,17600,26300,17525,3,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,48,21050850,19801900,25455600,72001453,11,true
+
+CoordinateHypothesesPipelinePerformanceTest > oneAxisConversionNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.one-axis.100k,119,8545112,11602800,15849300,23665012,9,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,542,1845680,1655500,3151100,9633708,36,true
+
+CoordinateHypothesesPipelinePerformanceTest > staticTime600Control() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.static.time.600,4388,227921,204000,387100,476198,5,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w600.b1.v1,41271,24230,22700,29300,31855,3,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,4619ad6,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,24356,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > styleOnlyNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.style-only.100k,49996,20002,18800,22300,17478,3,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,79,12678950,11910900,17328400,40408186,10,true
+
+CoordinateHypothesesPipelinePerformanceTest > oneAxisConversionNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.one-axis.100k,121,8274504,11619400,15059500,23662582,9,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,467,2143910,1966200,3596400,9633811,31,true
+
+CoordinateHypothesesPipelinePerformanceTest > staticTime600Control() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.static.time.600,3983,251115,233600,314500,476180,5,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w600.b1.v1,36430,27450,26000,31500,31776,3,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,4619ad6,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,44356,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > styleOnlyNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.style-only.100k,46072,21706,20100,24800,17478,3,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,77,13134559,12430700,17579900,40408182,10,true
+
+CoordinateHypothesesPipelinePerformanceTest > oneAxisConversionNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.one-axis.100k,113,8855976,5948000,17154000,23368283,8,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,462,2170147,1955400,3469200,9633614,40,true
+
+CoordinateHypothesesPipelinePerformanceTest > staticTime600Control() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.static.time.600,4000,250042,232200,340800,476176,6,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w600.b1.v1,35737,27982,26100,33000,31759,4,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,R0-core-C0-adapter,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,20776,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > styleOnlyNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.style-only.100k,47150,21209,19800,24300,17478,2,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,46,22034493,20222100,27959400,72001445,11,true
+
+CoordinateHypothesesPipelinePerformanceTest > oneAxisConversionNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.one-axis.100k,118,8554094,12044700,15124300,23520485,9,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,470,2130577,1920400,3442800,9633717,31,true
+
+CoordinateHypothesesPipelinePerformanceTest > staticTime600Control() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.static.time.600,4277,233848,215400,306100,476194,5,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w600.b1.v1,35238,28378,26000,35100,31792,3,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,R0-core-C0-adapter,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,5020,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > styleOnlyNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.style-only.100k,47841,20903,19500,23200,17526,3,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,46,22295882,21692500,27674800,72001447,11,true
+
+CoordinateHypothesesPipelinePerformanceTest > oneAxisConversionNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.one-axis.100k,116,8691462,12067800,15833200,23520442,8,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,473,2115570,1933100,3481500,9633613,32,true
+
+CoordinateHypothesesPipelinePerformanceTest > staticTime600Control() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.static.time.600,4234,236278,219400,288200,476162,6,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w600.b1.v1,36360,27503,25600,33900,31680,3,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,4619ad6,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,21236,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > styleOnlyNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.style-only.100k,47424,21087,19600,24000,17334,3,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,76,13179135,12498100,17430400,40408187,9,true
+
+CoordinateHypothesesPipelinePerformanceTest > oneAxisConversionNegativeControl() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.control.one-axis.100k,113,8862769,5656400,15564900,23366250,8,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,469,2132894,1925500,3432300,9633811,40,true
+
+CoordinateHypothesesPipelinePerformanceTest > staticTime600Control() STANDARD_OUT
+    CHART_PERF,plotly.coordinates.static.time.600,4153,240802,219800,344400,473567,7,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w600.b1.v1,36031,27754,25600,35900,31776,4,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 33s
+10 actionable tasks: 10 executed

@@ -1,0 +1,870 @@
+{
+  "capturedUtc": "2026-11-21T17:22:53.8804827Z",
+  "powerScheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "battery": {
+    "PowerOnline": true,
+    "Charging": false,
+    "Discharging": false
+  },
+  "cpu": {
+    "Name": "Intel(R) Core(TM) Ultra 7 255H",
+    "NumberOfLogicalProcessors": 16
+  },
+  "processes": [
+    {
+      "ProcessName": "AppActions",
+      "Id": 18060,
+      "CPU": 3.296875
+    },
+    {
+      "ProcessName": "ApplicationFrameHost",
+      "Id": 19464,
+      "CPU": 2.28125
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 9188,
+      "CPU": 10.15625
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 9280,
+      "CPU": 13.03125
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 9756,
+      "CPU": 1360.953125
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 11320,
+      "CPU": 35.578125
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 13536,
+      "CPU": 5.125
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 14904,
+      "CPU": 191.421875
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 24452,
+      "CPU": 2.3125
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 26820,
+      "CPU": 31.625
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 34660,
+      "CPU": 3.0625
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 35484,
+      "CPU": 1.296875
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 37136,
+      "CPU": 26.140625
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 38536,
+      "CPU": 15.6875
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 41636,
+      "CPU": 3.890625
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 41796,
+      "CPU": 139.109375
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 43116,
+      "CPU": 1.3125
+    },
+    {
+      "ProcessName": "browser",
+      "Id": 50288,
+      "CPU": 11.6875
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 8124,
+      "CPU": 25.9375
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 15820,
+      "CPU": 143.78125
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 23460,
+      "CPU": 265.59375
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 29628,
+      "CPU": 1.890625
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 31676,
+      "CPU": 224.78125
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 32988,
+      "CPU": 138.046875
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 33036,
+      "CPU": 1.03125
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 36740,
+      "CPU": 26.328125
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 41576,
+      "CPU": 1175.90625
+    },
+    {
+      "ProcessName": "codex",
+      "Id": 11296,
+      "CPU": 1.109375
+    },
+    {
+      "ProcessName": "codex",
+      "Id": 43204,
+      "CPU": 793.328125
+    },
+    {
+      "ProcessName": "codex-code-mode-host",
+      "Id": 21776,
+      "CPU": 11.5625
+    },
+    {
+      "ProcessName": "codex-computer-use-swift",
+      "Id": 37172,
+      "CPU": 2.234375
+    },
+    {
+      "ProcessName": "com.docker.backend",
+      "Id": 43956,
+      "CPU": 4.109375
+    },
+    {
+      "ProcessName": "com.docker.backend",
+      "Id": 49424,
+      "CPU": 112.484375
+    },
+    {
+      "ProcessName": "com.docker.build",
+      "Id": 27520,
+      "CPU": 2.203125
+    },
+    {
+      "ProcessName": "conhost",
+      "Id": 30284,
+      "CPU": 4.734375
+    },
+    {
+      "ProcessName": "CrossDeviceResume",
+      "Id": 9952,
+      "CPU": 1.65625
+    },
+    {
+      "ProcessName": "ctfmon",
+      "Id": 14180,
+      "CPU": 52.078125
+    },
+    {
+      "ProcessName": "Docker Desktop",
+      "Id": 23224,
+      "CPU": 23.515625
+    },
+    {
+      "ProcessName": "Docker Desktop",
+      "Id": 27780,
+      "CPU": 2.515625
+    },
+    {
+      "ProcessName": "Docker Desktop",
+      "Id": 28264,
+      "CPU": 1.3125
+    },
+    {
+      "ProcessName": "docker-agent",
+      "Id": 2644,
+      "CPU": 2.734375
+    },
+    {
+      "ProcessName": "explorer",
+      "Id": 9220,
+      "CPU": 306.3125
+    },
+    {
+      "ProcessName": "gitcontribute",
+      "Id": 9640,
+      "CPU": 14.109375
+    },
+    {
+      "ProcessName": "gitcontribute",
+      "Id": 12116,
+      "CPU": 8.796875
+    },
+    {
+      "ProcessName": "gitcontribute",
+      "Id": 12612,
+      "CPU": 4.28125
+    },
+    {
+      "ProcessName": "gitcontribute",
+      "Id": 31060,
+      "CPU": 6.3125
+    },
+    {
+      "ProcessName": "gitcontribute",
+      "Id": 40484,
+      "CPU": 6.0625
+    },
+    {
+      "ProcessName": "ipf_helper",
+      "Id": 7568,
+      "CPU": 166.328125
+    },
+    {
+      "ProcessName": "java",
+      "Id": 11520,
+      "CPU": 178.984375
+    },
+    {
+      "ProcessName": "java",
+      "Id": 12128,
+      "CPU": 12.953125
+    },
+    {
+      "ProcessName": "java",
+      "Id": 12200,
+      "CPU": 128.8125
+    },
+    {
+      "ProcessName": "java",
+      "Id": 21868,
+      "CPU": 759.265625
+    },
+    {
+      "ProcessName": "java",
+      "Id": 32324,
+      "CPU": 23.796875
+    },
+    {
+      "ProcessName": "java",
+      "Id": 33872,
+      "CPU": 238.609375
+    },
+    {
+      "ProcessName": "java",
+      "Id": 34924,
+      "CPU": 166.34375
+    },
+    {
+      "ProcessName": "java",
+      "Id": 36472,
+      "CPU": 13.0
+    },
+    {
+      "ProcessName": "java",
+      "Id": 36604,
+      "CPU": 10.921875
+    },
+    {
+      "ProcessName": "java",
+      "Id": 36988,
+      "CPU": 11.125
+    },
+    {
+      "ProcessName": "java",
+      "Id": 44568,
+      "CPU": 3.96875
+    },
+    {
+      "ProcessName": "java",
+      "Id": 45544,
+      "CPU": 82.15625
+    },
+    {
+      "ProcessName": "java",
+      "Id": 45668,
+      "CPU": 378.1875
+    },
+    {
+      "ProcessName": "java",
+      "Id": 46220,
+      "CPU": 9.46875
+    },
+    {
+      "ProcessName": "java",
+      "Id": 47564,
+      "CPU": 168.71875
+    },
+    {
+      "ProcessName": "java",
+      "Id": 51104,
+      "CPU": 5.65625
+    },
+    {
+      "ProcessName": "LenovoVantage-(GenericMessagingAddin)",
+      "Id": 2704,
+      "CPU": 3.515625
+    },
+    {
+      "ProcessName": "LockApp",
+      "Id": 8000,
+      "CPU": 9.03125
+    },
+    {
+      "ProcessName": "MicrosoftStartFeedProvider",
+      "Id": 13556,
+      "CPU": 8.65625
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 3144,
+      "CPU": 2.53125
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 3896,
+      "CPU": 3.203125
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 3952,
+      "CPU": 4.28125
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 8064,
+      "CPU": 6.28125
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 10104,
+      "CPU": 6.75
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 14112,
+      "CPU": 24.296875
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 14620,
+      "CPU": 6.921875
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 14644,
+      "CPU": 4.25
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 14928,
+      "CPU": 11.953125
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 15968,
+      "CPU": 3.390625
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 21072,
+      "CPU": 2.96875
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 23216,
+      "CPU": 3.5
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 26264,
+      "CPU": 1.21875
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 26804,
+      "CPU": 2.109375
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 27284,
+      "CPU": 6.734375
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 29888,
+      "CPU": 2.125
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 30380,
+      "CPU": 3.71875
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 34040,
+      "CPU": 6.046875
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 34400,
+      "CPU": 6.09375
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 35324,
+      "CPU": 4.375
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 36712,
+      "CPU": 3.34375
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 37268,
+      "CPU": 2.609375
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 39228,
+      "CPU": 3.84375
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 39832,
+      "CPU": 1.375
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 40016,
+      "CPU": 2.359375
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 41052,
+      "CPU": 4.171875
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 44232,
+      "CPU": 3.265625
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 47012,
+      "CPU": 5.890625
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 48488,
+      "CPU": 5.046875
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 50080,
+      "CPU": 2.984375
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 50480,
+      "CPU": 1.921875
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 50784,
+      "CPU": 7.203125
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 51208,
+      "CPU": 10.96875
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 51268,
+      "CPU": 4.921875
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 51520,
+      "CPU": 3.125
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 52548,
+      "CPU": 7.8125
+    },
+    {
+      "ProcessName": "msrdc",
+      "Id": 10628,
+      "CPU": 1.046875
+    },
+    {
+      "ProcessName": "node",
+      "Id": 46976,
+      "CPU": 3.375
+    },
+    {
+      "ProcessName": "node",
+      "Id": 47916,
+      "CPU": 4.6875
+    },
+    {
+      "ProcessName": "openvpn-gui",
+      "Id": 16852,
+      "CPU": 6.328125
+    },
+    {
+      "ProcessName": "PowerMgr",
+      "Id": 8224,
+      "CPU": 27.421875
+    },
+    {
+      "ProcessName": "python",
+      "Id": 3652,
+      "CPU": 1.796875
+    },
+    {
+      "ProcessName": "python",
+      "Id": 7376,
+      "CPU": 6.859375
+    },
+    {
+      "ProcessName": "python",
+      "Id": 11612,
+      "CPU": 2.34375
+    },
+    {
+      "ProcessName": "python",
+      "Id": 13368,
+      "CPU": 9.71875
+    },
+    {
+      "ProcessName": "python",
+      "Id": 13468,
+      "CPU": 2.296875
+    },
+    {
+      "ProcessName": "python",
+      "Id": 14144,
+      "CPU": 35.34375
+    },
+    {
+      "ProcessName": "python",
+      "Id": 16096,
+      "CPU": 7.3125
+    },
+    {
+      "ProcessName": "python",
+      "Id": 16160,
+      "CPU": 21.84375
+    },
+    {
+      "ProcessName": "python",
+      "Id": 16584,
+      "CPU": 6.359375
+    },
+    {
+      "ProcessName": "python",
+      "Id": 17180,
+      "CPU": 5.6875
+    },
+    {
+      "ProcessName": "python",
+      "Id": 20948,
+      "CPU": 4.0
+    },
+    {
+      "ProcessName": "python",
+      "Id": 22840,
+      "CPU": 10.703125
+    },
+    {
+      "ProcessName": "python",
+      "Id": 22948,
+      "CPU": 20.234375
+    },
+    {
+      "ProcessName": "python",
+      "Id": 23000,
+      "CPU": 12.46875
+    },
+    {
+      "ProcessName": "python",
+      "Id": 23132,
+      "CPU": 13.765625
+    },
+    {
+      "ProcessName": "python",
+      "Id": 23472,
+      "CPU": 4.859375
+    },
+    {
+      "ProcessName": "python",
+      "Id": 23672,
+      "CPU": 8.03125
+    },
+    {
+      "ProcessName": "python",
+      "Id": 26704,
+      "CPU": 11.234375
+    },
+    {
+      "ProcessName": "python",
+      "Id": 27720,
+      "CPU": 14.1875
+    },
+    {
+      "ProcessName": "python",
+      "Id": 29728,
+      "CPU": 5.484375
+    },
+    {
+      "ProcessName": "python",
+      "Id": 30840,
+      "CPU": 3.875
+    },
+    {
+      "ProcessName": "python",
+      "Id": 31660,
+      "CPU": 4.65625
+    },
+    {
+      "ProcessName": "python",
+      "Id": 32944,
+      "CPU": 19.328125
+    },
+    {
+      "ProcessName": "python",
+      "Id": 36312,
+      "CPU": 2.65625
+    },
+    {
+      "ProcessName": "python",
+      "Id": 36680,
+      "CPU": 4.546875
+    },
+    {
+      "ProcessName": "python",
+      "Id": 36840,
+      "CPU": 2.3125
+    },
+    {
+      "ProcessName": "python",
+      "Id": 36908,
+      "CPU": 1.625
+    },
+    {
+      "ProcessName": "python",
+      "Id": 39256,
+      "CPU": 33.375
+    },
+    {
+      "ProcessName": "python",
+      "Id": 40940,
+      "CPU": 4.453125
+    },
+    {
+      "ProcessName": "python",
+      "Id": 41604,
+      "CPU": 2.546875
+    },
+    {
+      "ProcessName": "python",
+      "Id": 42000,
+      "CPU": 4.421875
+    },
+    {
+      "ProcessName": "python",
+      "Id": 43988,
+      "CPU": 12.203125
+    },
+    {
+      "ProcessName": "python",
+      "Id": 45000,
+      "CPU": 4.1875
+    },
+    {
+      "ProcessName": "python",
+      "Id": 45236,
+      "CPU": 11.84375
+    },
+    {
+      "ProcessName": "python",
+      "Id": 46828,
+      "CPU": 5.640625
+    },
+    {
+      "ProcessName": "python",
+      "Id": 47028,
+      "CPU": 11.0625
+    },
+    {
+      "ProcessName": "python",
+      "Id": 47584,
+      "CPU": 5.734375
+    },
+    {
+      "ProcessName": "python",
+      "Id": 48508,
+      "CPU": 4.25
+    },
+    {
+      "ProcessName": "python",
+      "Id": 50136,
+      "CPU": 2.328125
+    },
+    {
+      "ProcessName": "python",
+      "Id": 51080,
+      "CPU": 20.421875
+    },
+    {
+      "ProcessName": "python",
+      "Id": 52700,
+      "CPU": 11.703125
+    },
+    {
+      "ProcessName": "RtkAudUService64",
+      "Id": 18352,
+      "CPU": 8.734375
+    },
+    {
+      "ProcessName": "RuntimeBroker",
+      "Id": 13060,
+      "CPU": 9.796875
+    },
+    {
+      "ProcessName": "RuntimeBroker",
+      "Id": 14936,
+      "CPU": 7.34375
+    },
+    {
+      "ProcessName": "SearchHost",
+      "Id": 12708,
+      "CPU": 13.59375
+    },
+    {
+      "ProcessName": "ShellExperienceHost",
+      "Id": 16048,
+      "CPU": 1.890625
+    },
+    {
+      "ProcessName": "sihost",
+      "Id": 5876,
+      "CPU": 63.328125
+    },
+    {
+      "ProcessName": "StartMenuExperienceHost",
+      "Id": 12748,
+      "CPU": 15.734375
+    },
+    {
+      "ProcessName": "svchost",
+      "Id": 6364,
+      "CPU": 14.9375
+    },
+    {
+      "ProcessName": "svchost",
+      "Id": 7880,
+      "CPU": 29.140625
+    },
+    {
+      "ProcessName": "svchost",
+      "Id": 8792,
+      "CPU": 1.140625
+    },
+    {
+      "ProcessName": "svchost",
+      "Id": 10260,
+      "CPU": 1.71875
+    },
+    {
+      "ProcessName": "svchost",
+      "Id": 11784,
+      "CPU": 3.125
+    },
+    {
+      "ProcessName": "svchost",
+      "Id": 13148,
+      "CPU": 1.609375
+    },
+    {
+      "ProcessName": "svchost",
+      "Id": 14576,
+      "CPU": 2.03125
+    },
+    {
+      "ProcessName": "SystemSettings",
+      "Id": 47652,
+      "CPU": 5.65625
+    },
+    {
+      "ProcessName": "taskhostw",
+      "Id": 8204,
+      "CPU": 29.90625
+    },
+    {
+      "ProcessName": "TextInputHost",
+      "Id": 10316,
+      "CPU": 29.484375
+    },
+    {
+      "ProcessName": "tposd",
+      "Id": 10804,
+      "CPU": 3.375
+    },
+    {
+      "ProcessName": "WidgetBoard",
+      "Id": 12084,
+      "CPU": 1.515625
+    },
+    {
+      "ProcessName": "WidgetService",
+      "Id": 15332,
+      "CPU": 6.1875
+    },
+    {
+      "ProcessName": "wsl",
+      "Id": 12048,
+      "CPU": 1.71875
+    },
+    {
+      "ProcessName": "wslrelay",
+      "Id": 19080,
+      "CPU": 1.203125
+    }
+  ]
+}

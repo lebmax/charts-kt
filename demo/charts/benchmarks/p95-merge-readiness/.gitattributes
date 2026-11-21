@@ -1,0 +1,2 @@
+* -text whitespace=cr-at-eol
+presentation-only-candidate.patch -text -whitespace

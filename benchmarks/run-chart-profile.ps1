@@ -5,7 +5,8 @@ param(
     [Parameter(Mandatory = $true)][string[]]$Methods,
     [Parameter(Mandatory = $true)][string]$OutputLog,
     [Parameter(Mandatory = $true)][string]$Recording,
-    [switch]$DeepStacks
+    [switch]$DeepStacks,
+    [switch]$CompilationLog
 )
 
 Set-StrictMode -Version Latest
@@ -16,13 +17,14 @@ try {
     $manifest = Get-Content -LiteralPath (Join-Path $Snapshot "$Module/manifest.json") -Raw | ConvertFrom-Json
     $output = [IO.Path]::GetFullPath($OutputLog)
     $recordingPath = [IO.Path]::GetFullPath($Recording)
+    $compilationPath = "$output.compilation.xml"
     if ((Test-Path -LiteralPath $output) -or (Test-Path -LiteralPath $recordingPath)) { throw 'Refusing to overwrite profile artifacts' }
     [void][IO.Directory]::CreateDirectory((Split-Path $output))
     [void][IO.Directory]::CreateDirectory((Split-Path $recordingPath))
     $metadata = [ordered]@{
         startedUtc=[DateTime]::UtcNow.ToString('o')
         module=$Module; revision=$manifest.revision; fixture=$FixtureClass; methods=$Methods
-        javaExecutable=$manifest.javaExecutable; maxHeapBytes=1073741824; deepStacks=[bool]$DeepStacks
+        javaExecutable=$manifest.javaExecutable; maxHeapBytes=1073741824; deepStacks=[bool]$DeepStacks; compilationLog=[bool]$CompilationLog
         note='Separate instrumented profile; never use its latency as paired timing evidence'
     }
     $classpath = $manifest.classpath -join [IO.Path]::PathSeparator
@@ -30,6 +32,11 @@ try {
     $diagnostics = if ($DeepStacks) {
         @('-XX:+UnlockDiagnosticVMOptions', '-XX:+DebugNonSafepoints', '-XX:FlightRecorderOptions=stackdepth=128')
     } else { @() }
+    if ($CompilationLog) {
+        if (Test-Path -LiteralPath $compilationPath) { throw 'Refusing to overwrite compilation log' }
+        if (-not $DeepStacks) { $diagnostics += '-XX:+UnlockDiagnosticVMOptions' }
+        $diagnostics += @('-XX:+LogCompilation', "-XX:LogFile=$compilationPath")
+    }
     & $manifest.javaExecutable '-Xmx1g' '-Djava.awt.headless=true' '-Dcharts.benchmark=true' '-Dcharts.profile=true' `
         @diagnostics `
         "-XX:StartFlightRecording=filename=$recordingPath,settings=profile,dumponexit=true" `

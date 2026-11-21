@@ -1,0 +1,411 @@
+{
+  "inputSha256": "909937802e5acf045d836238a9af88f013b2996028a0b45c2ac95cb39ffa1e28",
+  "interval": "measurement",
+  "note": "One instrumented JVM, measurement interval only, scenario thread only. Allocation weights are sampled estimates, not object counts or exact B/op. Millisecond timestamp filtering can include boundary samples. Truncated stacks and JFR overhead limit attribution; not a paired timing result.",
+  "scenarios": [
+    {
+      "scenario": "plotly.coordinates.control.style-only.100k",
+      "duration": "PT1.0056255S",
+      "allocationSamples": 300,
+      "sampledAllocationWeight": 1546231752,
+      "allocationClasses": [
+        {
+          "name": "space/kscience/dataforge/meta/EnumValue",
+          "value": 511405248
+        },
+        {
+          "name": "space/kscience/dataforge/meta/Scheme$SchemeMeta",
+          "value": 268133328
+        },
+        {
+          "name": "kotlinx/coroutines/flow/FlowKt__ReduceKt$first$$inlined$collectWhile$2$1",
+          "value": 264990976
+        },
+        {
+          "name": "[B",
+          "value": 247708992
+        },
+        {
+          "name": "java/util/LinkedHashMap",
+          "value": 35087768
+        },
+        {
+          "name": "space/kscience/dataforge/names/Name",
+          "value": 21995488
+        },
+        {
+          "name": "kotlinx/coroutines/internal/DispatchedContinuation",
+          "value": 16758248
+        },
+        {
+          "name": "java/util/LinkedHashMap$Entry",
+          "value": 16758216
+        },
+        {
+          "name": "[Ljava/util/HashMap$Node;",
+          "value": 14662880
+        },
+        {
+          "name": "java/util/HashMap",
+          "value": 13615864
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MetaKt$valueSequence$1",
+          "value": 11521336
+        },
+        {
+          "name": "space/kscience/dataforge/names/NameToken",
+          "value": 7855568
+        },
+        {
+          "name": "kotlin/SynchronizedLazyImpl",
+          "value": 7855568
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MutableMetaDelegateKt$value$3",
+          "value": 7855496
+        },
+        {
+          "name": "java/util/AbstractList$RandomAccessSubList",
+          "value": 7331816
+        },
+        {
+          "name": "[Ljava/lang/Object;",
+          "value": 7331760
+        },
+        {
+          "name": "java/util/AbstractList$ListItr",
+          "value": 6808144
+        },
+        {
+          "name": "space/kscience/plotly/DfExtKt$numberInRange$1",
+          "value": 6284496
+        },
+        {
+          "name": "kotlinx/coroutines/BlockingCoroutine",
+          "value": 6284400
+        },
+        {
+          "name": "java/util/ArrayList",
+          "value": 4713312
+        }
+      ],
+      "allocationSites": [
+        {
+          "name": "space/kscience/dataforge/meta/Value$Companion.of",
+          "value": 511405248
+        },
+        {
+          "name": "kotlinx/coroutines/flow/FlowKt__ReduceKt$first$$inlined$collectWhile$2.emit",
+          "value": 268133136
+        },
+        {
+          "name": "space/kscience/dataforge/meta/Scheme.<init>",
+          "value": 260801440
+        },
+        {
+          "name": "java/lang/Integer.toString",
+          "value": 243519400
+        },
+        {
+          "name": "space/kscience/dataforge/meta/Scheme$SchemeMeta.getItems",
+          "value": 21995320
+        },
+        {
+          "name": "java/util/HashSet.<init>",
+          "value": 20424336
+        },
+        {
+          "name": "kotlinx/coroutines/CoroutineDispatcher.interceptContinuation",
+          "value": 16758248
+        },
+        {
+          "name": "java/util/LinkedHashMap.newNode",
+          "value": 16758216
+        },
+        {
+          "name": "space/kscience/dataforge/names/NameKt.asName",
+          "value": 15711160
+        },
+        {
+          "name": "java/util/HashMap.resize",
+          "value": 14662880
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MetaBuilder.<init>",
+          "value": 13615864
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MetaKt$valueSequence$1.create",
+          "value": 11521336
+        },
+        {
+          "name": "space/kscience/dataforge/names/NameKt.plus",
+          "value": 9426544
+        },
+        {
+          "name": "kotlin/LazyKt__LazyJVMKt.lazy",
+          "value": 7855568
+        },
+        {
+          "name": "java/lang/invoke/DirectMethodHandle.allocateInstance",
+          "value": 7855512
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MutableMetaDelegateKt.value",
+          "value": 7855496
+        },
+        {
+          "name": "java/util/AbstractList.subList",
+          "value": 7331816
+        },
+        {
+          "name": "java/util/AbstractList.listIterator",
+          "value": 6808144
+        },
+        {
+          "name": "space/kscience/plotly/DfExtKt.numberInRange",
+          "value": 6284496
+        },
+        {
+          "name": "kotlinx/coroutines/BuildersKt__BuildersKt.runBlocking",
+          "value": 6284400
+        }
+      ],
+      "allocationFirstChartOrDateFrame": [
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.applyLayerPresentation",
+          "value": 981162264
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/CoordinateHypothesesPipelinePerformanceTest$styleOnlyBenchmark$1.invokeSuspend$lambda$2",
+          "value": 302173504
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.hexComponent",
+          "value": 247185288
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartSpec.<init>",
+          "value": 3665784
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/CoordinateHypothesesPipelinePerformanceTest$styleOnlyBenchmark$1$action$1$1.create",
+          "value": 2618424
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/CoordinateHypothesesPipelinePerformanceTest$awaitSpec$2.invokeSuspend",
+          "value": 2618384
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartResolutionKt.resolveChart",
+          "value": 2094832
+        },
+        {
+          "name": "space/kscience/maps/charts/ResolvedChart.dataBounds_delegate$lambda$0",
+          "value": 1571088
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/CoordinateHypothesesPipelinePerformanceTest.awaitSpec",
+          "value": 1047400
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartSpecBuilder.line",
+          "value": 1047376
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.toCss-14tytQE",
+          "value": 523704
+        },
+        {
+          "name": "space/kscience/maps/charts/ResolvedChart.<init>",
+          "value": 523704
+        }
+      ],
+      "executionSamples": 46,
+      "executionTopFrames": [
+        {
+          "name": "kotlinx/coroutines/flow/StateFlowImpl$collect$1.invokeSuspend",
+          "value": 26
+        },
+        {
+          "name": "kotlinx.coroutines.internal.ThreadContextKt$$Lambda$261+0x00000203011af830/154449611.invoke",
+          "value": 2
+        },
+        {
+          "name": "kotlinx/coroutines/internal/ThreadContextKt.threadContextElements",
+          "value": 2
+        },
+        {
+          "name": "kotlinx/coroutines/internal/ThreadContextKt.updateThreadContext",
+          "value": 1
+        },
+        {
+          "name": "kotlin/SynchronizedLazyImpl.<init>",
+          "value": 1
+        },
+        {
+          "name": "kotlin/coroutines/CoroutineContext$Element$DefaultImpls.get",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.measure",
+          "value": 1
+        },
+        {
+          "name": "java/lang/String.equals",
+          "value": 1
+        },
+        {
+          "name": "kotlin/SynchronizedLazyImpl.getValue",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.applyLayerPresentation",
+          "value": 1
+        },
+        {
+          "name": "kotlin/collections/CollectionsKt__IterablesKt.collectionSizeOrNull",
+          "value": 1
+        },
+        {
+          "name": "java/util/ArrayList.addAll",
+          "value": 1
+        },
+        {
+          "name": "java/util/concurrent/atomic/AtomicLongFieldUpdater$CASUpdater.compareAndSet",
+          "value": 1
+        },
+        {
+          "name": "java/util/HashMap.putVal",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MutableTypedMeta.get$find",
+          "value": 1
+        },
+        {
+          "name": "java/lang/Throwable.setStackTrace",
+          "value": 1
+        },
+        {
+          "name": "kotlinx/coroutines/flow/FlowKt__ZipKt$combine$1$1.invoke",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.hasStableTopology",
+          "value": 1
+        },
+        {
+          "name": "java/util/concurrent/atomic/AtomicLongFieldUpdater$CASUpdater.accessCheck",
+          "value": 1
+        }
+      ],
+      "executionFirstChartOrDateFrame": [
+        {
+          "name": "space/kscience/maps/charts/plotly/CoordinateHypothesesPipelinePerformanceTest$styleOnlyBenchmark$1.invokeSuspend$lambda$2",
+          "value": 35
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.applyLayerPresentation",
+          "value": 7
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/CoordinateHypothesesPipelinePerformanceTest.awaitSpec",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.measure",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ResolvedChart.getDataBounds",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.hasStableTopology",
+          "value": 1
+        }
+      ],
+      "executionMetadataAncestors": 6,
+      "executionTruncatedStacks": 0,
+      "executionMaximumFrames": 66
+    },
+    {
+      "scenario": "pipeline.plotly.append.numericArea.w600.b1.v1",
+      "duration": "PT1.0004794S",
+      "allocationSamples": 299,
+      "sampledAllocationWeight": 2284763680,
+      "allocationClasses": [
+        {
+          "name": "[D",
+          "value": 2284763680
+        }
+      ],
+      "allocationSites": [
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.setNumericCoordinates",
+          "value": 2284763680
+        }
+      ],
+      "allocationFirstChartOrDateFrame": [
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.setNumericCoordinates",
+          "value": 2284763680
+        }
+      ],
+      "executionSamples": 59,
+      "executionTopFrames": [
+        {
+          "name": "kotlinx/coroutines/flow/StateFlowImpl$collect$1.invokeSuspend",
+          "value": 52
+        },
+        {
+          "name": "kotlin/coroutines/jvm/internal/BaseContinuationImpl.resumeWith",
+          "value": 2
+        },
+        {
+          "name": "java/lang/Throwable.setStackTrace",
+          "value": 1
+        },
+        {
+          "name": "java/util/concurrent/atomic/AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl.set",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyBinding.reconcile",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ChunkedXyStorageKt.summarize",
+          "value": 1
+        },
+        {
+          "name": "kotlinx/coroutines/AbstractCoroutine.<init>",
+          "value": 1
+        }
+      ],
+      "executionFirstChartOrDateFrame": [
+        {
+          "name": "space/kscience/maps/charts/plotly/CoordinateHypothesesPipelinePerformanceTest$independentAppendPipeline$1.invokeSuspend$lambda$7",
+          "value": 55
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyBinding.reconcile",
+          "value": 2
+        },
+        {
+          "name": "space/kscience/maps/charts/ChunkedXyStorageKt.summarize",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/CoordinateHypothesesPipelinePerformanceTest.awaitAppliedRevision",
+          "value": 1
+        }
+      ],
+      "executionMetadataAncestors": 0,
+      "executionTruncatedStacks": 0,
+      "executionMaximumFrames": 60
+    }
+  ]
+}

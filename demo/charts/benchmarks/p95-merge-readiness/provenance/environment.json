@@ -1,0 +1,48 @@
+{
+  "capturedUtc": "2026-11-21T19:19:52.4486676Z",
+  "sourceRevision": "9295b83e375d317ebabf677a9fa206c4d95cd82f",
+  "selectedRuntimeRevision": "4619ad6",
+  "os": {
+    "Caption": "Microsoft Windows 11 Pro",
+    "Version": "10.0.26300",
+    "BuildNumber": "26300"
+  },
+  "cpu": {
+    "Name": "Intel(R) Core(TM) Ultra 7 255H",
+    "NumberOfLogicalProcessors": 16
+  },
+  "powerScheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "note": "Environment at archive time; power/frequency was not pinned throughout timing. Dirty fixture/source hashes are preserved in runtime manifests.",
+  "productionBundle": [
+    {
+      "path": "8bc1b48ee28fd6b51bb9.wasm",
+      "bytes": 8401701,
+      "sha256": "b6429186b9a8a72a4f69f0c2048291681bf11001ebb68464ab1f1f9b3cdf3218"
+    },
+    {
+      "path": "charts.js",
+      "bytes": 557288,
+      "sha256": "5b8a71019e6859cb9ed8d9691783115d17cb39978576df9899cc4aeca89c8af0"
+    },
+    {
+      "path": "charts.js.LICENSE.txt",
+      "bytes": 1298,
+      "sha256": "85a703daf937b69e6a45c75947dcea43f4026a835b84a7ea4300843217311baf"
+    },
+    {
+      "path": "charts.js.map",
+      "bytes": 1488277,
+      "sha256": "095b1b439e7fe49883f66438a7a3b6623ba3be06ab4678eef930469eb67044f8"
+    },
+    {
+      "path": "ea62df2a9ac470b081ca.wasm",
+      "bytes": 2219246,
+      "sha256": "3f6216a2fcd2500026823289be3ef95bf561c4cde04d74376b32a6f7a229aad3"
+    },
+    {
+      "path": "index.html",
+      "bytes": 464,
+      "sha256": "f651bbdb929080d3821f072f7fae0013c06d2db2366fdaf87417036cff868da5"
+    }
+  ]
+}

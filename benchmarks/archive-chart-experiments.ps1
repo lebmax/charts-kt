@@ -5,7 +5,8 @@ param(
     [string]$ProductionBundle = 'demo/charts/build/dist/wasmJs/productionExecutable',
     [string]$ProfileRecording = 'maps-kt-charts-plotly/build/reports/chart-benchmarks/chartBenchmarkRun1.jfr',
     [string]$SelectedRevision,
-    [string[]]$AdditionalProfiles = @()
+    [string[]]$AdditionalProfiles = @(),
+    [switch]$SkipSiblingLogs
 )
 
 Set-StrictMode -Version Latest
@@ -17,7 +18,8 @@ if (Test-Path -LiteralPath $destination) { throw "Refusing to overwrite $destina
 $raw = Join-Path $destination 'raw'
 [void][System.IO.Directory]::CreateDirectory($raw)
 Get-ChildItem -LiteralPath $root -File | Where-Object {
-    $_.Extension -ne '.jfr' -and $_.Name -notmatch '-events\.json$'
+    # Raw compilation XML includes VM arguments and system properties; archive method-only summaries separately.
+    $_.Extension -ne '.jfr' -and $_.Name -notmatch '-events\.json$' -and $_.Name -notmatch '[.]compilation[.]xml$'
 } | ForEach-Object {
     Copy-Item -LiteralPath $_.FullName -Destination $raw
 }
@@ -26,10 +28,12 @@ Get-ChildItem -LiteralPath $root -Directory | Where-Object Name -like 'verificat
     [void][IO.Directory]::CreateDirectory($logs)
     Get-ChildItem -LiteralPath $_.FullName -File | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $logs }
 }
-Get-ChildItem -LiteralPath (Split-Path $root) -File | Where-Object {
-    $_.Name -match '^(h[1-6]-|wave2-|control-|final-capture|hypotheses-)' -and
-        $_.Name -notmatch '^hypotheses-profile-time(-scoped)?-events\.json$'
-} | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $raw }
+if (-not $SkipSiblingLogs) {
+    Get-ChildItem -LiteralPath (Split-Path $root) -File | Where-Object {
+        $_.Name -match '^(h[1-6]-|wave2-|control-|final-capture|hypotheses-)' -and
+            $_.Name -notmatch '^hypotheses-profile-time(-scoped)?-events\.json$'
+    } | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $raw }
+}
 
 $digests = @{}
 function Get-ArtifactDigest([string]$Path) {
@@ -78,7 +82,7 @@ foreach ($profile in @($ProfileRecording) + $AdditionalProfiles) {
     $manifest = Get-Content -LiteralPath (Join-Path $root 'snapshots/Selected/maps-kt-charts-plotly/manifest.json') -Raw | ConvertFrom-Json
     $decoder = Join-Path (Split-Path $manifest.javaExecutable) 'jfr.exe'
     $decoded = Join-Path $destination 'plotly-time-events.json'
-    & $decoder print --json --events 'jdk.ObjectAllocationSample,jdk.ExecutionSample,charts.Scenario' $profile |
+    & $decoder print --json --stack-depth 128 --events 'jdk.ObjectAllocationSample,jdk.ExecutionSample,charts.Scenario,charts.Measurement' $profile |
         Set-Content -LiteralPath $decoded -Encoding utf8
     if ($LASTEXITCODE -ne 0) { throw 'JFR decoding failed' }
     $archive = if ($profile -eq $ProfileRecording) { 'plotly-time-events.zip' }

@@ -1,0 +1,714 @@
+[
+  {
+    "scenario": "pipeline.plotly.append.bar.w100000.b1.v1",
+    "metrics": {
+      "p95Ns": {
+        "noiseAbs": 1106100.0,
+        "noiseRel": 0.28289726079950894,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 3012300,
+            "after": 3534400,
+            "absolute": 522100,
+            "relative": 0.17332271022142542
+          },
+          {
+            "pair": 2,
+            "before": 3182900,
+            "after": 3517100,
+            "absolute": 334200,
+            "relative": 0.10499858619497937
+          },
+          {
+            "pair": 3,
+            "before": 3445700,
+            "after": 2553200,
+            "absolute": 892500,
+            "relative": 0.2590184868096468
+          },
+          {
+            "pair": 4,
+            "before": 3552300,
+            "after": 3647300,
+            "absolute": 95000,
+            "relative": 0.026743236776173074
+          },
+          {
+            "pair": 5,
+            "before": 3909900,
+            "after": 2803800,
+            "absolute": 1106100,
+            "relative": 0.28289726079950894
+          }
+        ]
+      },
+      "bytesPerOperation": {
+        "noiseAbs": 57.0,
+        "noiseRel": 7.900738996369228E-06,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 7214426,
+            "after": 7214461,
+            "absolute": 35,
+            "relative": 4.851390810634015E-06
+          },
+          {
+            "pair": 2,
+            "before": 7214580,
+            "after": 7214531,
+            "absolute": 49,
+            "relative": 6.791802156236315E-06
+          },
+          {
+            "pair": 3,
+            "before": 7214515,
+            "after": 7214458,
+            "absolute": 57,
+            "relative": 7.900738996369228E-06
+          },
+          {
+            "pair": 4,
+            "before": 7214492,
+            "after": 7214459,
+            "absolute": 33,
+            "relative": 4.574126632905795E-06
+          },
+          {
+            "pair": 5,
+            "before": 7214466,
+            "after": 7214482,
+            "absolute": 16,
+            "relative": 2.2177663598910158E-06
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "pipeline.plotly.append.numericArea.w100000.b100.v3",
+    "metrics": {
+      "p95Ns": {
+        "noiseAbs": 474300.0,
+        "noiseRel": 0.12358320956773239,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 3375300,
+            "after": 3475000,
+            "absolute": 99700,
+            "relative": 0.02953811513050697
+          },
+          {
+            "pair": 2,
+            "before": 3837900,
+            "after": 3363600,
+            "absolute": 474300,
+            "relative": 0.12358320956773239
+          },
+          {
+            "pair": 3,
+            "before": 3449500,
+            "after": 3375700,
+            "absolute": 73800,
+            "relative": 0.02139440498622991
+          },
+          {
+            "pair": 4,
+            "before": 3680600,
+            "after": 3289800,
+            "absolute": 390800,
+            "relative": 0.10617834048796393
+          },
+          {
+            "pair": 5,
+            "before": 3384400,
+            "after": 3371500,
+            "absolute": 12900,
+            "relative": 0.003811606193121375
+          }
+        ]
+      },
+      "bytesPerOperation": {
+        "noiseAbs": 103.0,
+        "noiseRel": 1.0691397079098941E-05,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 9633908,
+            "after": 9633959,
+            "absolute": 51,
+            "relative": 5.2938018506587525E-06
+          },
+          {
+            "pair": 2,
+            "before": 9633914,
+            "after": 9633811,
+            "absolute": 103,
+            "relative": 1.0691397079098941E-05
+          },
+          {
+            "pair": 3,
+            "before": 9633844,
+            "after": 9633814,
+            "absolute": 30,
+            "relative": 3.114021775774134E-06
+          },
+          {
+            "pair": 4,
+            "before": 9633720,
+            "after": 9633812,
+            "absolute": 92,
+            "relative": 9.549789697027578E-06
+          },
+          {
+            "pair": 5,
+            "before": 9633615,
+            "after": 9633623,
+            "absolute": 8,
+            "relative": 8.304255463276178E-07
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "pipeline.plotly.append.numericArea.w600.b1.v1",
+    "metrics": {
+      "p95Ns": {
+        "noiseAbs": 3800.0,
+        "noiseRel": 0.11144578313253017,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 33100,
+            "after": 31300,
+            "absolute": 1800,
+            "relative": 0.05438066465256797
+          },
+          {
+            "pair": 2,
+            "before": 30900,
+            "after": 33100,
+            "absolute": 2200,
+            "relative": 0.07119741100323629
+          },
+          {
+            "pair": 3,
+            "before": 31200,
+            "after": 32300,
+            "absolute": 1100,
+            "relative": 0.03525641025641035
+          },
+          {
+            "pair": 4,
+            "before": 33200,
+            "after": 36900,
+            "absolute": 3700,
+            "relative": 0.11144578313253017
+          },
+          {
+            "pair": 5,
+            "before": 34200,
+            "after": 30400,
+            "absolute": 3800,
+            "relative": 0.11111111111111116
+          }
+        ]
+      },
+      "bytesPerOperation": {
+        "noiseAbs": 55.0,
+        "noiseRel": 0.0017265735363365398,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 31768,
+            "after": 31799,
+            "absolute": 31,
+            "relative": 0.0009758247292872557
+          },
+          {
+            "pair": 2,
+            "before": 31808,
+            "after": 31824,
+            "absolute": 16,
+            "relative": 0.0005030181086518315
+          },
+          {
+            "pair": 3,
+            "before": 31855,
+            "after": 31800,
+            "absolute": 55,
+            "relative": 0.0017265735363365398
+          },
+          {
+            "pair": 4,
+            "before": 31736,
+            "after": 31752,
+            "absolute": 16,
+            "relative": 0.0005041593143433332
+          },
+          {
+            "pair": 5,
+            "before": 31704,
+            "after": 31728,
+            "absolute": 24,
+            "relative": 0.0007570022710068347
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "pipeline.plotly.append.timeArea.w100000.b1.v1",
+    "metrics": {
+      "p95Ns": {
+        "noiseAbs": 618600.0,
+        "noiseRel": 0.036422300857861245,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 17493000,
+            "after": 17619600,
+            "absolute": 126600,
+            "relative": 0.007237180586520342
+          },
+          {
+            "pair": 2,
+            "before": 17103000,
+            "after": 16804900,
+            "absolute": 298100,
+            "relative": 0.017429690697538414
+          },
+          {
+            "pair": 3,
+            "before": 16944800,
+            "after": 17300900,
+            "absolute": 356100,
+            "relative": 0.021015296728199795
+          },
+          {
+            "pair": 4,
+            "before": 17184700,
+            "after": 17134500,
+            "absolute": 50200,
+            "relative": 0.0029212031632789293
+          },
+          {
+            "pair": 5,
+            "before": 16984100,
+            "after": 17602700,
+            "absolute": 618600,
+            "relative": 0.036422300857861245
+          }
+        ]
+      },
+      "bytesPerOperation": {
+        "noiseAbs": 38.0,
+        "noiseRel": 9.404030691939624E-07,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 40408205,
+            "after": 40408205,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 2,
+            "before": 40408204,
+            "after": 40408173,
+            "absolute": 31,
+            "relative": 7.671709437717666E-07
+          },
+          {
+            "pair": 3,
+            "before": 40408172,
+            "after": 40408175,
+            "absolute": 3,
+            "relative": 7.424240822118122E-08
+          },
+          {
+            "pair": 4,
+            "before": 40408205,
+            "after": 40408243,
+            "absolute": 38,
+            "relative": 9.404030691939624E-07
+          },
+          {
+            "pair": 5,
+            "before": 40408200,
+            "after": 40408174,
+            "absolute": 26,
+            "relative": 6.434337584959593E-07
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "plotly.coordinates.control.one-axis.100k",
+    "metrics": {
+      "p95Ns": {
+        "noiseAbs": 4873900.0,
+        "noiseRel": 0.2532251276802461,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 15093000,
+            "after": 14507500,
+            "absolute": 585500,
+            "relative": 0.03879281786258526
+          },
+          {
+            "pair": 2,
+            "before": 19247300,
+            "after": 14373400,
+            "absolute": 4873900,
+            "relative": 0.2532251276802461
+          },
+          {
+            "pair": 3,
+            "before": 15113500,
+            "after": 16716500,
+            "absolute": 1603000,
+            "relative": 0.10606411486419431
+          },
+          {
+            "pair": 4,
+            "before": 15600500,
+            "after": 16027800,
+            "absolute": 427300,
+            "relative": 0.0273901477516747
+          },
+          {
+            "pair": 5,
+            "before": 14981400,
+            "after": 14846400,
+            "absolute": 135000,
+            "relative": 0.009011173855580923
+          }
+        ]
+      },
+      "bytesPerOperation": {
+        "noiseAbs": 142215.0,
+        "noiseRel": 0.0060464291268711445,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 23520494,
+            "after": 23662709,
+            "absolute": 142215,
+            "relative": 0.0060464291268711445
+          },
+          {
+            "pair": 2,
+            "before": 23520566,
+            "after": 23518377,
+            "absolute": 2189,
+            "relative": 9.30674882568816E-05
+          },
+          {
+            "pair": 3,
+            "before": 23520448,
+            "after": 23520460,
+            "absolute": 12,
+            "relative": 5.101943636454109E-07
+          },
+          {
+            "pair": 4,
+            "before": 23520523,
+            "after": 23520464,
+            "absolute": 59,
+            "relative": 2.508447622506793E-06
+          },
+          {
+            "pair": 5,
+            "before": 23520453,
+            "after": 23520439,
+            "absolute": 14,
+            "relative": 5.952266310949028E-07
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "plotly.coordinates.control.style-only.100k",
+    "metrics": {
+      "p95Ns": {
+        "noiseAbs": 5100.0,
+        "noiseRel": 0.18478260869565222,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 27600,
+            "after": 22500,
+            "absolute": 5100,
+            "relative": 0.18478260869565222
+          },
+          {
+            "pair": 2,
+            "before": 25400,
+            "after": 26300,
+            "absolute": 900,
+            "relative": 0.03543307086614167
+          },
+          {
+            "pair": 3,
+            "before": 24600,
+            "after": 23800,
+            "absolute": 800,
+            "relative": 0.03252032520325199
+          },
+          {
+            "pair": 4,
+            "before": 25500,
+            "after": 27300,
+            "absolute": 1800,
+            "relative": 0.07058823529411762
+          },
+          {
+            "pair": 5,
+            "before": 25300,
+            "after": 25800,
+            "absolute": 500,
+            "relative": 0.01976284584980248
+          }
+        ]
+      },
+      "bytesPerOperation": {
+        "noiseAbs": 192.0,
+        "noiseRel": 0.01095515234508726,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 17478,
+            "after": 17526,
+            "absolute": 48,
+            "relative": 0.002746309646412648
+          },
+          {
+            "pair": 2,
+            "before": 17526,
+            "after": 17334,
+            "absolute": 192,
+            "relative": 0.01095515234508726
+          },
+          {
+            "pair": 3,
+            "before": 17526,
+            "after": 17478,
+            "absolute": 48,
+            "relative": 0.002738788086271815
+          },
+          {
+            "pair": 4,
+            "before": 17526,
+            "after": 17478,
+            "absolute": 48,
+            "relative": 0.002738788086271815
+          },
+          {
+            "pair": 5,
+            "before": 17526,
+            "after": 17526,
+            "absolute": 0,
+            "relative": 0.0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "plotly.coordinates.static.time.100000",
+    "metrics": {
+      "p95Ns": {
+        "noiseAbs": 987300.0,
+        "noiseRel": 0.06916577929720336,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 13616300,
+            "after": 13261800,
+            "absolute": 354500,
+            "relative": 0.026034972789964916
+          },
+          {
+            "pair": 2,
+            "before": 13618400,
+            "after": 13532700,
+            "absolute": 85700,
+            "relative": 0.0062929565881454375
+          },
+          {
+            "pair": 3,
+            "before": 13316200,
+            "after": 13725500,
+            "absolute": 409300,
+            "relative": 0.030736997041197922
+          },
+          {
+            "pair": 4,
+            "before": 14274400,
+            "after": 13287100,
+            "absolute": 987300,
+            "relative": 0.06916577929720336
+          },
+          {
+            "pair": 5,
+            "before": 13522300,
+            "after": 12832200,
+            "absolute": 690100,
+            "relative": 0.05103421755174786
+          }
+        ]
+      },
+      "bytesPerOperation": {
+        "noiseAbs": 2640.0,
+        "noiseRel": 7.28213627425589E-05,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 36253099,
+            "after": 36253097,
+            "absolute": 2,
+            "relative": 5.51676975213411E-08
+          },
+          {
+            "pair": 2,
+            "before": 36253098,
+            "after": 36250458,
+            "absolute": 2640,
+            "relative": 7.28213627425589E-05
+          },
+          {
+            "pair": 3,
+            "before": 36253065,
+            "after": 36253066,
+            "absolute": 1,
+            "relative": 2.7583874739889325E-08
+          },
+          {
+            "pair": 4,
+            "before": 36253097,
+            "after": 36253065,
+            "absolute": 32,
+            "relative": 8.826832090802483E-07
+          },
+          {
+            "pair": 5,
+            "before": 36253068,
+            "after": 36253065,
+            "absolute": 3,
+            "relative": 8.275161700321831E-08
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "plotly.coordinates.static.time.600",
+    "metrics": {
+      "p95Ns": {
+        "noiseAbs": 36200.0,
+        "noiseRel": 0.12521618817018343,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 306800,
+            "after": 321000,
+            "absolute": 14200,
+            "relative": 0.046284224250325856
+          },
+          {
+            "pair": 2,
+            "before": 289100,
+            "after": 325300,
+            "absolute": 36200,
+            "relative": 0.12521618817018343
+          },
+          {
+            "pair": 3,
+            "before": 280900,
+            "after": 278300,
+            "absolute": 2600,
+            "relative": 0.009255962976148058
+          },
+          {
+            "pair": 4,
+            "before": 308400,
+            "after": 290100,
+            "absolute": 18300,
+            "relative": 0.05933852140077822
+          },
+          {
+            "pair": 5,
+            "before": 316600,
+            "after": 307900,
+            "absolute": 8700,
+            "relative": 0.027479469361970987
+          }
+        ]
+      },
+      "bytesPerOperation": {
+        "noiseAbs": 2652.0,
+        "noiseRel": 0.005568878118844767,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 476204,
+            "after": 476202,
+            "absolute": 2,
+            "relative": 4.1998807234211455E-06
+          },
+          {
+            "pair": 2,
+            "before": 476218,
+            "after": 473566,
+            "absolute": 2652,
+            "relative": 0.005568878118844767
+          },
+          {
+            "pair": 3,
+            "before": 476181,
+            "after": 476179,
+            "absolute": 2,
+            "relative": 4.2000835817068705E-06
+          },
+          {
+            "pair": 4,
+            "before": 476219,
+            "after": 476175,
+            "absolute": 44,
+            "relative": 9.239446557152142E-05
+          },
+          {
+            "pair": 5,
+            "before": 476175,
+            "after": 476168,
+            "absolute": 7,
+            "relative": 1.4700477765527964E-05
+          }
+        ]
+      }
+    }
+  }
+]

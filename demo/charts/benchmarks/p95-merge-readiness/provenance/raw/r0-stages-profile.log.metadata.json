@@ -1,0 +1,19 @@
+{
+  "startedUtc": "2026-11-21T17:31:38.9458219Z",
+  "module": "maps-kt-charts-plotly",
+  "revision": "9295b83-profiling-harness",
+  "fixture": "space.kscience.maps.charts.plotly.PlotlyRegressionPipelinePerformanceTest",
+  "methods": [
+    "styleSpecConstruction",
+    "styleSynchronousValidation",
+    "presentationReconcileWithoutFlow",
+    "numericReconcileWithoutFlow"
+  ],
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "maxHeapBytes": 1073741824,
+  "deepStacks": true,
+  "compilationLog": true,
+  "note": "Separate instrumented profile; never use its latency as paired timing evidence",
+  "finishedUtc": "2026-11-21T17:31:48.8788745Z",
+  "exitCode": 0
+}

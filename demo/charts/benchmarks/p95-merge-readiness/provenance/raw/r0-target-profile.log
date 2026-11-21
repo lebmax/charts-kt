@@ -1,0 +1,6 @@
+[0.329s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.329s][info][jfr,startup] 
+[0.329s][info][jfr,startup] Use jcmd 27968 JFR.dump name=1 to copy recording data to file.
+CHART_PROCESS,27968,17.0.18,1073741824
+CHART_PERF,plotly.coordinates.control.style-only.100k,104258,9593,8900,13800,13724,8,true
+CHART_PERF,pipeline.plotly.append.numericArea.w600.b1.v1,80908,12359,11800,15600,27478,13,true
