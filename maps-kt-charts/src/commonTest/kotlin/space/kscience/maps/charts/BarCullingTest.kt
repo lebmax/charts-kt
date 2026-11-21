@@ -13,6 +13,23 @@ import kotlin.test.assertTrue
 
 class BarCullingTest {
     @Test
+    fun cullingAccountsForFloatRoundingAtTheHitHalo() {
+        for ((plot, x, screenX) in listOf(
+            Triple(Rect(-20_000_000f, 0f, 20_000_000f, 100f), 1.000000055, 19_999_998f),
+        )) {
+            val store = ChartDataStore()
+            val key = store.addXy("rounding", xyData(listOf(ChartPoint(x, 0.5))))
+            val layer = BarChartLayer("rounding", key, width = 1e-10)
+            val chart = resolveChart(ChartSpec(listOf(layer)), store.snapshot).requireResolved()
+            val transform = ChartTransform(plot, ChartBounds(ChartRange(0.0, 1.0), ChartRange(0.0, 1.0)), ChartScale.Linear, ChartScale.Linear)
+            val point = Offset(screenX, 75f)
+            val oracle = fullBarOracle(chart, transform).single()
+            assertTrue(oracle.rect.inflate(2f).contains(point), "Invalid rounding fixture: $oracle")
+            assertEquals(ChartHit.Bar(layer.id, key, chart.xySnapshot(layer).generation, 0L), hitTest(PreparedChartGeometry(chart, transform), point, 0f))
+        }
+    }
+
+    @Test
     fun sortedCullingPreservesMixedWidthsStacksAndNonlinearFallback() {
         val store = ChartDataStore()
         val keys = List(3) { layer ->

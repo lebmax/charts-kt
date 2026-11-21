@@ -3,6 +3,7 @@ package space.kscience.maps.charts
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
@@ -186,7 +187,10 @@ private fun barQueryRange(transform: ChartTransform): ChartRange? {
     if (transform.xScale is ChartScale.Log || !transform.plot.width.isFinite() || transform.plot.width <= 0f) return null
     val span = transform.viewport.x.span
     if (!span.isFinite() || span <= 0.0) return null
-    val padding = span * 2.0 / transform.plot.width
+    // Include rounding in the Float screen transform, not just the 2 px hit halo.
+    val magnitude = maxOf(1.0, abs(transform.plot.left.toDouble()), abs(transform.plot.right.toDouble()), transform.plot.width.toDouble())
+    val rounding = magnitude * 8.0 / (1 shl 23)
+    val padding = span * (2.0 + rounding) / transform.plot.width
     val left = transform.viewport.x.min - padding
     val right = transform.viewport.x.max + padding
     return if (left.isFinite() && right.isFinite()) ChartRange(left, right) else null
