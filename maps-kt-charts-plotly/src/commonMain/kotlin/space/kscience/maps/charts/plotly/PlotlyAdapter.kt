@@ -309,20 +309,32 @@ private fun applyLayerCoordinates(
         is LineChartLayer, is ScatterChartLayer -> {
             val target = trace as Scatter
             val data = chart.xy(layer)
-            if (xCoordinatesChanged) target.x.setCoordinates(data, x = true, scale = chart.spec.xAxis.scale)
-            if (yCoordinatesChanged) target.y.setCoordinates(data, x = false, scale = chart.spec.yAxis.scale)
+            if (canMaterializeNumericPair(chart, xCoordinatesChanged, yCoordinatesChanged)) {
+                setNumericCoordinates(target.x, target.y, data)
+            } else {
+                if (xCoordinatesChanged) target.x.setCoordinates(data, x = true, scale = chart.spec.xAxis.scale)
+                if (yCoordinatesChanged) target.y.setCoordinates(data, x = false, scale = chart.spec.yAxis.scale)
+            }
         }
         is AreaChartLayer -> {
             val target = trace as Scatter
             val data = chart.xy(layer)
-            if (xCoordinatesChanged) target.x.setCoordinates(areaCoordinates(data, layer.baseline, x = true), chart.spec.xAxis.scale)
-            if (yCoordinatesChanged) target.y.setCoordinates(areaCoordinates(data, layer.baseline, x = false), chart.spec.yAxis.scale)
+            if (canMaterializeNumericPair(chart, xCoordinatesChanged, yCoordinatesChanged)) {
+                setNumericCoordinates(target.x, target.y, data, areaBaseline = layer.baseline)
+            } else {
+                if (xCoordinatesChanged) target.x.setCoordinates(areaCoordinates(data, layer.baseline, x = true), chart.spec.xAxis.scale)
+                if (yCoordinatesChanged) target.y.setCoordinates(areaCoordinates(data, layer.baseline, x = false), chart.spec.yAxis.scale)
+            }
         }
         is BarChartLayer -> {
             val target = trace as Bar
             val data = chart.xy(layer)
-            if (xCoordinatesChanged) target.x.setCoordinates(data, x = true, scale = chart.spec.xAxis.scale)
-            if (yCoordinatesChanged) target.y.doubles = DoubleArray(data.size) { index -> data.yAt(index) - layer.baseline }
+            if (canMaterializeNumericPair(chart, xCoordinatesChanged, yCoordinatesChanged)) {
+                setNumericCoordinates(target.x, target.y, data, yOffset = layer.baseline)
+            } else {
+                if (xCoordinatesChanged) target.x.setCoordinates(data, x = true, scale = chart.spec.xAxis.scale)
+                if (yCoordinatesChanged) target.y.doubles = DoubleArray(data.size) { index -> data.yAt(index) - layer.baseline }
+            }
             if (widthChanged) target.width = layer.width ?: data.suggestedBarWidth
             if (baseChanged) {
                 target.base = if (chart.spec.barMode == BarMode.Stack) stackBases.getValue(layer.id) else List(data.size) { layer.baseline }
@@ -336,6 +348,43 @@ private fun applyLayerCoordinates(
             target.z.set(data.z)
         }
     }
+}
+
+private fun canMaterializeNumericPair(
+    chart: ResolvedChart,
+    xCoordinatesChanged: Boolean,
+    yCoordinatesChanged: Boolean,
+): Boolean = xCoordinatesChanged && yCoordinatesChanged &&
+    chart.spec.xAxis.scale !is ChartScale.Time && chart.spec.yAxis.scale !is ChartScale.Time
+
+private fun setNumericCoordinates(
+    xValues: TraceValues,
+    yValues: TraceValues,
+    data: XyData,
+    yOffset: Double = 0.0,
+    areaBaseline: Double? = null,
+) {
+    val extraPoints = if (areaBaseline != null && areaBaseline != 0.0 && data.size > 0) 2 else 0
+    val xCoordinates = DoubleArray(data.size + extraPoints)
+    val yCoordinates = DoubleArray(data.size + extraPoints)
+    var index = 0
+    var firstX = 0.0
+    var lastX = 0.0
+    for (point in data.points) {
+        if (index == 0) firstX = point.x
+        lastX = point.x
+        xCoordinates[index] = point.x
+        yCoordinates[index] = point.y - yOffset
+        index++
+    }
+    if (extraPoints != 0) {
+        xCoordinates[data.size] = lastX
+        xCoordinates[data.size + 1] = firstX
+        yCoordinates[data.size] = requireNotNull(areaBaseline)
+        yCoordinates[data.size + 1] = areaBaseline
+    }
+    xValues.doubles = xCoordinates
+    yValues.doubles = yCoordinates
 }
 
 private fun ChartLayer.traceType(): TraceType = when (this) {
@@ -462,13 +511,6 @@ private fun areaCoordinates(data: XyData, baseline: Double, x: Boolean): DoubleA
     }
 }
 
-private fun TraceValues.setCoordinates(values: DoubleArray, scale: ChartScale) {
-    when (scale) {
-        is ChartScale.Time -> strings = values.map(Double::toIsoTimestamp)
-        else -> doubles = values
-    }
-}
-
 private fun Double.toIsoTimestamp(): String = Instant.fromEpochMilliseconds(toLong()).toString()
 
 private fun ChartColor.toCss(alphaMultiplier: Float = 1f): String {
@@ -478,3 +520,10 @@ private fun ChartColor.toCss(alphaMultiplier: Float = 1f): String {
 }
 
 private fun Int.hexComponent(): String = toString(16).padStart(2, '0')
+private fun TraceValues.setCoordinates(values: DoubleArray, scale: ChartScale) {
+    when (scale) {
+        is ChartScale.Time -> strings = values.map(Double::toIsoTimestamp)
+        else -> doubles = values
+    }
+}
+
