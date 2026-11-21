@@ -86,23 +86,14 @@ public fun decimateLineIndices(data: XyData, request: LineDecimationRequest): Li
     val bucketCount = ((request.maxOutputPoints - 2) / 2).coerceAtLeast(1)
     val minIndices = IntArray(bucketCount) { -1 }
     val maxIndices = IntArray(bucketCount) { -1 }
-    val minValues = DoubleArray(bucketCount)
-    val maxValues = DoubleArray(bucketCount)
     for (index in start..end) {
-        val x = data.xAt(index)
-        val y = data.yAt(index)
-        val normalized = ((x - request.viewportX.min) / span).coerceIn(0.0, 0.999999999)
+        val normalized = ((data.xAt(index) - request.viewportX.min) / span).coerceIn(0.0, 0.999999999)
         val bucket = (normalized * bucketCount).toInt().coerceIn(0, bucketCount - 1)
-        if (minIndices[bucket] == -1 || y < minValues[bucket]) {
-            minIndices[bucket] = index
-            minValues[bucket] = y
-        }
-        if (maxIndices[bucket] == -1 || y > maxValues[bucket]) {
-            maxIndices[bucket] = index
-            maxValues[bucket] = y
-        }
+        if (minIndices[bucket] == -1 || data.yAt(index) < data.yAt(minIndices[bucket])) minIndices[bucket] = index
+        if (maxIndices[bucket] == -1 || data.yAt(index) > data.yAt(maxIndices[bucket])) maxIndices[bucket] = index
     }
 
+    // Sorted X makes bucket order match source-index order.
     val selected = ArrayList<Int>(2 + bucketCount * 2)
     selected.add(start)
     for (bucket in 0 until bucketCount) {
