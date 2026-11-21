@@ -28,6 +28,7 @@ import space.kscience.maps.charts.LineChartLayer
 import space.kscience.maps.charts.ResolvedChart
 import space.kscience.maps.charts.ScatterChartLayer
 import space.kscience.maps.charts.XyData
+import space.kscience.maps.charts.XYChartLayer
 import space.kscience.maps.charts.resolveChart
 import space.kscience.maps.charts.requireResolved
 import space.kscience.plotly.Plot
@@ -55,7 +56,8 @@ public fun ChartSpec.toPlotly(snapshot: ChartDataSnapshot): Plot =
 public fun ResolvedChart.toPlotly(): Plot = Plot().also { plot ->
     applyLayout(plot.layout, spec)
     val stackBases = if (spec.barMode == BarMode.Stack) stackBases(this) else emptyMap()
-    spec.layers.forEach { layer -> plot.addTrace(createTrace(layer, this, stackBases)) }
+    val timeCoordinates = spec.timeCoordinateContext()
+    spec.layers.forEach { layer -> plot.addTrace(createTrace(layer, this, stackBases, timeCoordinates)) }
 }
 
 /** A stable Plotly model bound to one per-view chart controller. */
@@ -105,7 +107,8 @@ public class PlotlyBinding internal constructor(
         if (previous == null || oldSpec == null) {
             applyLayout(plot.layout, chart.spec)
             val stackBases = if (chart.spec.barMode == BarMode.Stack) stackBases(chart) else emptyMap()
-            chart.spec.layers.forEach { plot.addTrace(createTrace(it, chart, stackBases)) }
+            val timeCoordinates = chart.spec.timeCoordinateContext()
+            chart.spec.layers.forEach { plot.addTrace(createTrace(it, chart, stackBases, timeCoordinates)) }
         } else {
             if (oldSpec.title != chart.spec.title || oldSpec.xAxis != chart.spec.xAxis ||
                 oldSpec.yAxis != chart.spec.yAxis || oldSpec.theme != chart.spec.theme ||
@@ -122,12 +125,13 @@ public class PlotlyBinding internal constructor(
     }
 
     private fun reconcileTraces(previous: ResolvedChart, next: ResolvedChart) {
+        var timeCoordinates: TimeCoordinateContext? = null
         val stackContextChanged = previous.spec.barMode != next.spec.barMode ||
             (next.spec.barMode == BarMode.Stack && stackInputsChanged(previous, next))
         val bases = if (next.spec.barMode == BarMode.Stack && stackContextChanged) stackBases(next) else emptyMap()
         if (hasStableTopology(previous, next)) {
             next.spec.layers.forEachIndexed { index, layer ->
-                reconcileTrace(
+                timeCoordinates = reconcileTrace(
                     plot.data[index],
                     previous.spec.layers[index],
                     layer,
@@ -135,6 +139,7 @@ public class PlotlyBinding internal constructor(
                     next,
                     stackContextChanged,
                     bases,
+                    timeCoordinates,
                 )
             }
             return
@@ -147,10 +152,11 @@ public class PlotlyBinding internal constructor(
             val oldLayer = old?.first
             val oldTrace = old?.second
             val trace = if (oldLayer != null && oldTrace != null && oldTrace.type == layer.traceType()) {
-                reconcileTrace(oldTrace, oldLayer, layer, previous, next, stackContextChanged, bases)
+                timeCoordinates = reconcileTrace(oldTrace, oldLayer, layer, previous, next, stackContextChanged, bases, timeCoordinates)
                 oldTrace
             } else {
-                createTrace(layer, next, bases)
+                if (timeCoordinates == null && next.spec.projectsTime(layer, true, true)) timeCoordinates = TimeCoordinateContext()
+                createTrace(layer, next, bases, timeCoordinates)
             }
             layer.id to trace
         }
@@ -187,7 +193,9 @@ private fun reconcileTrace(
     next: ResolvedChart,
     stackContextChanged: Boolean,
     stackBases: Map<String, List<Double>>,
-) {
+    timeCoordinates: TimeCoordinateContext?,
+): TimeCoordinateContext? {
+    var projections = timeCoordinates
     val dataChanged = dataToken(previous, previousLayer) !== dataToken(next, nextLayer)
     val layerKindChanged = previousLayer::class != nextLayer::class
     val xScaleChanged = previous.spec.xAxis.scale != next.spec.xAxis.scale
@@ -207,6 +215,9 @@ private fun reconcileTrace(
     val baseChanged = nextLayer is BarChartLayer && (dataChanged || layerKindChanged || stackContextChanged || barBaselineChanged)
     val widthChanged = dataChanged || layerKindChanged || barWidthChanged
     if (xCoordinatesChanged || yCoordinatesChanged || baseChanged || widthChanged) {
+        if (projections == null && next.spec.projectsTime(nextLayer, xCoordinatesChanged, yCoordinatesChanged)) {
+            projections = TimeCoordinateContext()
+        }
         applyLayerCoordinates(
             trace,
             nextLayer,
@@ -217,11 +228,13 @@ private fun reconcileTrace(
             baseChanged,
             widthChanged,
             stackBases,
+            projections,
         )
     }
+    return projections
 }
 
-private fun createTrace(layer: ChartLayer, chart: ResolvedChart, stackBases: Map<String, List<Double>>): Trace {
+private fun createTrace(layer: ChartLayer, chart: ResolvedChart, stackBases: Map<String, List<Double>>, timeCoordinates: TimeCoordinateContext?): Trace {
     val trace = when (layer) {
         is LineChartLayer, is ScatterChartLayer, is AreaChartLayer -> Scatter()
         is BarChartLayer -> Bar()
@@ -238,6 +251,7 @@ private fun createTrace(layer: ChartLayer, chart: ResolvedChart, stackBases: Map
         baseChanged = true,
         widthChanged = true,
         stackBases = stackBases,
+        timeCoordinates = timeCoordinates,
     )
     return trace
 }
@@ -304,35 +318,39 @@ private fun applyLayerCoordinates(
     baseChanged: Boolean,
     widthChanged: Boolean,
     stackBases: Map<String, List<Double>>,
+    timeCoordinates: TimeCoordinateContext?,
 ) {
     when (layer) {
         is LineChartLayer, is ScatterChartLayer -> {
             val target = trace as Scatter
-            val data = chart.xy(layer)
+            val snapshot = chart.xySnapshot(layer)
+            val data = snapshot.data
             if (canMaterializeNumericPair(chart, xCoordinatesChanged, yCoordinatesChanged)) {
                 setNumericCoordinates(target.x, target.y, data)
             } else {
-                if (xCoordinatesChanged) target.x.setCoordinates(data, x = true, scale = chart.spec.xAxis.scale)
-                if (yCoordinatesChanged) target.y.setCoordinates(data, x = false, scale = chart.spec.yAxis.scale)
+                if (xCoordinatesChanged) target.x.setCoordinates(snapshot, x = true, scale = chart.spec.xAxis.scale, context = timeCoordinates)
+                if (yCoordinatesChanged) target.y.setCoordinates(snapshot, x = false, scale = chart.spec.yAxis.scale, context = timeCoordinates)
             }
         }
         is AreaChartLayer -> {
             val target = trace as Scatter
-            val data = chart.xy(layer)
+            val snapshot = chart.xySnapshot(layer)
+            val data = snapshot.data
             if (canMaterializeNumericPair(chart, xCoordinatesChanged, yCoordinatesChanged)) {
                 setNumericCoordinates(target.x, target.y, data, areaBaseline = layer.baseline)
             } else {
-                if (xCoordinatesChanged) target.x.setCoordinates(areaCoordinates(data, layer.baseline, x = true), chart.spec.xAxis.scale)
-                if (yCoordinatesChanged) target.y.setCoordinates(areaCoordinates(data, layer.baseline, x = false), chart.spec.yAxis.scale)
+                if (xCoordinatesChanged) target.x.setCoordinates(snapshot, x = true, scale = chart.spec.xAxis.scale, context = timeCoordinates, areaBaseline = layer.baseline)
+                if (yCoordinatesChanged) target.y.setCoordinates(snapshot, x = false, scale = chart.spec.yAxis.scale, context = timeCoordinates, areaBaseline = layer.baseline)
             }
         }
         is BarChartLayer -> {
             val target = trace as Bar
-            val data = chart.xy(layer)
+            val snapshot = chart.xySnapshot(layer)
+            val data = snapshot.data
             if (canMaterializeNumericPair(chart, xCoordinatesChanged, yCoordinatesChanged)) {
                 setNumericCoordinates(target.x, target.y, data, yOffset = layer.baseline)
             } else {
-                if (xCoordinatesChanged) target.x.setCoordinates(data, x = true, scale = chart.spec.xAxis.scale)
+                if (xCoordinatesChanged) target.x.setCoordinates(snapshot, x = true, scale = chart.spec.xAxis.scale, context = timeCoordinates)
                 if (yCoordinatesChanged) target.y.doubles = DoubleArray(data.size) { index -> data.yAt(index) - layer.baseline }
             }
             if (widthChanged) target.width = layer.width ?: data.suggestedBarWidth
@@ -494,9 +512,58 @@ private fun applyAxis(target: Axis, source: ChartAxis, theme: space.kscience.map
 
 private const val MIN_PLOTLY_WIDTH: Double = 0.000001
 
-private fun TraceValues.setCoordinates(data: XyData, x: Boolean, scale: ChartScale) {
-    val values = DoubleArray(data.size) { index -> if (x) data.xAt(index) else data.yAt(index) }
+private fun TraceValues.setCoordinates(
+    snapshot: DatasetSnapshot<XyData>,
+    x: Boolean,
+    scale: ChartScale,
+    context: TimeCoordinateContext?,
+    areaBaseline: Double? = null,
+) {
+    val data = snapshot.data
+    if (scale is ChartScale.Time && context != null) {
+        val values = context.values(snapshot, x, scale)
+        strings = if (areaBaseline != null && areaBaseline != 0.0 && data.size > 0) {
+            ArrayList<String>(values.size + 2).apply {
+                addAll(values)
+                if (x) {
+                    add(values.last())
+                    add(values.first())
+                } else {
+                    val baseline = areaBaseline.toIsoTimestamp()
+                    add(baseline)
+                    add(baseline)
+                }
+            }
+        } else values
+        return
+    }
+    val values = if (areaBaseline != null) areaCoordinates(data, areaBaseline, x)
+    else DoubleArray(data.size) { index -> if (x) data.xAt(index) else data.yAt(index) }
     setCoordinates(values, scale)
+}
+
+private fun ChartSpec.projectsTime(layer: ChartLayer, xChanged: Boolean, yChanged: Boolean): Boolean =
+    layer is XYChartLayer && (xChanged && xAxis.scale is ChartScale.Time ||
+        yChanged && yAxis.scale is ChartScale.Time && layer !is BarChartLayer)
+
+private fun ChartSpec.timeCoordinateContext(): TimeCoordinateContext? =
+    if ((xAxis.scale is ChartScale.Time || yAxis.scale is ChartScale.Time) && layers.any { projectsTime(it, true, true) }) {
+        TimeCoordinateContext()
+    } else null
+
+/** Owned only by one synchronous conversion; no snapshot history survives it. */
+private class TimeCoordinateContext {
+    private class Entry(val snapshot: DatasetSnapshot<XyData>, val x: Boolean, val scale: ChartScale.Time, val values: List<String>)
+    private val entries = ArrayList<Entry>(1)
+
+    fun values(snapshot: DatasetSnapshot<XyData>, x: Boolean, scale: ChartScale.Time): List<String> {
+        entries.firstOrNull { it.snapshot === snapshot && it.x == x && it.scale == scale }?.let { return it.values }
+        val data = snapshot.data
+        val coordinates = DoubleArray(data.size) { index -> if (x) data.xAt(index) else data.yAt(index) }
+        val values = coordinates.map(Double::toIsoTimestamp)
+        entries.add(Entry(snapshot, x, scale, values))
+        return values
+    }
 }
 
 private fun areaCoordinates(data: XyData, baseline: Double, x: Boolean): DoubleArray {
