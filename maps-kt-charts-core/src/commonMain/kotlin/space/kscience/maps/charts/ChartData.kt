@@ -44,7 +44,9 @@ internal class OwnedXyData private constructor(
     override val size: Int get() = storage.size
     override val bounds: ChartBounds? get() = storage.bounds
     override val sortedByX: Boolean get() = storage.sortedByX
-    override val suggestedBarWidth: Double by lazy { automaticBarWidth(points) }
+    override val suggestedBarWidth: Double by lazy {
+        if (storage.sortedByX) storage.suggestedBarWidth else automaticBarWidth(points)
+    }
 
     override fun xAt(index: Int): Double = storage.pointAt(index).x
     override fun yAt(index: Int): Double = storage.pointAt(index).y

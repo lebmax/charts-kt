@@ -31,12 +31,23 @@ internal class ChunkedXyStorage private constructor(
         var maxY = Double.NEGATIVE_INFINITY
         var firstX = 0.0
         var previousX = Double.NEGATIVE_INFINITY
+        var minimumPositiveXGap = 0.0
         var sorted = true
         for (index in blocks.indices) {
             val block = blocks[index]
             val start = if (index == 0) headOffset else block.start
             val part = if (start == block.start) block.summary else summarize(block.points, start, block.end)
             if (index == 0) firstX = part.firstX
+            if (index > 0) {
+                val gap = part.firstX - previousX
+                if (gap > 0.0 && (minimumPositiveXGap == 0.0 || gap < minimumPositiveXGap)) {
+                    minimumPositiveXGap = gap
+                }
+            }
+            val partGap = part.minimumPositiveXGap
+            if (partGap > 0.0 && (minimumPositiveXGap == 0.0 || partGap < minimumPositiveXGap)) {
+                minimumPositiveXGap = partGap
+            }
             minX = minOf(minX, part.minX)
             maxX = maxOf(maxX, part.maxX)
             minY = minOf(minY, part.minY)
@@ -44,11 +55,16 @@ internal class ChunkedXyStorage private constructor(
             sorted = sorted && part.sorted && previousX <= part.firstX
             previousX = part.lastX
         }
-        PointSummary(minX, maxX, minY, maxY, firstX, previousX, sorted)
+        PointSummary(minX, maxX, minY, maxY, firstX, previousX, sorted, minimumPositiveXGap)
     }
 
     val bounds: ChartBounds? = summary?.let { ChartBounds(ChartRange(it.minX, it.maxX), ChartRange(it.minY, it.maxY)) }
     val sortedByX: Boolean = summary?.sorted ?: true
+    val suggestedBarWidth: Double
+        get() {
+            val gap = summary?.minimumPositiveXGap ?: 0.0
+            return if (gap > 0.0) gap * 0.8 else 0.8
+        }
 
     fun pointAt(index: Int): ChartPoint {
         checkIndex(index)
@@ -186,6 +202,7 @@ private class PointSummary(
     val firstX: Double,
     val lastX: Double,
     val sorted: Boolean,
+    val minimumPositiveXGap: Double,
 )
 
 private fun summarize(points: Array<ChartPoint?>, start: Int, end: Int): PointSummary {
@@ -195,6 +212,7 @@ private fun summarize(points: Array<ChartPoint?>, start: Int, end: Int): PointSu
     var minY = first.y
     var maxY = first.y
     var previousX = first.x
+    var minimumPositiveXGap = 0.0
     var sorted = true
     for (index in start + 1 until end) {
         val point = points[index]!!
@@ -203,7 +221,11 @@ private fun summarize(points: Array<ChartPoint?>, start: Int, end: Int): PointSu
         minY = minOf(minY, point.y)
         maxY = maxOf(maxY, point.y)
         sorted = sorted && previousX <= point.x
+        val gap = point.x - previousX
+        if (gap > 0.0 && (minimumPositiveXGap == 0.0 || gap < minimumPositiveXGap)) {
+            minimumPositiveXGap = gap
+        }
         previousX = point.x
     }
-    return PointSummary(minX, maxX, minY, maxY, first.x, previousX, sorted)
+    return PointSummary(minX, maxX, minY, maxY, first.x, previousX, sorted, minimumPositiveXGap)
 }
