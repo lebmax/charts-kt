@@ -29,6 +29,15 @@ $results = foreach ($name in $oldNames) {
     $newBytes = Get-Statistics $new 'bytesPerOperation'
     $oldP95 = Get-Statistics $old 'p95Ns'
     $newP95 = Get-Statistics $new 'p95Ns'
+    $pairs = foreach ($run in 1..5) {
+        $left = $old | Where-Object run -eq $run
+        $right = $new | Where-Object run -eq $run
+        [pscustomobject]@{
+            run = $run
+            p95Ratio = if ([long]$left.p95Ns -gt 0) { [long]$right.p95Ns / [double]$left.p95Ns } else { $null }
+            allocationRatio = if ([long]$left.bytesPerOperation -gt 0) { [long]$right.bytesPerOperation / [double]$left.bytesPerOperation } else { $null }
+        }
+    }
     [pscustomobject]@{
         scenario = $name
         beforeBytes = $oldBytes
@@ -39,6 +48,9 @@ $results = foreach ($name in $oldNames) {
         p95Ratio = if ($oldP95.median -gt 0) { $newP95.median / [double]$oldP95.median } else { $null }
         beforeStableForks = @($old | Where-Object warmupStable -eq 'true').Count
         afterStableForks = @($new | Where-Object warmupStable -eq 'true').Count
+        fasterPairs = @($pairs | Where-Object { $null -ne $_.p95Ratio -and $_.p95Ratio -lt 1 }).Count
+        lowerAllocationPairs = @($pairs | Where-Object { $null -ne $_.allocationRatio -and $_.allocationRatio -lt 1 }).Count
+        pairs = @($pairs)
     }
 }
 $results | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $OutputJson -Encoding utf8

@@ -10,6 +10,7 @@ internal class ChartScenarioEvent(@JvmField var scenario: String) : Event()
 
 internal object ChartBenchmark {
     val enabled: Boolean get() = java.lang.Boolean.getBoolean("charts.benchmark")
+    private val scenarioFilter = System.getProperty("charts.benchmark.scenarios")?.toRegex()
     private val memory = (ManagementFactory.getThreadMXBean() as? com.sun.management.ThreadMXBean)?.apply {
         if (isThreadAllocatedMemorySupported) isThreadAllocatedMemoryEnabled = true
     }
@@ -21,6 +22,7 @@ internal object ChartBenchmark {
     fun consume(value: Any?) { sink = value }
 
     fun measure(name: String, action: () -> Unit) {
+        if (scenarioFilter != null && !scenarioFilter.matches(name)) return
         val event = if (java.lang.Boolean.getBoolean("charts.profile")) ChartScenarioEvent(name).apply { begin() } else null
         val warmups = mutableListOf<Double>()
         var stable = false
