@@ -14,9 +14,9 @@ internal class ChunkedXyStorage private constructor(
         Array((points.size.toLong() + BLOCK_MASK).div(BLOCK_SIZE).toInt()) { block ->
             val start = block * BLOCK_SIZE
             val end = minOf(points.size.toLong(), start.toLong() + BLOCK_SIZE).toInt()
-            val values = arrayOfNulls<ChartPoint>(BLOCK_SIZE)
+            val values = arrayOfNulls<ChartPoint>(end - start)
             points.copyInto(values, endIndex = end, startIndex = start)
-            val sampleIds = ids?.let { LongArray(BLOCK_SIZE).apply { it.copyInto(this, endIndex = end, startIndex = start) } }
+            val sampleIds = ids?.let { LongArray(end - start).apply { it.copyInto(this, endIndex = end, startIndex = start) } }
             PointBlock(values, sampleIds, 0, end - start)
         },
         0,
