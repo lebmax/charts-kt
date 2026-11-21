@@ -359,17 +359,35 @@ internal fun dataRect(transform: ChartTransform, x1: Double, x2: Double, y1: Dou
 internal fun Rect.inflate(amount: Float): Rect = Rect(left - amount, top - amount, right + amount, bottom + amount)
 
 internal class LineDecimationCache(private val capacity: Int = 8) {
-    private data class Key(val source: Any, val data: DatasetKey<XyData>, val generation: Long, val revision: Long, val viewport: ChartRange, val scale: ChartScale, val pixelWidth: Int)
-    private data class Entry(val key: Key, val indices: List<Int>)
-    private val entries = mutableListOf<Entry>()
+    private class Entry(
+        val source: Any,
+        val data: DatasetKey<XyData>,
+        val generation: Long,
+        val revision: Long,
+        val viewport: ChartRange,
+        val scale: ChartScale,
+        val pixelWidth: Int,
+        val indices: List<Int>,
+    )
+    private val entries = ArrayList<Entry>(1)
 
     fun get(chart: ResolvedChart, layer: XYChartLayer, viewport: ChartRange, scale: ChartScale, pixelWidth: Int): List<Int> {
         val snapshot = chart.xySnapshot(layer)
-        val key = Key(chart.snapshot.sourceIdentity, layer.data, snapshot.generation, snapshot.revision, viewport, scale, pixelWidth)
-        val found = entries.indexOfFirst { it.key == key }
-        if (found >= 0) return entries.removeAt(found).also { entries.add(0, it) }.indices
+        val source = chart.snapshot.sourceIdentity
+        val found = entries.indexOfFirst {
+            it.source == source && it.data == layer.data && it.generation == snapshot.generation &&
+                it.revision == snapshot.revision && it.viewport == viewport && it.scale == scale && it.pixelWidth == pixelWidth
+        }
+        if (found >= 0) {
+            val entry = entries[found]
+            if (found != 0) {
+                entries.removeAt(found)
+                entries.add(0, entry)
+            }
+            return entry.indices
+        }
         return decimateLineIndices(snapshot.data, LineDecimationRequest(viewport, pixelWidth)).also { indices ->
-            entries.add(0, Entry(key, indices))
+            entries.add(0, Entry(source, layer.data, snapshot.generation, snapshot.revision, viewport, scale, pixelWidth, indices))
             if (entries.size > capacity) entries.removeAt(entries.lastIndex)
         }
     }
