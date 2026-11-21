@@ -51,6 +51,7 @@ val runs = (1..forks).map { run ->
 tasks.register("chartBenchmark") { dependsOn(runs) }
 
 tasks.register("chartBenchmarkSnapshot") {
+    dependsOn("jvmTestClasses", "jvmJar")
     dependsOn(normalTests.map { it.testClassesDirs }, normalTests.map { it.classpath })
     doLast {
         val target = file(providers.gradleProperty("chartSnapshotDir").get()).resolve(project.name)

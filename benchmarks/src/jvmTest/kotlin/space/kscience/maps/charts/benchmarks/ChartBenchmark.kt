@@ -19,6 +19,13 @@ internal object ChartBenchmark {
     private fun gc(): Long = ManagementFactory.getGarbageCollectorMXBeans().sumOf { it.collectionCount.coerceAtLeast(0) }
     private var sink: Any? = null
 
+    init {
+        if (enabled) println(
+            "CHART_PROCESS,${ProcessHandle.current().pid()},${System.getProperty("java.version")}," +
+                Runtime.getRuntime().maxMemory(),
+        )
+    }
+
     fun consume(value: Any?) { sink = value }
 
     fun measure(name: String, action: () -> Unit) {

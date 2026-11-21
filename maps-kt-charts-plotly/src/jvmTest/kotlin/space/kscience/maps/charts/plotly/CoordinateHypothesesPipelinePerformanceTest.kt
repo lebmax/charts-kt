@@ -7,14 +7,18 @@ import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertSame
+import kotlin.math.sin
 import space.kscience.maps.charts.ChartAxis
 import space.kscience.maps.charts.ChartColor
+import space.kscience.maps.charts.ChartController
 import space.kscience.maps.charts.ChartDataStore
 import space.kscience.maps.charts.ChartLineStyle
 import space.kscience.maps.charts.ChartPoint
 import space.kscience.maps.charts.ChartScale
 import space.kscience.maps.charts.ChartSpec
 import space.kscience.maps.charts.ChartStore
+import space.kscience.maps.charts.composeChartDataSources
 import space.kscience.maps.charts.benchmarks.ChartBenchmark
 import space.kscience.maps.charts.chart
 import space.kscience.maps.charts.xyData
@@ -49,6 +53,38 @@ class CoordinateHypothesesPipelinePerformanceTest {
 
     @Test
     fun oneAxisConversionNegativeControl() = oneAxisBenchmark()
+
+    @Test
+    fun independentNumeric600OneView() = independentAppendPipeline(
+        window = 600,
+        batchSize = 1,
+        viewCount = 1,
+        kind = IndependentPipelineKind.NUMERIC_AREA,
+    )
+
+    @Test
+    fun independentNumeric100kThreeViews() = independentAppendPipeline(
+        window = STATIC_SIZE,
+        batchSize = 100,
+        viewCount = 3,
+        kind = IndependentPipelineKind.NUMERIC_AREA,
+    )
+
+    @Test
+    fun independentTime100kOneView() = independentAppendPipeline(
+        window = STATIC_SIZE,
+        batchSize = 1,
+        viewCount = 1,
+        kind = IndependentPipelineKind.TIME_AREA,
+    )
+
+    @Test
+    fun independentImplicitBars100kOneView() = independentAppendPipeline(
+        window = STATIC_SIZE,
+        batchSize = 1,
+        viewCount = 1,
+        kind = IndependentPipelineKind.BAR,
+    )
 
     private fun staticNumericBenchmark(kind: String) {
         if (!ChartBenchmark.enabled) return
@@ -195,6 +231,178 @@ class CoordinateHypothesesPipelinePerformanceTest {
         }
     }
 
+    private fun independentAppendPipeline(
+        window: Int,
+        batchSize: Int,
+        viewCount: Int,
+        kind: IndependentPipelineKind,
+    ) = runBlocking {
+        if (!ChartBenchmark.enabled) return@runBlocking
+
+        fun point(index: Long): ChartPoint = ChartPoint(
+            x = if (kind == IndependentPipelineKind.TIME_AREA) {
+                (TIME_ORIGIN_MILLIS + index).toDouble()
+            } else {
+                index.toDouble() + 1.0
+            },
+            y = 2.0 + sin(index.toDouble() / 12.0),
+        )
+
+        val storeA = ChartDataStore()
+        val storeB = ChartDataStore()
+        val keyA = storeA.addXy("a", xyData(List(window) { index -> point(index.toLong()) }))
+        val keyB = storeB.addXy("b", xyData(List(window) { index -> point(index.toLong()) }))
+        val source = composeChartDataSources(storeA, storeB)
+        val spec = chart {
+            if (kind == IndependentPipelineKind.TIME_AREA) {
+                xAxis = ChartAxis(scale = ChartScale.Time())
+            }
+            when (kind) {
+                IndependentPipelineKind.NUMERIC_AREA, IndependentPipelineKind.TIME_AREA -> {
+                    line("line-a", keyA)
+                    area("area-a", keyA, baseline = 1.0)
+                    line("line-b", keyB)
+                }
+
+                IndependentPipelineKind.BAR -> {
+                    bar("bar-a", keyA, width = null)
+                    line("line-b", keyB)
+                }
+            }
+        }
+        val bindings = List(viewCount) { ChartController(spec, source).bindPlotly(this) }
+        val bTraceIndex = if (kind == IndependentPipelineKind.BAR) 1 else 2
+        val traceCount = if (kind == IndependentPipelineKind.BAR) 2 else 3
+
+        try {
+            val initialCompositeRevision = source.snapshot.revision
+            bindings.forEach { awaitAppliedRevision(it, initialCompositeRevision) }
+
+            val oldSnapshotA = storeA.snapshot
+            val oldPayloadA = oldSnapshotA.require(keyA).data
+            val oldPointsA = oldPayloadA.points.toList()
+            val snapshotB = storeB.snapshot
+            val payloadB = snapshotB.require(keyB).data
+            val pointsB = payloadB.points.toList()
+            val originalTraces = bindings.map { it.plot.data.toList() }
+            originalTraces.forEach { traces -> assertEquals(traceCount, traces.size) }
+
+            var nextIndex = window.toLong()
+            val action: () -> Unit = {
+                val batchStart = nextIndex
+                val points = List(batchSize) { offset -> point(batchStart + offset) }
+                nextIndex += batchSize
+                storeA.append(keyA, points, maxPoints = window)
+                val targetRevision = source.snapshot.revision
+                runBlocking {
+                    bindings.forEach { awaitAppliedRevision(it, targetRevision) }
+                }
+                bindings.forEach { ChartBenchmark.consume(it.plot) }
+            }
+
+            action()
+
+            val currentSnapshotA = storeA.snapshot
+            val currentPayloadA = currentSnapshotA.require(keyA).data
+            val firstRetainedIndex = batchSize.toLong()
+            val lastRetainedIndex = firstRetainedIndex + window - 1L
+            val expectedX = DoubleArray(window) { offset -> point(firstRetainedIndex + offset).x }
+            val expectedY = DoubleArray(window) { offset -> point(firstRetainedIndex + offset).y }
+            val expectedBX = DoubleArray(window) { index -> point(index.toLong()).x }
+            val expectedBY = DoubleArray(window) { index -> point(index.toLong()).y }
+            val expectedTimeX = List(window) { offset ->
+                Instant.fromEpochMilliseconds(TIME_ORIGIN_MILLIS + firstRetainedIndex + offset).toString()
+            }
+            val expectedBTimeX = List(window) { index ->
+                Instant.fromEpochMilliseconds(TIME_ORIGIN_MILLIS + index).toString()
+            }
+
+            assertEquals(oldSnapshotA.revision + 1L, currentSnapshotA.revision)
+            assertEquals(window, currentPayloadA.size)
+            assertEquals(point(firstRetainedIndex), currentPayloadA.points.first())
+            assertEquals(point(lastRetainedIndex), currentPayloadA.points.last())
+            assertEquals(firstRetainedIndex, currentPayloadA.sampleIdAt(0))
+            assertEquals(lastRetainedIndex, currentPayloadA.sampleIdAt(currentPayloadA.size - 1))
+            assertSame(oldPayloadA, oldSnapshotA.require(keyA).data)
+            assertEquals(oldPointsA, oldPayloadA.points)
+            assertEquals(window, oldPayloadA.size)
+            assertEquals((window - 1).toLong(), oldPayloadA.sampleIdAt(window - 1))
+
+            assertSame(snapshotB, storeB.snapshot)
+            assertSame(payloadB, storeB.snapshot.require(keyB).data)
+            assertSame(payloadB, source.snapshot.require(keyB).data)
+            assertEquals(pointsB, payloadB.points)
+
+            bindings.forEachIndexed { viewIndex, binding ->
+                assertEquals(traceCount, binding.plot.data.size)
+                originalTraces[viewIndex].forEachIndexed { traceIndex, trace ->
+                    assertSame(trace, binding.plot.data[traceIndex])
+                }
+
+                if (kind == IndependentPipelineKind.BAR) {
+                    val bar = assertIs<Bar>(binding.plot.data[0])
+                    assertContentEquals(expectedX, bar.x.doubles)
+                    assertContentEquals(expectedY, bar.y.doubles)
+                    assertEquals(currentPayloadA.suggestedBarWidth, bar.width.toDouble())
+                    assertEquals(window, bar.base.size)
+                    assertEquals(0.0, bar.base.first().toDouble())
+                    assertEquals(0.0, bar.base.last().toDouble())
+                } else {
+                    val lineA = assertIs<Scatter>(binding.plot.data[0])
+                    val areaA = assertIs<Scatter>(binding.plot.data[1])
+                    assertContentEquals(expectedY, lineA.y.doubles)
+                    assertContentEquals(expectedY + doubleArrayOf(1.0, 1.0), areaA.y.doubles)
+                    if (kind == IndependentPipelineKind.TIME_AREA) {
+                        val expectedAreaTimeX = expectedTimeX + listOf(expectedTimeX.last(), expectedTimeX.first())
+                        assertEquals(expectedTimeX, lineA.x.strings.toList())
+                        assertEquals(expectedAreaTimeX, areaA.x.strings.toList())
+                    } else {
+                        assertContentEquals(expectedX, lineA.x.doubles)
+                        assertContentEquals(
+                            expectedX + doubleArrayOf(expectedX.last(), expectedX.first()),
+                            areaA.x.doubles,
+                        )
+                    }
+                }
+
+                val lineB = assertIs<Scatter>(binding.plot.data[bTraceIndex])
+                if (kind == IndependentPipelineKind.TIME_AREA) {
+                    assertEquals(expectedBTimeX, lineB.x.strings.toList())
+                } else {
+                    assertContentEquals(expectedBX, lineB.x.doubles)
+                }
+                assertContentEquals(expectedBY, lineB.y.doubles)
+            }
+
+            val bSentinels = bindings.mapIndexed { viewIndex, binding ->
+                val lineB = assertIs<Scatter>(binding.plot.data[bTraceIndex])
+                val sentinelX = if (kind == IndependentPipelineKind.TIME_AREA) {
+                    null
+                } else {
+                    DoubleArray(window) { index -> -1.0 - viewIndex * window - index }
+                }
+                val sentinelY = DoubleArray(window) { index -> -10_000.0 - viewIndex * window - index }
+                sentinelX?.let { lineB.x.doubles = it }
+                lineB.y.doubles = sentinelY
+                Triple(lineB, sentinelX, sentinelY)
+            }
+
+            ChartBenchmark.measure(
+                "pipeline.plotly.append.${kind.metricName}.w$window.b$batchSize.v$viewCount",
+            ) {
+                action()
+            }
+
+            bSentinels.forEach { (lineB, sentinelX, sentinelY) ->
+                sentinelX?.let { assertContentEquals(it, lineB.x.doubles) }
+                assertContentEquals(sentinelY, lineB.y.doubles)
+            }
+        } finally {
+            bindings.forEach(PlotlyBinding::close)
+            bindings.forEach { it.job.join() }
+        }
+    }
+
     private fun numericScenario(kind: String, size: Int): NumericScenario {
         val data = ChartDataStore()
         val key = data.addXy("signal", xyData(List(size) { index -> numericPoint(index) }))
@@ -251,6 +459,12 @@ class CoordinateHypothesesPipelinePerformanceTest {
     }
 
     private data class NumericScenario(val data: ChartDataStore, val spec: ChartSpec)
+
+    private enum class IndependentPipelineKind(val metricName: String) {
+        NUMERIC_AREA("numericArea"),
+        TIME_AREA("timeArea"),
+        BAR("bar"),
+    }
 
     private companion object {
         const val STATIC_SIZE: Int = 100_000

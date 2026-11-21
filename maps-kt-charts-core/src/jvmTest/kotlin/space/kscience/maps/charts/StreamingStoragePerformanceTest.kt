@@ -8,6 +8,19 @@ import kotlin.test.assertNull
 import space.kscience.maps.charts.benchmarks.ChartBenchmark
 
 class StreamingStoragePipelinePerformanceTest {
+    private var primeWidths = false
+
+    @Test
+    fun primedWidthHeapRetentionDiagnostic() {
+        if (!ChartBenchmark.enabled) return
+        primeWidths = true
+        try {
+            heapRetentionDiagnostic()
+        } finally {
+            primeWidths = false
+        }
+    }
+
     @Test
     fun ingestionAndIndexedTraversal() {
         if (!ChartBenchmark.enabled) return
@@ -137,6 +150,7 @@ class StreamingStoragePipelinePerformanceTest {
     private fun newStore(): Pair<ChartDataStore, DatasetKey<XyData>> {
         val store = ChartDataStore()
         val key = store.addXy("signal", xyData(initialPoints(POINT_COUNT)))
+        if (primeWidths) store.snapshot.require(key).data.suggestedBarWidth
         return store to key
     }
 
@@ -156,6 +170,7 @@ class StreamingStoragePipelinePerformanceTest {
     private fun appendOne(store: ChartDataStore, key: DatasetKey<XyData>, index: Int) {
         val point = ChartPoint((POINT_COUNT + index).toDouble(), -index.toDouble())
         store.append(key, listOf(point), POINT_COUNT)
+        if (primeWidths) store.snapshot.require(key).data.suggestedBarWidth
     }
 
     private fun replaceAndAssertReleased(measurement: HeapMeasurement) {
@@ -183,7 +198,7 @@ class StreamingStoragePipelinePerformanceTest {
 
     private fun reportHeap(name: String, measurement: HeapMeasurement) {
         println(
-            "CHART_STORAGE_HEAP,$name,used_before_bytes=${measurement.beforeBytes}," +
+            "CHART_STORAGE_HEAP,${if (primeWidths) "primed_width." else ""}$name,used_before_bytes=${measurement.beforeBytes}," +
                 "used_after_bytes=${measurement.afterBytes},delta_bytes=${measurement.afterBytes - measurement.beforeBytes}",
         )
     }

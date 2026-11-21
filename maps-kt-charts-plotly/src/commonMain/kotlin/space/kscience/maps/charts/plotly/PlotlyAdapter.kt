@@ -526,4 +526,3 @@ private fun TraceValues.setCoordinates(values: DoubleArray, scale: ChartScale) {
         else -> doubles = values
     }
 }
-

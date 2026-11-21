@@ -24,6 +24,17 @@ import kotlin.time.Instant
 
 class CoordinateMaterializationTest {
     @Test
+    fun zeroBaselineAreaKeepsOpenNumericCoordinates() {
+        val data = ChartDataStore()
+        val key = data.addXy("zero", xyData(listOf(ChartPoint(0.0, -0.0), ChartPoint(1, -1), ChartPoint(2, 2))))
+        for (baseline in listOf(0.0, -0.0)) {
+            val trace = assertIs<Scatter>(chart { area("zero", key, baseline = baseline) }.toPlotly(data.snapshot).data.single())
+            assertContentEquals(doubleArrayOf(0.0, 1.0, 2.0), trace.x.doubles)
+            assertContentEquals(doubleArrayOf(-0.0, -1.0, 2.0), trace.y.doubles)
+        }
+    }
+
+    @Test
     fun timeAreaPreservesClosureAndFormatsBothAxes() {
         val data = ChartDataStore()
         val key = data.addXy("time", xyData(listOf(ChartPoint(0, 2000), ChartPoint(1000, 3000))))

@@ -43,6 +43,13 @@ class GeometryHypothesesPipelinePerformanceTest {
     }
 
     @Test
+    fun logFallbackControl() {
+        if (!ChartBenchmark.enabled) return
+        val fixture = barFixture(BarMode.Overlay, listOf(true), visibleFraction = 0.10, logX = true)
+        measureGeometry("geometry.log.fallback.control.100000", fixture)
+    }
+
+    @Test
     fun cachedHitControl() {
         if (!ChartBenchmark.enabled) return
         val fixture = barFixture(BarMode.Overlay, listOf(true), visibleFraction = 0.01)
@@ -94,13 +101,15 @@ class GeometryHypothesesPipelinePerformanceTest {
         val queryX: Double,
     )
 
-    private fun barFixture(mode: BarMode, sortedLayers: List<Boolean>, visibleFraction: Double): BarFixture {
+    private fun barFixture(mode: BarMode, sortedLayers: List<Boolean>, visibleFraction: Double, logX: Boolean = false): BarFixture {
         val sampleCount = SAMPLE_COUNT
+        val shift = if (logX) 1.0 else 0.0
+        val xScale = if (logX) ChartScale.Log() else ChartScale.Linear
         val store = ChartDataStore()
         val keys = sortedLayers.mapIndexed { layerIndex, sorted ->
             val points = List(sampleCount) { index ->
                 val x = if (sorted) index.toDouble() else if (index % 2 == 0) index.toDouble() else (sampleCount - index).toDouble()
-                ChartPoint(x, 1.0 + (index + layerIndex) % 7)
+                ChartPoint(x + shift, 1.0 + (index + layerIndex) % 7)
             }
             store.addXy("bars-$layerIndex", xyData(points))
         }
@@ -109,22 +118,22 @@ class GeometryHypothesesPipelinePerformanceTest {
         }
         val spec = ChartSpec(
             layers,
-            xAxis = ChartAxis(range = ChartRange(0.0, (sampleCount - 1).toDouble())),
+            xAxis = ChartAxis(scale = xScale, range = ChartRange(shift, sampleCount - 1.0 + shift)),
             yAxis = ChartAxis(range = ChartRange(0.0, 10.0)),
             barMode = mode,
         )
         val chart = resolveChart(spec, store.snapshot).requireResolved()
         val viewportWidth = (sampleCount - 1) * visibleFraction
-        val queryX = ((sampleCount - 1) - viewportWidth) / 2.0 + viewportWidth / 2.0
+        val queryX = ((sampleCount - 1) - viewportWidth) / 2.0 + viewportWidth / 2.0 + shift
         val viewport = if (visibleFraction == 1.0) {
-            ChartRange(0.0, (sampleCount - 1).toDouble())
+            ChartRange(shift, sampleCount - 1.0 + shift)
         } else {
             ChartRange(queryX - viewportWidth / 2.0, queryX + viewportWidth / 2.0)
         }
         val transform = ChartTransform(
             Rect(0f, 0f, 1000f, 700f),
             ChartBounds(viewport, ChartRange(0.0, 10.0)),
-            ChartScale.Linear,
+            xScale,
             ChartScale.Linear,
         )
         return BarFixture(chart, transform, queryX)

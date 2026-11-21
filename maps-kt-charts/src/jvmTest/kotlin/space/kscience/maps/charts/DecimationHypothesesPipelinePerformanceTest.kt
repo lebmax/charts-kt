@@ -57,27 +57,37 @@ class DecimationHypothesesPipelinePerformanceTest {
     }
 
     @Test
-    fun cached600Control() {
+    fun cached600Control() = cachedControl(32)
+
+    @Test
+    fun cached600LongBatchControl() = cachedControl(1024)
+
+    private fun cachedControl(batch: Int) {
         if (!ChartBenchmark.enabled) return
         val fixture = lineFixture(sortedSignal(600))
         val viewport = fullRange(600)
         val cache = LineDecimationCache()
         cache.get(fixture.chart, fixture.layer, viewport, ChartScale.Linear, 390)
-        ChartBenchmark.measure("renderer.decimation.cached.w600.batch32.p95_batch") {
-            repeat(32) { ChartBenchmark.consume(cache.get(fixture.chart, fixture.layer, viewport, ChartScale.Linear, 390)) }
+        ChartBenchmark.measure("renderer.decimation.cached.w600.batch$batch.p95_batch") {
+            repeat(batch) { ChartBenchmark.consume(cache.get(fixture.chart, fixture.layer, viewport, ChartScale.Linear, 390)) }
         }
     }
 
     @Test
-    fun unsorted100kControl() {
+    fun unsorted100kControl() = unsortedControl(32)
+
+    @Test
+    fun unsorted100kLongBatchControl() = unsortedControl(1024)
+
+    private fun unsortedControl(batch: Int) {
         if (!ChartBenchmark.enabled) return
         val points = sortedSignal(LARGE_SAMPLE_COUNT).toMutableList().apply {
             this[50_000] = ChartPoint(50_001.0, 50_000.0)
             this[50_001] = ChartPoint(50_000.0, 50_001.0)
         }
         val fixture = lineFixture(points)
-        ChartBenchmark.measure("renderer.decimation.control.unsorted100k.batch32.p95_batch") {
-            repeat(32) { ChartBenchmark.consume(
+        ChartBenchmark.measure("renderer.decimation.control.unsorted100k.batch$batch.p95_batch") {
+            repeat(batch) { ChartBenchmark.consume(
                 LineDecimationCache().get(
                     fixture.chart,
                     fixture.layer,

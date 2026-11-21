@@ -7,6 +7,24 @@ import space.kscience.maps.charts.benchmarks.ChartBenchmark
 
 class BoundsImportHypothesesPipelinePerformanceTest {
     @Test
+    fun freshAppendMetadataControl100k() {
+        if (!ChartBenchmark.enabled) return
+        val store = ChartDataStore()
+        val key = store.addXy("metadata", xyData(fixturePoints(100_000)))
+        val old = store.snapshot.require(key).data
+        var next = 100_000
+        val action = {
+            store.append(key, listOf(fixturePoint(next++)), maxPoints = 100_000)
+            ChartBenchmark.consume(store.snapshot)
+        }
+        action()
+        assertEquals(100_000.0, store.snapshot.require(key).data.xAt(99_999))
+        assertEquals(0.0, old.xAt(0))
+        assertEquals(99_999.0, old.xAt(99_999))
+        ChartBenchmark.measure("bounds.append-metadata.rolling.n100000.b1.control") { action() }
+    }
+
+    @Test
     fun importN0() = measureImport(0)
 
     @Test

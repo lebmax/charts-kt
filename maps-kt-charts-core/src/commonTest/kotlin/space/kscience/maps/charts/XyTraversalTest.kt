@@ -146,7 +146,10 @@ private class ComputedPointsXyData(points: List<ChartPoint>) : XyData {
     override val suggestedBarWidth: Double get() = automaticBarWidth(this.points)
     override val points: List<ChartPoint> = object : AbstractList<ChartPoint>() {
         override val size: Int get() = this@ComputedPointsXyData.size
-        override fun get(index: Int): ChartPoint = ChartPoint(xAt(index), yAt(index))
+        override fun get(index: Int): ChartPoint {
+            if (index < 0 || index >= size) throw IndexOutOfBoundsException("Index $index, size $size")
+            return ChartPoint(xAt(index), yAt(index))
+        }
     }
 
     override fun xAt(index: Int): Double = xCoordinates[index]
