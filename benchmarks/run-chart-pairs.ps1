@@ -48,6 +48,10 @@ try {
     & $launcher '-Xmx64m' '-Xms64m' '-Dorg.gradle.appname=gradlew' '-classpath' $wrapper 'org.gradle.wrapper.GradleWrapperMain' @arguments *> $output
     $code = $LASTEXITCODE
 } finally { Pop-Location }
+if ($code -eq 0 -and $Cases -and -not (Select-String -LiteralPath $output -Pattern '^\s*CHART_PERF,' -Quiet)) {
+    $metadata['instrumentFailure'] = 'No timing observations matched the full-match scenario filter'
+    $code = 1
+}
 $metadata['finishedUtc'] = [DateTime]::UtcNow.ToString('o')
 $metadata['exitCode'] = $code
 $metadata | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath "$output.metadata.json" -Encoding utf8
