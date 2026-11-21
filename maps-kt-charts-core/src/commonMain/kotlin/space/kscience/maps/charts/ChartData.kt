@@ -29,57 +29,41 @@ public interface GridData : ChartData {
     public fun valueAt(row: Int, column: Int): Double? = z[row][column]
 }
 
-internal class OwnedXyData(
-    private val pointArray: Array<ChartPoint>,
+internal class OwnedXyData private constructor(
+    private val storage: ChunkedXyStorage,
     private val firstSampleId: Long,
-    private val explicitSampleIds: LongArray? = null,
-    private val nextGeneratedSampleId: Long? = initialNextSampleId(firstSampleId, pointArray, explicitSampleIds),
+    private val nextGeneratedSampleId: Long?,
 ) : XyData {
-    private data class Metadata(val bounds: ChartBounds?, val sortedByX: Boolean)
+    constructor(
+        points: Array<ChartPoint>,
+        firstSampleId: Long,
+        explicitSampleIds: LongArray? = null,
+        nextGeneratedSampleId: Long? = initialNextSampleId(firstSampleId, points, explicitSampleIds),
+    ) : this(ChunkedXyStorage(points, explicitSampleIds), firstSampleId, nextGeneratedSampleId)
 
-    private val metadata: Metadata = run {
-        if (pointArray.isEmpty()) return@run Metadata(null, true)
-        var minX = pointArray[0].x
-        var maxX = pointArray[0].x
-        var minY = pointArray[0].y
-        var maxY = pointArray[0].y
-        var sorted = true
-        var previousX = pointArray[0].x
-        for (index in 1 until pointArray.size) {
-            val point = pointArray[index]
-            minX = minOf(minX, point.x)
-            maxX = maxOf(maxX, point.x)
-            minY = minOf(minY, point.y)
-            maxY = maxOf(maxY, point.y)
-            if (point.x < previousX) sorted = false
-            previousX = point.x
-        }
-        Metadata(ChartBounds(ChartRange(minX, maxX), ChartRange(minY, maxY)), sorted)
-    }
-
-    override val size: Int get() = pointArray.size
-    override val bounds: ChartBounds? get() = metadata.bounds
-    override val sortedByX: Boolean get() = metadata.sortedByX
+    override val size: Int get() = storage.size
+    override val bounds: ChartBounds? get() = storage.bounds
+    override val sortedByX: Boolean get() = storage.sortedByX
     override val suggestedBarWidth: Double by lazy { automaticBarWidth(points) }
 
-    override fun xAt(index: Int): Double = pointArray[index].x
-    override fun yAt(index: Int): Double = pointArray[index].y
-    override fun sampleIdAt(index: Int): Long = explicitSampleIds?.get(index) ?: firstSampleId + index
+    override fun xAt(index: Int): Double = storage.pointAt(index).x
+    override fun yAt(index: Int): Double = storage.pointAt(index).y
+    override fun sampleIdAt(index: Int): Long = if (storage.explicitIds) storage.idAt(index) else firstSampleId + index
 
     override fun indexOfSample(id: Long): Int {
-        if (explicitSampleIds != null) return explicitSampleIds.indexOf(id)
+        if (storage.explicitIds) return storage.indexOfId(id)
         val index = id - firstSampleId
         return if (index >= 0L && index < size.toLong()) index.toInt() else -1
     }
 
     override val points: List<ChartPoint> = object : AbstractList<ChartPoint>() {
-        override val size: Int get() = pointArray.size
-        override fun get(index: Int): ChartPoint = pointArray[index]
+        override val size: Int get() = storage.size
+        override fun get(index: Int): ChartPoint = storage.pointAt(index)
     }
 
     fun append(appends: List<AppendOperation>): OwnedXyData {
         if (appends.isEmpty()) return this
-        var logicalSize = pointArray.size.toLong()
+        var logicalSize = size.toLong()
         var retainedStart = 0L
         var retainedSize = logicalSize
         var appendedSize = 0L
@@ -96,51 +80,18 @@ internal class OwnedXyData(
         }
         require(retainedSize <= Int.MAX_VALUE.toLong()) { "Dataset size is too large" }
         val resultSize = retainedSize.toInt()
-        val resultPoints = arrayOfNulls<ChartPoint>(resultSize)
-        val resultIds = explicitSampleIds?.let { LongArray(resultSize) }
         val nextId = requireNotNull(nextGeneratedSampleId) { "No sample IDs remain" }
         val lastAssignedSampleId = nextId.checkedAdd(appendedSize - 1L)
         require(lastAssignedSampleId != null) { "Sample ID range exhausted" }
         val followingSampleId = lastAssignedSampleId.checkedAdd(1L)
 
-        val oldStart = retainedStart.coerceAtMost(pointArray.size.toLong()).toInt()
-        val oldEnd = minOf(pointArray.size.toLong(), logicalSize).toInt()
-        if (oldStart < oldEnd) {
-            val oldCount = oldEnd - oldStart
-            pointArray.copyInto(resultPoints, destinationOffset = oldStart - retainedStart.toInt(), startIndex = oldStart, endIndex = oldEnd)
-            if (resultIds != null) {
-                explicitSampleIds.copyInto(
-                    resultIds,
-                    destinationOffset = oldStart - retainedStart.toInt(),
-                    startIndex = oldStart,
-                    endIndex = oldEnd,
-                )
-            }
-            check(oldCount <= resultSize)
-        }
-        var batchStart = pointArray.size.toLong()
-        for (append in appends) {
-            val batchEnd = batchStart + append.points.size
-            val copyStart = maxOf(retainedStart, batchStart)
-            val copyEnd = minOf(logicalSize, batchEnd)
-            for (globalIndex in copyStart until copyEnd) {
-                val destination = (globalIndex - retainedStart).toInt()
-                val pointIndex = (globalIndex - batchStart).toInt()
-                resultPoints[destination] = append.points[pointIndex]
-                resultIds?.set(destination, nextId + (globalIndex - pointArray.size))
-            }
-            batchStart = batchEnd
-        }
         val retainedFirstId = if (resultSize == 0) firstSampleId else {
-            if (retainedStart < pointArray.size) sampleIdAt(retainedStart.toInt())
-            else nextId + (retainedStart - pointArray.size)
+            if (retainedStart < size) sampleIdAt(retainedStart.toInt())
+            else nextId + (retainedStart - size)
         }
-        @Suppress("UNCHECKED_CAST")
-        val retainedPoints = resultPoints as Array<ChartPoint>
         return OwnedXyData(
-            retainedPoints,
+            storage.append(appends, retainedStart, resultSize, nextId),
             retainedFirstId,
-            resultIds,
             followingSampleId,
         )
     }

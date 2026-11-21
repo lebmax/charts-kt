@@ -1,0 +1,169 @@
+package space.kscience.maps.charts
+
+private const val BLOCK_SHIFT = 9
+private const val BLOCK_SIZE = 1 shl BLOCK_SHIFT
+private const val BLOCK_MASK = BLOCK_SIZE - 1
+
+internal class ChunkedXyStorage private constructor(
+    private val blocks: Array<PointBlock>,
+    private val headOffset: Int,
+    val size: Int,
+    val explicitIds: Boolean,
+) {
+    constructor(points: Array<ChartPoint>, ids: LongArray?) : this(
+        Array((points.size.toLong() + BLOCK_MASK).div(BLOCK_SIZE).toInt()) { block ->
+            val start = block * BLOCK_SIZE
+            val end = minOf(points.size.toLong(), start.toLong() + BLOCK_SIZE).toInt()
+            val values = arrayOfNulls<ChartPoint>(BLOCK_SIZE)
+            points.copyInto(values, endIndex = end, startIndex = start)
+            val sampleIds = ids?.let { LongArray(BLOCK_SIZE).apply { it.copyInto(this, endIndex = end, startIndex = start) } }
+            PointBlock(values, sampleIds, 0, end - start)
+        },
+        0,
+        points.size,
+        ids != null,
+    )
+
+    private val summary: PointSummary? = if (size == 0) null else run {
+        var minX = Double.POSITIVE_INFINITY
+        var maxX = Double.NEGATIVE_INFINITY
+        var minY = Double.POSITIVE_INFINITY
+        var maxY = Double.NEGATIVE_INFINITY
+        var firstX = 0.0
+        var previousX = Double.NEGATIVE_INFINITY
+        var sorted = true
+        for (index in blocks.indices) {
+            val block = blocks[index]
+            val start = if (index == 0) headOffset else block.start
+            val part = if (start == block.start) block.summary else summarize(block.points, start, block.end)
+            if (index == 0) firstX = part.firstX
+            minX = minOf(minX, part.minX)
+            maxX = maxOf(maxX, part.maxX)
+            minY = minOf(minY, part.minY)
+            maxY = maxOf(maxY, part.maxY)
+            sorted = sorted && part.sorted && previousX <= part.firstX
+            previousX = part.lastX
+        }
+        PointSummary(minX, maxX, minY, maxY, firstX, previousX, sorted)
+    }
+
+    val bounds: ChartBounds? = summary?.let { ChartBounds(ChartRange(it.minX, it.maxX), ChartRange(it.minY, it.maxY)) }
+    val sortedByX: Boolean = summary?.sorted ?: true
+
+    fun pointAt(index: Int): ChartPoint {
+        checkIndex(index)
+        val position = headOffset + index
+        return blocks[position ushr BLOCK_SHIFT].points[position and BLOCK_MASK]!!
+    }
+
+    fun idAt(index: Int): Long {
+        checkIndex(index)
+        val position = headOffset + index
+        return blocks[position ushr BLOCK_SHIFT].ids!![position and BLOCK_MASK]
+    }
+
+    fun indexOfId(id: Long): Int {
+        for (blockIndex in blocks.indices) {
+            val block = blocks[blockIndex]
+            val start = if (blockIndex == 0) headOffset else block.start
+            val ids = block.ids!!
+            for (index in start until block.end) {
+                if (ids[index] == id) return (blockIndex shl BLOCK_SHIFT) + index - headOffset
+            }
+        }
+        return -1
+    }
+
+    fun append(appends: List<AppendOperation>, retainedStart: Long, resultSize: Int, nextId: Long): ChunkedXyStorage {
+        val newHead = ((headOffset.toLong() + retainedStart) and BLOCK_MASK.toLong()).toInt()
+        val result = ArrayList<PointBlock>(((newHead.toLong() + resultSize + BLOCK_MASK) / BLOCK_SIZE).toInt())
+        val oldStart = minOf(retainedStart, size.toLong()).toInt()
+        if (oldStart < size) {
+            val firstBlock = (headOffset + oldStart) ushr BLOCK_SHIFT
+            for (index in firstBlock until blocks.size) result.add(blocks[index])
+        }
+
+        var tail: Array<ChartPoint?>? = null
+        var tailIds: LongArray? = null
+        var tailStart = 0
+        var tailEnd = 0
+        // Published blocks are never written. Only the incomplete tail is copied.
+        if (result.isNotEmpty() && result.last().end < BLOCK_SIZE) {
+            val previous = result.removeAt(result.lastIndex)
+            tailStart = if (result.isEmpty()) newHead else previous.start
+            tailEnd = previous.end
+            tail = arrayOfNulls(BLOCK_SIZE)
+            previous.points.copyInto(tail, tailStart, tailStart, tailEnd)
+            tailIds = previous.ids?.let { ids ->
+                LongArray(BLOCK_SIZE).apply { ids.copyInto(this, tailStart, tailStart, tailEnd) }
+            }
+        }
+
+        var batchStart = size.toLong()
+        for (append in appends) {
+            val first = (retainedStart - batchStart).coerceIn(0L, append.points.size.toLong()).toInt()
+            for (index in first until append.points.size) {
+                if (tail == null) {
+                    tail = arrayOfNulls(BLOCK_SIZE)
+                    tailIds = if (explicitIds) LongArray(BLOCK_SIZE) else null
+                    tailStart = ((headOffset.toLong() + batchStart + index) and BLOCK_MASK.toLong()).toInt()
+                    tailEnd = tailStart
+                }
+                tail[tailEnd] = append.points[index]
+                tailIds?.set(tailEnd, nextId + (batchStart + index - size))
+                tailEnd++
+                if (tailEnd == BLOCK_SIZE) {
+                    result.add(PointBlock(tail, tailIds, tailStart, tailEnd))
+                    tail = null
+                    tailIds = null
+                }
+            }
+            batchStart += append.points.size
+        }
+        if (tail != null) result.add(PointBlock(tail, tailIds, tailStart, tailEnd))
+        return ChunkedXyStorage(result.toTypedArray(), newHead, resultSize, explicitIds)
+    }
+
+    private fun checkIndex(index: Int) {
+        if (index < 0 || index >= size) throw IndexOutOfBoundsException("Index $index, size $size")
+    }
+}
+
+private class PointBlock(
+    val points: Array<ChartPoint?>,
+    val ids: LongArray?,
+    val start: Int,
+    val end: Int,
+) {
+    val summary: PointSummary = summarize(points, start, end)
+}
+
+private class PointSummary(
+    val minX: Double,
+    val maxX: Double,
+    val minY: Double,
+    val maxY: Double,
+    val firstX: Double,
+    val lastX: Double,
+    val sorted: Boolean,
+)
+
+private fun summarize(points: Array<ChartPoint?>, start: Int, end: Int): PointSummary {
+    val first = points[start]!!
+    var minX = first.x
+    var maxX = first.x
+    var minY = first.y
+    var maxY = first.y
+    var previousX = first.x
+    var sorted = true
+    for (index in start + 1 until end) {
+        val point = points[index]!!
+        minX = minOf(minX, point.x)
+        maxX = maxOf(maxX, point.x)
+        minY = minOf(minY, point.y)
+        maxY = maxOf(maxY, point.y)
+        sorted = sorted && previousX <= point.x
+        previousX = point.x
+    }
+    return PointSummary(minX, maxX, minY, maxY, first.x, previousX, sorted)
+}

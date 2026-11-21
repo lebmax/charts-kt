@@ -1,0 +1,18 @@
+{
+  "baseline": "5fa9c7b",
+  "branch": "feature/chunked-streaming-buffer",
+  "testJdk": "17.0.18",
+  "os": "Microsoft Windows 11 Pro",
+  "processor": "Intel(R) Core(TM) Ultra 7 255H",
+  "maxHeapBytes": 1073741824,
+  "forks": 5,
+  "scenariosPerFork": 18,
+  "blockSize": 512,
+  "storageHarnessSha256": "C89B6A2651B41966203003B67D9BF60315E101EA29AD298804BB520B67C9521D",
+  "sharedHarnessSha256": "92F5016409C4E1E117066F6AF3E0129048870947CB1A11B5E6AB9ACC55D7DA3C",
+  "arrayBuildDuration": "3m26s",
+  "chunkedBuildDuration": "3m28s",
+  "warmupStableRecordsArray": 90,
+  "warmupStableRecordsChunked": 90,
+  "excludedPreliminaryRunReason": "Long environment pause; Gradle wall time 8h55m19s"
+}
