@@ -10,9 +10,11 @@ const stage = process.argv[2] || 'final';
 if (!/^[a-z0-9-]+$/i.test(stage)) throw new Error('Invalid stage name');
 
 async function main() {
-  const directory = path.join(root, 'demo/charts/build/screenshots/hypotheses', stage);
+  const directory = path.join(process.env.CHART_SCREENSHOTS_DIR || path.join(root, 'demo/charts/build/screenshots/hypotheses'), stage);
   await fs.mkdir(directory, {recursive: true});
-  const destination = path.join(__dirname, 'hypotheses', `wasm-${stage}.json`);
+  const results = process.env.CHART_RESULTS_DIR || path.join(__dirname, 'hypotheses');
+  await fs.mkdir(results, {recursive: true});
+  const destination = path.join(results, `wasm-${stage}.json`);
   try {
     await fs.access(destination);
     throw new Error(`Refusing to overwrite ${destination}`);

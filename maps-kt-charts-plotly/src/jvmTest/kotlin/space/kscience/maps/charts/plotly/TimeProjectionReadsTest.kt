@@ -16,7 +16,15 @@ import kotlin.test.assertIs
 
 class TimeProjectionReadsTest {
     @Test
-    fun sharedTimeCoordinateIsReadOncePerSampleDuringOneConversion() {
+    fun sharedTimeCoordinateIsReadOncePerSampleDuringOneConversion() = verifyReads(xTime = true, yTime = false)
+
+    @Test
+    fun sharedTimeYCoordinateIsReadOncePerSampleDuringOneConversion() = verifyReads(xTime = false, yTime = true)
+
+    @Test
+    fun sharedTimeAxesAreReadOncePerSampleDuringOneConversion() = verifyReads(xTime = true, yTime = true)
+
+    private fun verifyReads(xTime: Boolean, yTime: Boolean) {
         val store = ChartDataStore()
         val key = store.addXy("signal", xyData(List(1000) { ChartPoint(it, it + 2) }))
         val original = store.snapshot.require(key)
@@ -34,23 +42,39 @@ class TimeProjectionReadsTest {
             mapOf(key to entry),
         ) as ChartDataSnapshot
         val spec = chart {
-            xAxis = ChartAxis(scale = ChartScale.Time())
+            xAxis = ChartAxis(scale = if (xTime) ChartScale.Time() else ChartScale.Linear)
+            yAxis = ChartAxis(scale = if (yTime) ChartScale.Time() else ChartScale.Linear)
             line("line", key)
             area("area", key, baseline = 1.0)
         }
         val plot = spec.toPlotly(context)
-        assertEquals(1000, assertIs<Scatter>(plot.data[0]).x.strings.count())
-        assertEquals(1002, assertIs<Scatter>(plot.data[1]).x.strings.count())
-        assertEquals(1000, counted.xReads)
+        val line = assertIs<Scatter>(plot.data[0])
+        val area = assertIs<Scatter>(plot.data[1])
+        if (xTime) {
+            assertEquals(1000, line.x.strings.count())
+            assertEquals(1002, area.x.strings.count())
+            assertEquals(1000, counted.xReads)
+        }
+        if (yTime) {
+            assertEquals(1000, line.y.strings.count())
+            assertEquals(1002, area.y.strings.count())
+            assertEquals(1000, counted.yReads)
+        }
         assertEquals(1000, original.data.size)
         assertEquals(0.0, original.data.xAt(0))
     }
 
     private class CountingData(private val source: XyData) : XyData by source {
         var xReads = 0
+        var yReads = 0
         override fun xAt(index: Int): Double {
             xReads++
             return source.xAt(index)
+        }
+
+        override fun yAt(index: Int): Double {
+            yReads++
+            return source.yAt(index)
         }
     }
 }

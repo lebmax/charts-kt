@@ -2,6 +2,8 @@ package space.kscience.maps.charts.plotly
 
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
+import space.kscience.dataforge.meta.Value
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -23,6 +25,32 @@ import kotlin.time.Instant
 import kotlinx.datetime.TimeZone
 
 class TimeProjectionTest {
+    @Test
+    fun serializedTimeCoordinatesMatchTheOriginalStringSetter() {
+        val points = listOf(ChartPoint(-1.8, -999.6), ChartPoint(1000.9, 2.3))
+        val store = ChartDataStore()
+        val key = store.addXy("time", xyData(points))
+        val plot = chart {
+            xAxis = ChartAxis(scale = ChartScale.Time())
+            yAxis = ChartAxis(scale = ChartScale.Time())
+            line("line", key)
+            area("area", key, baseline = 1.0)
+        }.toPlotly(store.snapshot)
+        for (traceIndex in 0..1) for (x in listOf(true, false)) {
+            val expected = points.map { isoTimestamp(if (x) it.x else it.y) }.toMutableList()
+            if (traceIndex == 1) {
+                expected += if (x) listOf(expected.last(), expected.first())
+                else List(2) { isoTimestamp(1.0) }
+            }
+            val original = Scatter().x.apply { strings = expected }
+            val actual = if (x) plot.data[traceIndex].x else plot.data[traceIndex].y
+            assertEquals(
+                Json.encodeToString(Value.serializer(), requireNotNull(original.value)),
+                Json.encodeToString(Value.serializer(), requireNotNull(actual.value)),
+            )
+        }
+    }
+
     @Test
     fun sharedTimeStringsStillHaveSeparatePublishedValueContainers() {
         val store = ChartDataStore()
@@ -58,7 +86,7 @@ class TimeProjectionTest {
         val controller = ChartController(spec, store)
         val binding = controller.bindPlotly(this)
         try {
-            for (zone in listOf(TimeZone.of("Europe/Berlin"), TimeZone.UTC)) {
+            for (zone in listOf(TimeZone.of("UTC+03:00"), TimeZone.UTC)) {
                 controller.replaceSpec(spec.copy(xAxis = ChartAxis(scale = ChartScale.Time(zone))))
                 runCurrent()
                 assertEquals(listOf("2024-12-31T23:59:59.999Z", "2025-01-01T00:00:00Z"), binding.plot.data[0].x.strings.toList())

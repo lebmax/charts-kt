@@ -65,4 +65,39 @@ class LineDecimationCacheTest {
         assertEquals(listOf(0, 1, 2), oldIndices)
         assertSame(oldIndices, cache.get(old, firstLayer, range, ChartScale.Linear, 1))
     }
+
+    @Test
+    fun cacheEntriesAreIsolatedByComposedSourceIdentity() {
+        val store = ChartDataStore()
+        val keyA = store.addXy("shared", xyData(List(1000) { ChartPoint(it, it % 17) }))
+        val companion = ChartDataStore()
+        val source1 = composeChartDataSources(store, companion)
+        val source2 = composeChartDataSources(store, companion)
+        val snapshot1 = source1.snapshot
+        val snapshot2 = source2.snapshot
+
+        assertNotSame(snapshot1.sourceIdentity, snapshot2.sourceIdentity)
+        val dataset1 = snapshot1.require(keyA)
+        val dataset2 = snapshot2.require(keyA)
+        assertSame(dataset1, dataset2)
+        assertEquals(dataset1.generation, dataset2.generation)
+        assertEquals(dataset1.revision, dataset2.revision)
+        assertSame(dataset1.data, dataset2.data)
+
+        val layer = LineChartLayer("line", keyA)
+        val spec = ChartSpec(listOf(layer))
+        val chart1 = resolveChart(spec, snapshot1).requireResolved()
+        val chart2 = resolveChart(spec, snapshot2).requireResolved()
+        val viewport = ChartRange(100.0, 600.0)
+        val scale = ChartScale.Linear
+        val pixelWidth = 10
+        val cache = LineDecimationCache()
+
+        val indices1 = cache.get(chart1, layer, viewport, scale, pixelWidth)
+        assertSame(indices1, cache.get(chart1, layer, viewport, scale, pixelWidth))
+        val indices2 = cache.get(chart2, layer, viewport, scale, pixelWidth)
+        assertNotSame(indices1, indices2)
+        assertEquals(indices1, indices2)
+        assertSame(indices1, cache.get(chart1, layer, viewport, scale, pixelWidth))
+    }
 }

@@ -3,7 +3,8 @@ param(
     [string]$Experiments = 'build/chart-experiments',
     [string]$BrowserCaptures = 'demo/charts/build/screenshots/hypotheses',
     [string]$ProductionBundle = 'demo/charts/build/dist/wasmJs/productionExecutable',
-    [string]$ProfileRecording = 'maps-kt-charts-plotly/build/reports/chart-benchmarks/chartBenchmarkRun1.jfr'
+    [string]$ProfileRecording = 'maps-kt-charts-plotly/build/reports/chart-benchmarks/chartBenchmarkRun1.jfr',
+    [string]$SelectedRevision
 )
 
 Set-StrictMode -Version Latest
@@ -14,7 +15,9 @@ if (Test-Path -LiteralPath $destination) { throw "Refusing to overwrite $destina
 [void][System.IO.Directory]::CreateDirectory($destination)
 $raw = Join-Path $destination 'raw'
 [void][System.IO.Directory]::CreateDirectory($raw)
-Get-ChildItem -LiteralPath $root -File | ForEach-Object {
+Get-ChildItem -LiteralPath $root -File | Where-Object {
+    $_.Extension -ne '.jfr' -and $_.Name -notmatch '-events\.json$'
+} | ForEach-Object {
     Copy-Item -LiteralPath $_.FullName -Destination $raw
 }
 Get-ChildItem -LiteralPath (Split-Path $root) -File | Where-Object {
@@ -88,7 +91,7 @@ $bundleFiles = @(Get-ChildItem -LiteralPath $bundle -Recurse -File | Sort-Object
 [ordered]@{
     capturedUtc=[DateTime]::UtcNow.ToString('o')
     sourceRevision=(git rev-parse HEAD)
-    selectedRuntimeRevision='88f96d3'
+    selectedRuntimeRevision=if ($SelectedRevision) { $SelectedRevision } else { '88f96d3' }
     os=Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber
     cpu=Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors
     powerScheme=(powercfg /getactivescheme)

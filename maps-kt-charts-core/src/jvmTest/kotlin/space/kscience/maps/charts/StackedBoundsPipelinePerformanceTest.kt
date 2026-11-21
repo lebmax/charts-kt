@@ -2,9 +2,45 @@ package space.kscience.maps.charts
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertSame
 import space.kscience.maps.charts.benchmarks.ChartBenchmark
 
 class StackedBoundsPipelinePerformanceTest {
+    @Test
+    fun unsortedFallbackControl() {
+        if (!ChartBenchmark.enabled) return
+        for (size in listOf(600, 100_000)) {
+            val a = ChartDataStore()
+            val b = ChartDataStore()
+            fun points(offset: Int) = List(size) { index ->
+                val x = when (index) {
+                    size / 2 -> index + 1
+                    size / 2 + 1 -> index - 1
+                    else -> index
+                }
+                ChartPoint(x, offset + index % 17)
+            }
+            val keyA = a.addXy("a", xyData(points(1)))
+            val keyB = b.addXy("b", xyData(points(2)))
+            val oldA = a.snapshot
+            val oldB = b.snapshot
+            val snapshot = composeChartDataSources(a, b).snapshot
+            val spec = ChartSpec(
+                listOf(BarChartLayer("a", keyA, width = 0.8), BarChartLayer("b", keyB, width = 0.8)),
+                barMode = BarMode.Stack,
+            )
+            val expected = resolveChart(spec, snapshot).requireResolved().dataBounds
+            ChartBenchmark.measure("bounds.stackedBounds.fallback.unsorted.layers2.n$size.control") {
+                ChartBenchmark.consume(resolveChart(spec, snapshot).requireResolved().dataBounds)
+            }
+            assertEquals(expected, resolveChart(spec, snapshot).requireResolved().dataBounds)
+            assertSame(oldA, a.snapshot)
+            assertSame(oldB, b.snapshot)
+            assertSame(oldA.require(keyA).data, snapshot.require(keyA).data)
+            assertSame(oldB.require(keyB).data, snapshot.require(keyB).data)
+        }
+    }
+
     @Test
     fun freshResolveStackVsOverlayScenarios() {
         if (!ChartBenchmark.enabled) return

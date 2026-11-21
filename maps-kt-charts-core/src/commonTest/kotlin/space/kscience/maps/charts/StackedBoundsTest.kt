@@ -192,6 +192,36 @@ class StackedBoundsTest {
     }
 
     @Test
+    fun signedZeroYAndBaselinesMatchAcrossDuplicateSamplesAndLayerPermutations() {
+        val positiveBaseline = StackedBoundsInput(
+            points = listOf(ChartPoint(0.0, -0.0), ChartPoint(0.0, 0.0), ChartPoint(1.0, -0.0)),
+            baseline = 0.0,
+        )
+        val positiveBaselineReversedDuplicates = positiveBaseline.copy(
+            points = listOf(ChartPoint(0.0, 0.0), ChartPoint(0.0, -0.0), ChartPoint(1.0, -0.0)),
+        )
+        val negativeBaseline = StackedBoundsInput(
+            points = listOf(ChartPoint(0.0, 0.0), ChartPoint(0.0, -0.0), ChartPoint(1.0, 0.0)),
+            baseline = -0.0,
+        )
+        val negativeBaselineReversedDuplicates = negativeBaseline.copy(
+            points = listOf(ChartPoint(0.0, -0.0), ChartPoint(0.0, 0.0), ChartPoint(1.0, 0.0)),
+        )
+        val permutations = listOf(
+            listOf(positiveBaseline, negativeBaseline),
+            listOf(negativeBaseline, positiveBaseline),
+            listOf(positiveBaselineReversedDuplicates, negativeBaseline),
+            listOf(negativeBaselineReversedDuplicates, positiveBaseline),
+        )
+
+        for (inputs in permutations) {
+            val resolved = resolveBars(inputs)
+            assertTrue(resolved.spec.layers.filterIsInstance<BarChartLayer>().all { resolved.xy(it).sortedByX })
+            assertMatchesMapOracle(resolved)
+        }
+    }
+
+    @Test
     fun rollingSnapshotsFromIndependentSourcesKeepOldBoundsAndRecomputeCurrentBounds() {
         val firstStore = ChartDataStore()
         val secondStore = ChartDataStore()

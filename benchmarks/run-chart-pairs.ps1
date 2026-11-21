@@ -12,6 +12,9 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot
+. (Join-Path $PSScriptRoot 'chart-experiment-lease.ps1')
+$experimentLease = Enter-ChartExperiment
+try {
 if (-not $Harness) { $Harness = $Candidate }
 $definition = [ordered]@{
     baseline = (Resolve-Path -LiteralPath $Baseline).Path
@@ -57,3 +60,4 @@ $metadata['exitCode'] = $code
 $metadata | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath "$output.metadata.json" -Encoding utf8
 Get-Content -LiteralPath $output -Tail 16
 if ($code -ne 0) { throw "Paired run failed ($code): $output" }
+} finally { $experimentLease.Dispose() }

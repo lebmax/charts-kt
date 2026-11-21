@@ -49,6 +49,14 @@ const scenarios = markers.map(({values: marker}) => {
     }, value => value.weight).slice(0, 20),
     executionSamples: executions.length,
     executionTopFrames: aggregate(executions, site, () => 1).slice(0, 20),
+    executionFirstChartOrDateFrame: aggregate(executions, value => {
+      const method = value.stackTrace?.frames?.map(frame => frame.method).find(method =>
+        /^(space\/kscience\/maps\/charts|java\/time|kotlin\/time)/.test(method.type.name));
+      return method ? `${method.type.name}.${method.name}` : '<outside captured chart/date frames>';
+    }, () => 1).slice(0, 20),
+    executionMetadataAncestors: executions.filter(value => value.stackTrace?.frames?.some(({method}) =>
+      /^(space\/kscience\/dataforge\/meta|space\/kscience\/plotly\/models\/TraceValues)/.test(method.type.name))).length,
+    executionTruncatedStacks: executions.filter(value => value.stackTrace?.truncated).length,
   };
 });
 
