@@ -8,7 +8,13 @@ kscience {
     js()
     wasmJs()
 
+    useCoroutines()
+
     commonMain {
         api(spclibs.kotlinx.datetime)
+    }
+
+    commonTest {
+        implementation(spclibs.kotlinx.coroutines.test)
     }
 }
