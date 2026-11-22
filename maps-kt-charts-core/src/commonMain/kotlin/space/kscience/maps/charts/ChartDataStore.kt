@@ -88,11 +88,15 @@ public class ChartDataTransaction internal constructor(private val sourceIdentit
 
     public fun <T : ChartData> replace(key: DatasetKey<T>, data: T) {
         checkKey(key)
-        require(key.kind == data.kind()) { "Dataset kind does not match key '${key.name}'" }
-        val owned = when (data) {
-            is XyData -> ownedCopy(data)
-            is GridData -> ownedCopy(data)
-            else -> error("Unsupported chart data")
+        val owned = when (key.kind) {
+            DatasetKind.XY -> {
+                require(data is XyData) { "Dataset '${key.name}' requires XY data" }
+                ownedCopy(data)
+            }
+            DatasetKind.GRID -> {
+                require(data is GridData) { "Dataset '${key.name}' requires grid data" }
+                ownedCopy(data)
+            }
         }
         operations += DataOperation.Replace(key, owned)
     }
@@ -112,12 +116,6 @@ internal sealed interface DataOperation {
     class Append(val key: DatasetKey<XyData>, val points: List<ChartPoint>, val maxPoints: Int?) : DataOperation
     class Replace(val key: DatasetKey<*>, val data: ChartData) : DataOperation
     class Remove(val key: DatasetKey<*>) : DataOperation
-}
-
-private fun ChartData.kind(): DatasetKind = when (this) {
-    is XyData -> DatasetKind.XY
-    is GridData -> DatasetKind.GRID
-    else -> error("Unsupported chart data")
 }
 
 @Suppress("UNCHECKED_CAST")

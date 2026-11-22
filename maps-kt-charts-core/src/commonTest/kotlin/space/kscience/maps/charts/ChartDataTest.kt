@@ -169,6 +169,86 @@ class ChartDataTest {
     }
 
     @Test
+    fun gridDataIndexMethodsCheckBounds() {
+        val data = gridData(
+            x = listOf(0.0, 1.0),
+            y = listOf(2.0, 3.0),
+            z = listOf(listOf(4.0, 5.0), listOf(6.0, 7.0)),
+        )
+
+        assertFailsWith<IndexOutOfBoundsException> { data.xAt(-1) }
+        assertFailsWith<IndexOutOfBoundsException> { data.xAt(data.width) }
+        assertFailsWith<IndexOutOfBoundsException> { data.yAt(-1) }
+        assertFailsWith<IndexOutOfBoundsException> { data.yAt(data.height) }
+        assertFailsWith<IndexOutOfBoundsException> { data.valueAt(-1, 0) }
+        assertFailsWith<IndexOutOfBoundsException> { data.valueAt(data.height, 0) }
+        assertFailsWith<IndexOutOfBoundsException> { data.valueAt(0, -1) }
+        assertFailsWith<IndexOutOfBoundsException> { data.valueAt(0, data.width) }
+        assertFailsWith<IndexOutOfBoundsException> { data.z[-1] }
+        assertFailsWith<IndexOutOfBoundsException> { data.z[data.height] }
+        assertFailsWith<IndexOutOfBoundsException> { data.z[0][-1] }
+        assertFailsWith<IndexOutOfBoundsException> { data.z[0][data.width] }
+    }
+
+    @Test
+    fun chartDataStoreFreezesExternalGridDataOnAddAndReplace() {
+        val store = ChartDataStore()
+        val x = mutableListOf(0.0, 1.0)
+        val y = mutableListOf(2.0, 3.0)
+        val firstRow = mutableListOf<Double?>(1.0, null)
+        val secondRow = mutableListOf<Double?>(3.0, 4.0)
+        val z = mutableListOf<List<Double?>>(firstRow, secondRow)
+        val external = ExternalGridData(x, y, z)
+        val key = store.addGrid("grid", external)
+        val addedSnapshot = store.snapshot
+        val added = addedSnapshot.require(key).data
+
+        val replacementX = mutableListOf(10.0, 20.0)
+        val replacementY = mutableListOf(30.0, 40.0)
+        val replacementFirstRow = mutableListOf<Double?>(5.0, null)
+        val replacementSecondRow = mutableListOf<Double?>(7.0, 8.0)
+        val replacementZ = mutableListOf<List<Double?>>(replacementFirstRow, replacementSecondRow)
+        val externalReplacement = ExternalGridData(replacementX, replacementY, replacementZ)
+        store.replace(key, externalReplacement)
+        val replacedSnapshot = store.snapshot
+        val replaced = replacedSnapshot.require(key).data
+
+        x[0] = 100.0
+        y[0] = 200.0
+        firstRow[0] = 99.0
+        z[0] = listOf(8.0, 9.0)
+        z.clear()
+        replacementX[0] = 100.0
+        replacementY[0] = 200.0
+        replacementFirstRow[0] = 99.0
+        replacementZ[0] = listOf(8.0, 9.0)
+        replacementZ.clear()
+
+        assertEquals(listOf(0.0, 1.0), added.x)
+        assertEquals(listOf(2.0, 3.0), added.y)
+        assertEquals(listOf(listOf(1.0, null), listOf(3.0, 4.0)), added.z)
+        assertEquals(ChartRange(1.0, 4.0), added.valueRange)
+        assertNull(external.valueRange)
+
+        assertEquals(listOf(10.0, 20.0), replaced.x)
+        assertEquals(listOf(30.0, 40.0), replaced.y)
+        assertEquals(listOf(listOf(5.0, null), listOf(7.0, 8.0)), replaced.z)
+        assertEquals(ChartRange(5.0, 8.0), replaced.valueRange)
+        assertNull(externalReplacement.valueRange)
+        assertSame(added, addedSnapshot.require(key).data)
+        assertSame(replaced, replacedSnapshot.require(key).data)
+
+        val beforeInvalidReplacement = store.snapshot
+        val invalidReplacement = ExternalGridData(
+            mutableListOf(0.0, Double.NaN),
+            mutableListOf(0.0),
+            mutableListOf<List<Double?>>(listOf(1.0, 2.0)),
+        )
+        assertFailsWith<IllegalArgumentException> { store.replace(key, invalidReplacement) }
+        assertSame(beforeInvalidReplacement, store.snapshot)
+    }
+
+    @Test
     fun storeAppendRetainsIdsAndDoesNotReuseDroppedHighIds() {
         val store = ChartDataStore()
         val key = store.addXy("signal", xyData(listOf(ChartPoint(0, 0), ChartPoint(1, 1))))
@@ -225,6 +305,21 @@ class ChartDataTest {
         override fun yAt(index: Int): Double = yValues[index]
         override fun sampleIdAt(index: Int): Long = ids[index]
         override fun indexOfSample(id: Long): Int = ids.indexOf(id)
+    }
+
+    private class ExternalGridData(
+        private val xValues: MutableList<Double>,
+        private val yValues: MutableList<Double>,
+        private val zValues: MutableList<List<Double?>>,
+    ) : GridData {
+        override val x: List<Double> get() = xValues
+        override val y: List<Double> get() = yValues
+        override val z: List<List<Double?>> get() = zValues
+
+        override val valueRange: ChartRange?
+            get() = zValues.flatten().filterNotNull().let { values ->
+                if (values.isEmpty()) null else ChartRange(values.min(), values.max())
+            }
     }
 
     @Suppress("UNCHECKED_CAST")

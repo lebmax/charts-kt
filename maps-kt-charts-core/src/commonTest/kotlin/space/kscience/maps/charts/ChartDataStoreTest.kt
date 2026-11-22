@@ -147,6 +147,42 @@ class ChartDataStoreTest {
     }
 
     @Test
+    fun replacementsUseTheKeysDataViewForMultiViewInputs() {
+        val store = ChartDataStore()
+        val first = MultiViewData(1.0)
+        val xyKey = store.addXy("xy", first)
+        val gridKey = store.addGrid("grid", first)
+        val original = store.snapshot
+
+        assertTrue(store.update {
+            replace(xyKey, MultiViewData(2.0))
+            replace(gridKey, MultiViewData(2.0))
+        })
+
+        assertEquals(listOf(ChartPoint(0, 0)), store.snapshot.require(xyKey).data.points)
+        assertEquals(2.0, store.snapshot.require(gridKey).data.valueAt(0, 0))
+        assertEquals(1.0, original.require(gridKey).data.valueAt(0, 0))
+        assertEquals(store.snapshot.revision, store.snapshot.require(xyKey).generation)
+        assertEquals(store.snapshot.revision, store.snapshot.require(gridKey).generation)
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    @Test
+    fun erasedKeysCannotChangeDatasetKind() {
+        val store = ChartDataStore()
+        val xy = xyData(listOf(ChartPoint(0, 0)))
+        val grid = gridData(listOf(0.0), listOf(0.0), listOf(listOf(1.0)))
+        val xyKey = store.addXy("xy", xy) as DatasetKey<ChartData>
+        val gridKey = store.addGrid("grid", grid) as DatasetKey<ChartData>
+        val original = store.snapshot
+
+        assertFailsWith<IllegalArgumentException> { store.replace(xyKey, grid) }
+        assertSame(original, store.snapshot)
+        assertFailsWith<IllegalArgumentException> { store.replace(gridKey, xy) }
+        assertSame(original, store.snapshot)
+    }
+
+    @Test
     fun transactionPublishesBothDatasetsAtOneRevision() {
         val store = ChartDataStore()
         val first = store.addXy("first", xyData(emptyList()))
@@ -297,5 +333,13 @@ class ChartDataStoreTest {
         assertSame(initial, received[0])
         assertSame(store.snapshot, received[1])
         assertEquals(2, received[1].require(key).data.size)
+    }
+
+    @Suppress("PARAMETER_NAME_CHANGED_ON_OVERRIDE")
+    private class MultiViewData(value: Double) :
+        XyData by xyData(listOf(ChartPoint(0, 0))),
+        GridData by gridData(listOf(0.0), listOf(0.0), listOf(listOf(value))) {
+        override fun xAt(index: Int): Double = 0.0
+        override fun yAt(index: Int): Double = 0.0
     }
 }
