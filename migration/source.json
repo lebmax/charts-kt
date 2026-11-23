@@ -1,0 +1,24 @@
+{
+  "sourceRepository": "C:/Users/Axiom/OpenideProjects/maps-kt",
+  "destinationRepository": "C:/Users/Axiom/OpenideProjects/charts-kt",
+  "sourceCheckout": "feature/upstream-charts-data",
+  "sourceHead": "7fbcdf5fe2f3fe2123aa272eaa315a02201b976e",
+  "fullBaseline": "5fa9c7b37f47b9db99700c73a77201b13377cba6",
+  "selectedBranches": {
+    "feature/multiplatform-charts": "c3c5f11b524bb156ca94c2a9ea7aecdeba1ab615",
+    "feature/chart-pipeline-optimization": "538fd27c5f815544eaed0473daf3c751d8ce6440",
+    "feature/independent-chart-composition": "5fa9c7b37f47b9db99700c73a77201b13377cba6"
+  },
+  "reviewedChartFixes": {
+    "originalTip": "adae040bb7c9a2efd5906e336147303388bc244f",
+    "extractedRef": "feature/reviewed-chart-data",
+    "integratedIntoMigration": false,
+    "reason": "Retain reviewed fixes separately from the behavior-neutral extraction"
+  },
+  "excludedResourceZipFix": "7fbcdf5fe2f3fe2123aa272eaa315a02201b976e",
+  "historyFilter": "whitelisted paths, excluding Markdown; original messages and metadata retained",
+  "originalHistoryArchive": "maps-kt-all.bundle",
+  "originalHistoryArchiveSha256": "91BC453E9A4C59FAD2F84C1DBB0708E53A477FC3D57F7D7781BBE8CEAB15FA49",
+  "filterRepoVersion": "2.47.0",
+  "pushAllowed": false
+}

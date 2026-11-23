@@ -5,3 +5,6 @@ build/
 /*.iml
 
 mapCache/
+
+gradle/js/yarn.lock
+gradle/wasm/yarn.lock

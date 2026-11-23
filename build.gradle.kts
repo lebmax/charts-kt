@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinJsTargetDsl
 import space.kscience.gradle.useApache2Licence
 import space.kscience.gradle.useSPCTeam
 
@@ -7,18 +9,25 @@ plugins {
 
 allprojects {
     group = "space.kscience"
-    version = "0.4.0-dev-8"
+    version = "0.4.0-dev-8-standalone"
+
+    plugins.withId("org.jetbrains.kotlin.multiplatform") {
+        val moduleName = "maps-kt${project.path.replace(':', '-')}"
+        extensions.configure<KotlinMultiplatformExtension> {
+            targets.withType<KotlinJsTargetDsl>().configureEach {
+                // Keep JS/Wasm entry point names stable after changing the root project name.
+                outputModuleName.set(moduleName)
+            }
+        }
+    }
 }
 
 ksciencePublish {
-    pom("https://github.com/SciProgCentre/controls-kt") {
+    // Preserve source provenance until a standalone remote is configured.
+    pom("https://github.com/SciProgCentre/maps-kt") {
         useApache2Licence()
         useSPCTeam()
     }
-    repository("spc","https://maven.sciprog.center/kscience")
-    central()
 }
-
-readme.readmeTemplate = file("docs/templates/README-TEMPLATE.md")
 
 
