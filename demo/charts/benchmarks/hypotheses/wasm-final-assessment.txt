@@ -1,0 +1,14 @@
+# Invalid Initial Wasm Diagnostic
+
+`wasm-final.json` retains the initial run unchanged. In both small-window,
+batch-100 cases the final plots were blank on visual inspection. `FollowLatest`
+follows the 5% padded composite X bounds, including stationary source B, so
+the padding eventually exceeds the original 180-sample window. The old pixel
+oracle also accepted dark axis pixels as series pixels.
+
+These records are not used to qualify rendering. The corrected fixture uses
+a 600-sample small window, exceeding the padding throughout 100 updates.
+The pixel oracle requires data-colored pixels in every plot and distinguishes
+the navy line from the axis. The repeated run is `wasm-validated.json`.
+The library's existing FollowLatest behavior is unchanged and needs a separate
+correctness fix; this diagnostic workaround is not that fix.

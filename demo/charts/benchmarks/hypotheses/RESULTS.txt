@@ -1,0 +1,539 @@
+# Chart Pipeline Experiments
+
+Protocol: [approved plan](../../../../docs/plans/2026-11-21-1156-chart-hypotheses-validation-plan.md).
+Branch: `feature/chart-pipeline-experiments`. Experiments are local; no publication or merge is implied.
+
+## Final Decision
+
+The experiment is complete, but **the combined production acceptance gate is
+not cleared**. Keep the selected variants on this experimental branch, not as
+a recommendation to merge. All ratios below are candidate/baseline; lower is
+better. Repeated directions are evidence for these workloads, not statistical
+confidence intervals or universal speed guarantees.
+
+| Hypothesis | Selected change | Local result and full-pipeline qualification |
+| --- | --- | --- |
+| H1 | Immutable block cursor | Block iteration p95 0.57-0.76; array parity fails (1.67). Removing H1 from the final Plotly pipeline does not establish a contribution (1.03). |
+| H2a | Numeric XY materialized together | Area conversion p95 0.63; final numeric live Plotly ablation 0.71. Keep. |
+| H2b | None | Temporary time-array savings repeat, but controls fail; reverted. |
+| H3 | Ordered index emission only (H3b) | Local decimation bytes 0.21; final renderer ablation p95/bytes 0.91/0.91, below confirmation thresholds. Extrema arrays and guard extraction deferred. |
+| H4 | Viewport-aware bar culling | Final renderer ablation p95/bytes 0.13/0.11, 5/5 directions. Keep with offscreen-query fallback. |
+| H5 | Lazy immutable full-block gap summary | Implicit-bar pipeline p95 0.56, 5/5. Eager variant reverted; append-only latency parity remains uncertain. |
+| H6 | Compact occupied import tail | Import-16 bytes 0.40 in both waves; large imports and append latency not established. No hybrid backend. |
+
+The final source runtime is `88f96d3`; later changes affect fixtures, diagnostics,
+tooling, documentation and one trailing blank line only. Public APIs, source
+identities, bindings and immutable old snapshots are preserved by the tests.
+The sections below retain the experiment sequence, including failed controls
+and invalid instrumentation, rather than presenting every prototype as adopted.
+
+## Reproducibility
+
+`benchmarks/run-chart-pairs.ps1` runs five alternating baseline/candidate JVM pairs
+against frozen runtime snapshots. Both variants use the same frozen test classes.
+`export-chart-pairs.ps1` preserves pair identity; `compare-chart-benchmarks.ps1`
+reports medians of process p95 values, NOT a pooled p95 or a production SLA.
+The measurement duration is at least 1 s per scenario, with the existing adaptive
+200 ms warm-up windows. Allocation counters cover the measuring JVM thread, not native Skia/GPU memory.
+
+Environment: Windows 11, Intel Core Ultra 7 255H, 16 logical processors,
+BellSoft JDK 17.0.18, 1073741824 B heap; Gradle 9.2.0, Kotlin 2.2.20,
+Compose 1.8.2 and Plotly 0.5.0. Balanced power mode was observed, not fixed
+throughout; background frequency/load was not controlled. B/B noise and broad
+fork ranges limit timing precision. No allocation-site/JIT profile establishes
+the cause of the short-control regressions. Object allocation counts and
+Wasm/native allocated bytes are unknown; B/op is not an object count.
+
+Original baselines: arrays `5fa9c7b`, blocks `f3e933f` (512 slots).
+Snapshot label `H1-candidate` denotes production commit `ae5048f`.
+The working baseline advances only after an accepted intervention.
+
+Raw process records are in `*-baseline.csv` and `*-candidate.csv`; pair order in
+`*-order.json`; aggregate/range and per-pair ratios in `*-comparison.json`.
+The initial `noise.log` attempt failed before timing because Windows CMD parsed
+the regex pipe. It is not a benchmark observation. The runner now launches the
+Gradle wrapper via Java, passing arguments without CMD interpretation.
+
+## H1: Block Cursor
+
+Correctness: immutable forward/backward traversal, seeks, boundary/empty cases,
+and old snapshots pass JVM common tests. Indexed access is unchanged.
+
+| Measurement | Initial five pairs | Additional five pairs |
+| --- | ---: | ---: |
+| Iterator 100000, candidate/baseline p95 | 0.76 | 0.57 |
+| Iterator faster pairs | 5/5 | 5/5 |
+| Iterator B/traversal | 48 -> 24 | 48 -> 24 |
+| Indexed negative control p95 ratio | 1.10 | 1.00 |
+
+The B/B noise experiment had broad per-pair p95 ranges (roughly 0.74-1.41 for
+large traversals). The indexed slowdown did not reproduce. The allocation
+improvement is fixed per traversal rather than per point. Local benefit versus
+the original block implementation is confirmed; timing precision is limited.
+
+Array qualification: candidate/array iterator p95 = **1.67**, candidate faster
+in 0/5 pairs. The <=1.10 array-parity target is **not met**. Keep the cursor as
+a bounded local improvement, not as proof that block reads match flat arrays.
+The final full-pipeline H1 ablation below does not confirm an additional benefit.
+
+## Execution Ledger
+
+- Protocol and frozen-runtime infrastructure committed separately.
+- H1 committed as `ae5048f`; all core JVM tests pass.
+- Plotly characterization: `TraceValues.doubles` in the installed 0.5.0 JVM
+  bytecode calls `Arrays.copyOf` on each get. Tests use sentinel values for
+  unchanged coordinates, not getter-array identity. Timing excludes validation.
+- Initial H4 characterization: baseline fails only `cullsFarOffscreenBars`;
+  three compatibility tests pass. Corrected culling was subsequently selected.
+- Complete-pipeline fixture follows the rolling viewport. Its JVM metric covers
+  path/geometry preparation, not actual draw callback or GPU completion.
+- H1-H6 measurements, retention, target builds and browser diagnostics are
+  recorded below; unresolved performance controls remain explicit limitations.
+
+## H2a: Numeric XY In One Pass
+
+H1 versus `H2a-candidate` (production `ee23bb7`): six scenarios, five pairs,
+60 process records. The validation fixtures are identical within every pair.
+
+| Scenario | p95 ratio | Faster pairs | Allocation ratio |
+| --- | ---: | ---: | ---: |
+| Static area, nonzero baseline, 100000 | 0.63 | 5/5 | 1.00 |
+| Static bar, 100000 | 0.90 | 5/5 | 1.00 |
+| Static line, 100000 | 0.93 | 4/5 | 1.00 |
+| Rolling live line, 100000 | 0.81 | 3/5 | 1.00 |
+| One-axis control | 0.98 | 4/5 | 1.00 |
+| Style-only control | 0.97 | 3/5 | 1.00 |
+
+Keep: locally useful for nonzero-baseline area; no reproducible control regression.
+Line and rolling-pipeline effects do not meet the confirmation criteria in this
+wave. Do not generalize the area result to every layer or to end-to-end rendering.
+
+## H2b: Time Coordinates Without DoubleArray
+
+`H2a-candidate` versus `H2b-candidate` (production `7c10712`), five pairs:
+numeric temporary storage savings are **800092 B/op** at N=100000 and
+**4831 B/op** at N=600. Alternating one-axis conversions save **399973 B/op**
+(every second operation converts the time axis). These match the 8*N byte model;
+ISO values and nonzero-baseline area closure pass correctness tests.
+Latency is not confirmed: only 2/5 large-time pairs improve. Style-only p95
+ratio 1.57 triggered the pre-authorized additional five pairs below.
+No slow observation was excluded.
+
+The additional five pairs give style-only p95 ratio **1.09** (candidate slower
+in 4/5), time-100000 ratio **1.08** (faster in 2/5), and one-axis ratio **1.10**.
+The 8*N allocation saving repeats, but latency/control acceptance is not met
+within the two-wave limit. **Defer H2b; its production change is reverted.**
+This is a conservative protocol decision, not proof that time conversion causes
+style-only slowdowns. ISO/closure characterization tests are retained.
+
+## H5: Initial Attribution
+
+Two diagnostic JVMs, not a confirmation study. Fresh rolling append+resolve:
+
+| N=100000 | Mean per process | B/op |
+| --- | ---: | ---: |
+| Line | 3.4-4.1 us | 5260-5292 |
+| Explicit-width bar | 3.6-4.1 us | 5468-5524 |
+| Implicit-width bar | 171-245 us | 5517-5605 |
+| Two-layer stacked bars | 14.4-17.1 ms | 15925386-15926202 |
+
+Already-cached effective bounds are a different, short operation (p95 100 ns).
+The sorted implicit-width scan is worth testing with block gap summaries.
+Stacked bounds remain a separate expensive stage; no cache with an incomplete
+key will be added in this wave. Relative pipeline attribution is workload-specific.
+
+## H3: Decimation Variants
+
+H3a (`e8427ea`) versus H1, five pairs: full-view uncached p95 ratios 0.58
+(390 px) and 0.65 (1440 px); ten-percent viewport 0.65; revision misses 0.65.
+Each improves in 5/5 pairs. Additional extrema arrays increase allocation by
+approximately 7%; pan-miss latency is inconclusive (3/5).
+
+Short controls are recorded as p95 of **32-call batches**, not individual calls.
+Cached lookup p95 changes 700 -> 800 ns/batch; unsorted fallback 1300 -> 1400
+ns/batch. Individual paired ratios vary in both directions. These initial
+controls are not precise per-call regression estimates; the subsequent
+long-batch qualification below determines selection.
+
+H3b-alone: full-view p95 ratios 0.87/0.81 (390/1440 px), allocation ratios
+0.21/0.22; sorted targets improve in at least 4/5 pairs. H3a+H3b (`705aa49`)
+versus H3a: sorted target p95 ratios 0.52-0.88 (5/5 directions), allocations
+0.26-0.27. The source-index oracle passes on all three variants.
+
+Additional joint qualification against H1 uses 1024-call controls on both sides.
+Full-view p95 ratio is 0.60 and allocation ratio 0.28 (5/5 directions).
+Cached control: 20800 -> 21400 ns/batch (1.03); unsorted cold fallback:
+46200 -> 51300 ns/batch (1.11, slower in 4/5). Allocations are identical.
+Thus **the combination is not yet accepted under the control rule**.
+
+One bounded follow-up candidate H3c will isolate the early size/sorted guard in
+the public entry point from the large sorted implementation. Hypothesis: smaller
+entry code may avoid the fallback penalty; the cause is not established
+(subjective P ~= 0.6). It must preserve the oracle and pass the same long-batch
+controls; otherwise defer H3 rather than accepting the sorted-only win.
+
+H3c versus H3ab: unsorted fallback improves (0.85, 5/5), but cached-control
+p95 ratio is 1.17 (slower in 4/5), with sorted p95 1.05 (2/5 faster).
+Do not keep this guard candidate. A final long-batch qualification of **H3b
+alone**, without extrema arrays or the guard extraction, will select that
+smaller alternative only if both controls clear; otherwise defer H3 entirely.
+
+Final H3b-alone qualification versus H1: sorted p95 ratio 0.93 (5/5),
+allocation ratio **0.21** (5/5); cached/unsorted long-batch controls **0.99/1.01**
+with unchanged bytes. **Keep H3b only.** Extrema arrays (H3a), their combination
+and the guard extraction are not included in the selected source. The measured
+allocation gain repeats; do not claim the combined variant's larger CPU gain
+for this smaller selected implementation.
+
+## H6: Import And Small Windows
+
+Five paired JVMs comparing original arrays with H1 blocks:
+
+| Import N | Block/array p95 | Allocation ratio | Faster pairs |
+| --- | ---: | ---: | ---: |
+| 0 | 0.67 | 1.07 | 1/5 |
+| 16 | 2.67 | 3.28 | 0/5 |
+| 600 | 1.59 | 1.78 | 0/5 |
+| 4096 | 1.48 | 1.52 | 1/5 |
+| 100000 | 0.81 | 1.53 | 3/5 |
+
+Empty-import latency is near clock resolution and is not treated as a gain.
+Small-input import costs reproduce; large-input speed is inconclusive. Before
+introducing a hybrid backend, test a narrower candidate: size only the initial
+partial block arrays to their occupied slots, retaining logical block size 512
+and unchanged immutable append behavior. No production threshold is chosen.
+
+## H4: Viewport Bar Geometry
+
+The first culling candidate had a correctness defect at Float-rounded hit
+boundaries. The supplied extreme-coordinate fixture reproduces a missed hit;
+`6fd32cc` adds a conservative screen-rounding margin and passes the full JVM
+renderer suite. An attempted ordinary-width fixture failed its own oracle
+precondition and was corrected before qualification. No timing records from
+the known-bad candidate were used.
+
+Validated H4 versus H3ab, five pairs:
+
+| Scenario | p95 ratio | Allocation ratio | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Sorted overlay, 1% viewport | 0.01 | 0.01 | 5/5 |
+| Sorted group, 10% viewport | 0.02 | 0.10 | 5/5 |
+| Sorted stack, 10% viewport | 0.03 | 0.10 | 5/5 |
+| Unsorted overlay, 10% viewport | 0.21 | 0.11 | 5/5 |
+| Cached hit, 1% viewport | 0.01 | 0.56 | 5/5 |
+| Full viewport control | 1.04 | 1.00 | 1/5 |
+| Log-X fallback control | 1.00 | 1.00 | 3/5 |
+
+Keep: local benefit confirmed; controls stay within the predeclared 5% bound.
+Full geometry remains lazy for offscreen selection/lookup. Log/degenerate
+transforms fall back to full preparation. Mixed-width stacks, duplicate X,
+sample identity and original offscreen interactions pass the independent oracle.
+This measures JVM preparation/hit queries, not GPU rendering or stacked-bounds
+resolution. Compact geometry buffers are deferred: culling already removes
+90-99% of preparation allocations in the intended narrow-view scenarios.
+
+## H5: Eager Gap Summary Decision
+
+Five pairs confirm implicit-width append+resolve p95 ratios 0.02 (100000) and
+0.75 (600), with improvements in 5/5 pairs. However fresh append-only metadata
+control rises **3500 -> 4200 ns p95** (1.20; slower in 5/5), allocations
+4861 -> 4885 B/update. **Do not adopt the eager gap summary.**
+
+A bounded lazy-block-gap candidate will compute gaps only when width is first
+requested. It reuses cached gaps on immutable full blocks and rescans partial
+heads, preserving evicted-minimum behavior. Existing OwnedXyData width caching
+will cache the aggregate; no new storage-level lazy is needed. The hypothesis
+is that this retains the width benefit without adding a per-point/per-block
+gap calculation to append-only workloads. It needs its own paired controls
+and retention check; no improvement is assumed in advance.
+
+The eager gap also improves the complete implicit-bar preparation pipeline
+(p95 ratio 0.60, 5/5); the explicit-width pipeline control is 1.01. This does
+not override the failed append-only control.
+
+## H6: Compact Initial Tail
+
+H5 versus compact tail (`c0a2ea8`), two blocks of five pairs. Import-16
+allocation ratio is **0.40** in both waves; p95 ratios **0.71/0.50** (4/5 and
+5/5 directions). Import-600 allocation ratios are 0.84/0.83; timing is
+inconclusive (0.92/1.05). Large-import allocations are almost unchanged.
+Large-import p95 ratios 1.13/0.96 and full-block-4096 control 0.96/1.12 reverse
+between waves. No consistent latency penalty is established, but timing
+parity is not proven. The rolling-600 control is 0.85/1.04 with ~1.00 bytes.
+Keep only the bounded small-import allocation result; do not claim a general
+import/streaming speedup or choose a hybrid-backend threshold from these data.
+
+## H5: Lazy Gap Qualification
+
+First five pairs: implicit-width p95 ratios 0.03 (100000) / 0.73 (600),
+append-only control 1.21. Additional five pairs: large implicit-width **0.01**
+(5/5), append-only **1.03**, bytes approximately **1.01** in both waves.
+The large control slowdown does not reproduce; append latency parity remains
+uncertain, rather than proven free. Keep the lazy variant for the repeatable
+large-width benefit, with this limitation explicitly retained.
+
+Complete implicit-bar preparation p95 ratio **0.56** (5/5); explicit-width
+control approximately 1.05. Live Plotly bar p95 ratio **0.94** (5/5), below the
+10% timing threshold, so its full-pipeline speedup is not confirmed.
+
+The selected code scans gaps only when width is requested, reuses immutable
+full-block caches and rescans partial heads. No dataset/source identity or
+public API changes. Concurrent shared-snapshot width reads pass JVM tests.
+
+## Retention And Lifecycle
+
+Five paired GC diagnostics against original blocks: 40 heap records and 40
+successful obsolete-payload release checks, including current-only / 64 old
+snapshots with width caches cold and primed. Median delta ratios remain about
+1.00-1.01; see `retention-lazy-summary.json`. These are used-heap diagnostics,
+not exact retained graphs, native allocations or Wasm memory measurements.
+
+The first lifecycle fixture retained the last three objects on original B
+while GC ran inside its active coroutine. After moving GC outside the completed
+`runBlocking` scope (without weakening the 300-object assertion), baseline and
+candidate both clear **300/300** references in the smoke run. All 100 cycles
+still cancel and join collection jobs, preserve B and verify old A snapshots.
+The failed diagnostic is retained as `lifecycle.log`; no timing fork was removed.
+
+## Platform Verification Ledger
+
+- Core, renderer and Plotly configured `allTests` pass after adding the missing
+  bounds guard to the test-only computed-points list. Owned production lists
+  already passed; primitive-array bounds behavior was not a portable List guard.
+- Scoped JVM API checks pass. Klib extraction/merge/check and JS/Wasm API tasks
+  are explicitly skipped by this tool configuration, not claimed as ABI coverage.
+- JVM demo and production Wasm distribution build. Dev/prod webpack tasks share
+  output directories and must run in separate invocations with this Gradle/plugin
+  combination; the combined invocation's dependency-validation failure is retained.
+- Final frozen production runtime is `88f96d3` (`Selected`). Final configured
+  `allTests`, scoped JVM API checks, JVM/Wasm demo compilation and the root
+  `build` pass. Checked-in JVM API descriptors also match both `f3e933f` and
+  `5fa9c7b` using `benchmarks/verify-chart-api.cjs`. No API dumps were regenerated.
+
+## Full Pipeline: Array Qualification
+
+First completed renderer comparison against array A (five pairs):
+
+| Rolling append + resolve + paths | Selected/A p95 | Allocation ratio | Faster pairs |
+| --- | ---: | ---: | ---: |
+| 100000 points, one view | 0.12 | 0.11 | 5/5 |
+| 100000 points, three views | 0.14 | 0.11 | 5/5 |
+| 600 points, one view | 0.87 | 0.24 | 5/5 |
+| 600 points, three views | 1.07 | 0.21 | 1/5 |
+
+The small three-view latency target is **not improved**, despite lower bytes.
+Array-relative cached/unsorted controls also differ (p95 ratios 1.34/1.20);
+these are not proof that every read-side path matches the array implementation.
+Keep the earlier H1 array-parity failure visible. Large pipeline gains are
+specific to the tested 10%-viewport line/area/bar workload and include culling;
+they are not a universal claim about block storage or physical display latency.
+
+Against original blocks B, renderer p95 ratios for the same rows are
+**0.15 / 0.14 / 0.84 / 0.78** (each 5/5), with bytes **0.11 / 0.11 / 0.26 / 0.23**.
+The combined cached-control p95 ratio is **1.29** (slower in 4/5); unsorted
+control is 1.00. Mixed-workload JVM compilation differs from isolated component
+qualification, including near-zero allocation floors, but its cause has not
+been established. **The full production acceptance gate is not cleared.**
+Keeping locally useful candidates on this experiment branch is not a merge
+recommendation. No adverse records are omitted or replaced by favorable runs.
+
+## Invalid H4 Ablation Capture
+
+`ablation-NoH4.*` is retained but **invalid**: excluding `jvmTest` also removed
+its implicit compile dependencies, and the snapshot task copied the preceding
+NoH3b binaries. The capture log ran only one task; bytecode still contains
+`fullBars`/`hitBars`, which must not exist in a genuine NoH4 variant.
+This is an instrument failure, not exclusion by p95. Snapshot tasks now depend
+explicitly on `jvmTestClasses` and `jvmJar`, even when tests are excluded.
+The corrected `ablation-NoH4-validated.*` series is the one eligible for analysis.
+
+## Full Pipeline: Plotly Qualification
+
+Real rolling append, composition of independent sources, resolve and live
+Plotly reconciliation, including waiting for the applied revision. Five pairs
+for each baseline, with the final selected runtime and identical harness.
+No Plotly JS renderer, WebView or physical display is included.
+
+| Scenario | Selected/array p95 | Bytes | Selected/original-block p95 | Bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Numeric area, 100000, batch 100, three views | 0.77 | 0.96 | 0.72 | 1.00 |
+| Bar, 100000, batch 1, one view | 0.91 | 0.95 | 0.89 | 1.00 |
+| Time area, 100000, batch 1, one view | 0.96 | 0.99 | 1.06 | 1.00 |
+| Numeric area, 600, batch 1, one view | 1.01 | 1.00 | 1.03 | 1.00 |
+
+Large numeric area improves in 5/5 pairs against each baseline. Large bar
+improves in 5/5 against blocks, but only 4/5 against arrays with a ratio above
+the 0.90 timing threshold. Time is slower in all five block-relative pairs;
+no time-coordinate acceleration is confirmed. One-axis/style controls are
+0.99/0.98 against arrays and 1.01/0.96 against blocks. Live time conversion
+still allocates approximately 72 MB/update, compared with 9.6 MB for the
+three-view numeric workload. The temporary 0.8 MB array is not the whole cost.
+
+## Final-Combination Ablations
+
+Each row compares Selected with Selected-minus-the-named-change. These measure
+contribution within the combination, not the sum of isolated improvements.
+
+| Removed change | Workload | Selected/without p95 | Bytes | Faster pairs |
+| --- | --- | ---: | ---: | ---: |
+| H1 cursor | Live numeric Plotly, 100000, three views | 1.03 | 1.00 | 2/5 |
+| H2a numeric XY | Same | 0.71 | 1.00 | 5/5 |
+| H3b ordered emission | Renderer, 100000, one view | 0.91 | 0.91 | 4/5 |
+| H4 culling (validated capture) | Same | 0.13 | 0.11 | 5/5 |
+| H5 lazy gap | Implicit-bar append/resolve/paths | 0.56 | 1.00 | 5/5 |
+| H6 compact import | Import 16 | 0.75 | 0.40 | 2/5 |
+
+H5 reuses `h5-lazy-pipeline`: NoGap and LazyGap already have all other selected
+production changes. The explicit-width control is approximately 1.05.
+The H6 metadata control is 1.13 (slower in 4/5), so a latency-free small-import
+optimization is not established. No further retries were used to erase it.
+
+All four final A/B series and valid component ablations retain ten distinct
+JVM PIDs per series, JDK 17.0.18 and a 1073741824 B heap in `*-order.json`.
+No timing fork is removed for slow results or unstable warm-up. The accessor
+probe counts **100033 X reads and 398444 Y reads** on both original blocks
+and Selected: H3b reduces index-collection allocation, not accessor traffic.
+
+## Final Memory Qualification
+
+Five additional paired GC diagnostics compare array A with Selected:
+
+| Live scenario | Array median delta, B | Selected median delta, B | Ratio |
+| --- | ---: | ---: | ---: |
+| Current only | 3379664 | 3360424 | 0.99 |
+| Current, widths primed | 3714104 | 3589040 | 0.97 |
+| 64 retained snapshots | 29547104 | 3751448 | 0.13 |
+| 64 snapshots, widths primed | 29239200 | 3820136 | 0.13 |
+
+Compared with original blocks, deltas stay around 1.00-1.01, including primed
+width summaries. The large array-relative history advantage is structural
+sharing, not a new memory win over original blocks. Every heap record has a
+successful obsolete-payload release check. In `lifecycle-final.log`, all ten
+processes clear **300/300 weak references after 100 create/close cycles**;
+jobs are cancelled and joined. These bounded diagnostics do not prove absence
+of every native/browser cache leak or measure exact retained object graphs.
+
+## Next Experiments
+
+1. Resolve the combined short-control, small three-view and time-Plotly
+   regressions before proposing production adoption. Pin power/load and collect
+   allocation/JIT profiles separately from timed forks; the present cause is
+   unknown. Do not infer it from p95 alone.
+2. Profile stacked bounds: the diagnostic still costs 14.4-17.1 ms and about
+   15.9 MB for two 100000-point layers. Test sorted-X multiway accumulation
+   against the current boxed maps, preserving duplicate X, signs, baselines and
+   layer accumulation order. Do not add an incompletely keyed shared cache.
+3. Profile ISO formatting and Plotly metadata packaging. Test immutable time
+   projections reused only within one reconciliation of the same dataset;
+   never mutate published arrays or retain global snapshot history. H2b's
+   temporary-array removal alone did not qualify.
+4. Attribute bar `base = List(N) { baseline }` boxing before testing primitive
+   coordinate encoding. Preserve schema, getter behavior and array ownership.
+5. H4 is the principal geometry win. Consider compact geometry buffers only
+   if the remaining preparation stage is at least 5% of a target pipeline.
+   Further decimation-read changes need new evidence; H3b did not reduce reads.
+6. Investigate import temporaries rather than inventing a hybrid threshold:
+   H6 improves tiny-import bytes, while large block imports still have about
+   1.5 times the original array allocation in the initial characterization.
+
+These are bounded follow-up hypotheses, not measured gains of unimplemented code.
+
+## Separate Plotly Time Profile
+
+One final-runtime JFR diagnostic, not a timing pair, records the large live
+time-area workload. `plotly-time-jfr.json` summarizes 681 allocation samples
+and 85 execution samples on the scenario thread, over the 2.14 s marker
+including warm-up. Of sampled allocation weight, about 56% first reaches a
+chart/date frame at `kotlin.time.InstantKt.formatIso`; another 17% reaches
+Instant/local-date construction. `StringValue` accounts for about 15% by
+allocated class, while primitive DoubleArray accounts for about 1%.
+These are sampled estimates with truncated stacks, not exact allocation counts
+or per-operation percentages. They support prioritizing ISO construction and
+string/metadata packaging over another temporary numeric-array rewrite
+(subjective P ~= 0.9); they do not explain the comparative short-control
+regressions. Raw JFR is retained locally in the ignored module build directory,
+separately from all paired timing data. Only decoded allocation/execution/scenario
+events are archived; the full recording also contains environment/system
+properties and is deliberately not committed.
+
+## Production Wasm And Interactions
+
+Chrome 157.0.8103.80, headless, instrumented production bundle, 1440x900 and
+390x844. `wasm-validated.json` retains eight scenarios with 100 real rolling
+updates, batch 1/100, numeric/time scales and one/three views. Every input point,
+sample ID, old A snapshot and unchanged B payload is checked; composite payloads
+are the identical source objects. Each scenario publishes 101 revisions and
+draws its final revision in every view. First 20 publications are excluded from
+the revision-matched latency summary; snapshots and controller resolutions are
+the ones passed to the actual ChartView draw callback.
+
+| Viewport | N / batch / views / scale | Matched post-warm-up draws | Publish-to-draw p95, ms | Draw-content p95, ms |
+| --- | --- | ---: | ---: | ---: |
+| 1440x900 | 600 / 1 / 1 / numeric | 81 | 18.2 | 0.6 |
+| 1440x900 | 100000 / 1 / 1 / time | 81 | 18.3 | 2.1 |
+| 1440x900 | 100000 / 100 / 3 / numeric | 243 | 20.4 | 1.8 |
+| 1440x900 | 600 / 100 / 3 / time | 243 | 18.3 | 0.5 |
+| 390x844 | 600 / 1 / 1 / numeric | 81 | 17.9 | 0.6 |
+| 390x844 | 100000 / 1 / 1 / time | 81 | 19.1 | 2.3 |
+| 390x844 | 100000 / 100 / 3 / numeric | 243 | 20.6 | 1.5 |
+| 390x844 | 600 / 100 / 3 / time | 243 | 18.3 | 0.6 |
+
+These are single-run diagnostics, not paired Wasm speedups, GPU completion or
+physical display latency. Raw CDP frame callbacks are separate in the JSON and
+traces; they include other/first-use work, not just revision-matched draws.
+Intermediate rendering may conflate publications; complete ingestion is
+validated independently. No Wasm/native allocation method was added.
+
+The initial `wasm-final.json` is **not rendering qualification**: visual
+inspection found blank small batch-100 charts, despite a false-positive pixel
+check. See [the assessment](wasm-final-assessment.md). The repeated fixture uses
+a 600-sample small window and stricter per-plot pixels; no series is blank.
+Existing FollowLatest uses padded composite bounds, so its future margin can
+consume most of a small streaming window when stationary B extends the total
+range. This is a separate correctness follow-up, not fixed by these experiments.
+Screenshots show data and fitted titles/ticks/legends without overlap, but this
+margin remains visible; no claim of correct raw-data-anchored following is made.
+
+`wasm-interactions.json` and `wasm-composition.json` pass on both viewports:
+legend visibility, hover, primary/Ctrl/rectangle selection, pan, wheel, reset,
+mobile pinch, independent overlay visibility, streaming and pause. Desktop and
+mobile screenshots were inspected. Both temporary demo servers were stopped.
+
+## Verification And Provenance
+
+The final configured tests and JVM API checks pass:
+
+```powershell
+.\gradlew.bat :maps-kt-charts-core:allTests :maps-kt-charts:allTests :maps-kt-charts-plotly:allTests :maps-kt-charts-core:apiCheck :maps-kt-charts:apiCheck :maps-kt-charts-plotly:apiCheck :demo:charts:compileKotlinJvm :demo:charts:compileKotlinWasmJs -I benchmarks/chart-api-check.init.gradle --no-parallel --max-workers=1
+.\gradlew.bat build --no-parallel --max-workers=1
+.\gradlew.bat :demo:charts:wasmJsBrowserDistribution --no-parallel --max-workers=1
+node benchmarks/verify-chart-api.cjs f3e933f
+node benchmarks/verify-chart-api.cjs 5fa9c7b
+git diff --check f3e933f
+```
+
+`benchmarks/chart-api-check.init.gradle` reproduces the local init script used
+in the original logs: it re-enables the root API validator for the requested
+module checks, without changing published artifacts. Klib extraction,
+merge/check and JS/Wasm API tasks remain **SKIPPED**, not ABI-validated. Configured
+runtime tests include core JVM/JS/Wasm, renderer JVM/Wasm and Plotly JVM/JS.
+No toolchain/dependency versions, existing API dumps, `.PVS-Studio/`, `.serena/`
+or AGENTS.md were changed. The final fixture-only demo adjustment was compiled
+for JVM and production Wasm; the root build then passed again.
+
+`provenance/raw/` retains original logs, pair metadata and failed instrument
+attempts, including every slow fork. Scoped Git attributes preserve artifact
+bytes and treat unedited console logs as binary evidence rather than source;
+`provenance-sha256.json` checks those bytes after checkout.
+`runtime-snapshots.json` records captured
+fixture hashes and runtime artifact digests, while `environment.json` records
+production-bundle SHA256 and the archive-time environment. Local frozen jars
+remain in ignored `build/chart-experiments/snapshots/`, not shipped library
+dependencies. `ablation-source-patches.json` preserves removal patches from
+Selected; H5 uses commit `b8840fd`. Rejected H3c is identified by frozen bytecode
+digests only; its exact uncommitted source was not separately captured.
+`browser-captures.zip` retains original traces/screenshots, including invalid
+ones; `plotly-time-events.zip` retains the decoded allocation/execution/scenario
+events, excluding environment/system-property events. The full recording remains
+at `maps-kt-charts-plotly/build/reports/chart-benchmarks/chartBenchmarkRun1.jfr`
+locally and is not committed.

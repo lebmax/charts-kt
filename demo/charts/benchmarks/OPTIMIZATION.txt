@@ -1,0 +1,70 @@
+# Chart Pipeline Optimization
+
+The initial charts implementation is preserved in `c3c5f11` on `feature/multiplatform-charts`.
+Optimization work is on `feature/chart-pipeline-optimization`.
+The public API and snapshot ownership model are unchanged.
+
+## JVM Results
+
+The table shows medians of the five independent JVM measurements for each scenario.
+Input generation, test entry points and limitations are described in [the method](../../../benchmarks/README.md).
+
+| Scenario | Before B/operation | After B/operation | Before median ns | After median ns |
+| --- | ---: | ---: | ---: | ---: |
+| Grid bounds resolution | 11272 | 728 | 6200 | 100 |
+| Multi-append transaction | 12832 | 11056 | 3000 | 2400 |
+| 100000-point update, one view | 401480 | 401472 | 188000 | 182500 |
+| 100000-point update, three views | 402360 | 402352 | 184800 | 185500 |
+| Repeated 1024 by 1024 heatmap hit | 109488 | 216 | 38200 | 100 |
+| Construct 10000 bar geometries | 2169201 | 889416 | 228200 | 126200 |
+| Repeated hit on 10000 bars | 2169273 | 72 | 299900 | 22200 |
+| Plotly line name update, 10000 points | 173497 | 12981 | 40200 | 18600 |
+| Plotly area name update, 10000 points | 1383969 | 14011 | 332000 | 12100 |
+| Plotly bar name update, 10000 points | 1237499 | 27330 | 299500 | 16900 |
+
+These are diagnostic workload measurements, not application latency guarantees.
+Near-clock-resolution values such as 100 ns should not be interpreted as precise speedup ratios.
+All forks, p95 values, warm-up flags and GC counts remain in `optimization-before.csv` and `optimization-after.csv`.
+Some forks did not satisfy the warm-up-stability heuristic; none were discarded.
+Small core-update timing differences are not evidence of a meaningful gain.
+
+The renderer's repeated-hit scenarios now use one prepared frame, matching the actual pointer-input path.
+The old path rebuilt geometry per event.
+Separate after-only `coldHeatmapHit` rows expose the cost of creating a new frame; they must not be compared as though they were cached queries.
+
+## Implemented Changes
+
+- Binary-search heatmap hits preserve the original half-open screen boundaries, including reversed Y, null cells and linear/log/time scales.
+- Scatter and heatmap drawing skip invisible candidates. Marker radius and bar stroke remain included at plot boundaries.
+- Drawing, selection and hit testing reuse frame-local bars and grid edges. Selected bars use an index instead of rebuilding all bars per selection.
+- Line/area paths and measured labels are reused within the frame. Line and area borders sharing a dataset reuse the same path.
+- Hover/selection have their own composition scope, while drawing uses one Canvas. A two-Canvas experiment did not demonstrate a benefit and was removed.
+- The original auto-range behavior remains. An experimental synchronous auto-range change did not demonstrate a browser gain and was removed.
+- Plotly separates presentation and coordinate updates, preserves X/Y/Z during appropriate style-only changes and computes stack bases in one ordered pass.
+- Bar-width changes and Stack visibility still update the required geometry. Shared mutable Plotly buffers are deliberately not introduced.
+- Core removes merged-batch temporary lists and redundant grid sorting, keeps bulk retained-array copies, and caches generated sample IDs with exhaustion checks.
+
+## Browser Evidence
+
+Desktop 1440 by 900 and mobile 390 by 844 checks exercise legend toggles, point hover, primary/Ctrl selection, Shift selection, wheel zoom, drag pan, reset and touch pinch.
+The interaction script checks nonblank canvas output and records browser errors.
+Screenshots and raw traces are local artifacts under `demo/charts/build/screenshots/`.
+
+The JSON summaries describe `FireAnimationFrame` callback durations, not GPU work or physical presentation latency.
+Callback counts changed between versions and the short browser runs include first-use/runtime variance.
+Streaming callback totals increased in these runs: approximately 516 to 711 ms on desktop and 388 to 650 ms on mobile over each 5 s interval.
+The p95 callback duration also increased; this is a follow-up profiling concern, not evidence of a browser speedup.
+They do not establish a general Wasm frame-time improvement; warmed repeated browser profiling remains necessary for that claim.
+Wasm allocation counts and physical input-to-display latency are unknown.
+
+## Remaining Data Cost
+
+The 100000-point rolling update still allocates approximately 0.40 MB per batch.
+In a separate JFR run for that scenario, the `ChartPoint[]` class accounted for approximately 99.7% of weighted allocation samples.
+All 106 main-thread execution samples in that interval had `OwnedXyData.<init>` as their leaf, which points to metadata construction as the next CPU candidate.
+Sampling included warm-up and is not an exact method-time or object-count measurement.
+The summary is retained in `optimization-profile-summary.json`; the raw recording is a local build artifact.
+
+The next bounded experiment should compare the current owned array with incremental immutable metadata first, then immutable chunks or a copy-on-write ring if allocation pressure warrants it.
+It must retain old snapshots during concurrent reads, compare 600/100000-point windows and small/large batches, and verify CAS retry, rolling IDs, extrema expiration, duplicate X and unsorted fallback.
+No storage-buffer change, implicit ingestion delay, input dropping or long-lived background scope is included here.

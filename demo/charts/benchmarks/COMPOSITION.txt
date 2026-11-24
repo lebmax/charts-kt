@@ -1,0 +1,113 @@
+# Independent Chart Composition
+
+Baseline: `538fd27`. Branch: `feature/independent-chart-composition`.
+
+## Contract
+
+`ChartDataSource` separates observation from writing. `ChartDataStore` still owns
+ingestion; `ChartController` owns each view's presentation. `composeCharts` scopes
+layer IDs, preserves their original keys, and provides an origin map. Reordering
+parts with stable scopes preserves layer IDs and Plotly trace identity.
+
+Composition shares the original `DatasetKey`, `DatasetSnapshot`, payload, bounds
+and grid-cell storage. Identity assertions cover XY and heatmap data, nested
+composition and updates to just one source. No import, payload traversal, new
+dataset key or ingestion binding is needed at this boundary. Layer metadata is
+copied, including freezing mutable heatmap color-stop lists.
+
+A snapshot fixes one version per owner. It preserves transactions within an
+owner, not atomicity across independent sources. Composite revisions belong to
+their context identity. Observation is cold and cancellation-owned; no global
+scope, implicit batching, dropped samples or replacement streaming buffer is added.
+
+## Method And Raw Records
+
+See [the harness method](../../../benchmarks/README.md). Measurements use five
+independent JVMs per suite, JDK 17.0.18, Windows 11, a 1073741824 B maximum heap,
+and no parallel projects/test workers. Windows contain 600 or 100000 points,
+with 1/2/8 sources and 1/3 views. Source A changes while other sources stay fixed.
+
+- [Core records](composition-core.csv): 200 scenario/process records.
+- [Renderer and Plotly records](composition-consumers.csv): 230 records.
+- [Isolated legacy controls](composition-control.csv): 50 records.
+- [Browser checks](composition-browser.json): desktop/mobile functional results.
+- [Retention checks](composition-retention.json): five JVM forks per diagnostic.
+
+Tables show the median of five per-process allocation values or p95 values, not
+a pooled p95. Timing includes harness overhead. These are workload measurements,
+not a production latency SLA or physical input-to-display latency.
+
+## Composition Cost
+
+| Operation | Sources | B/op, 600 points | B/op, 100000 points |
+| --- | ---: | ---: | ---: |
+| Read unchanged current snapshot | 1/2/8 | 0 | 0 |
+| Combine fixed snapshots | 1 | 0 | 0 |
+| Combine fixed snapshots | 2 | 568 | 568 |
+| Combine fixed snapshots | 8 | 1096 | 1096 |
+| Publish and capture | 1 | 408 | 432 |
+| Publish and capture | 2 | 1056 | 1056 |
+| Publish and capture | 8 | 1608 | 1608 |
+
+Publish replaces A with the same owned payload: it measures registry/context
+work, not sample ingestion. A single source is returned directly. Increasing
+sample count does not introduce payload-sized composition allocations in this
+matrix; the remaining overhead scales with source count.
+
+## Consumer Cost
+
+Representative results for 100000 points per source:
+
+| Pipeline | Sources | Views | B/op | p95, ms |
+| --- | ---: | ---: | ---: | ---: |
+| Renderer preparation | 1 | 1 | 143487 | 0.679 |
+| Renderer preparation | 8 | 1 | 146644 | 1.360 |
+| Renderer preparation | 8 | 3 | 436461 | 4.071 |
+| Plotly live A-only update | 1 | 1 | 1603099 | 0.580 |
+| Plotly live A-only update | 8 | 1 | 1605574 | 0.608 |
+| Plotly live A-only update | 8 | 3 | 4810835 | 2.459 |
+| Plotly full export | 1 | 1 | 1857962 | 0.825 |
+| Plotly full export | 8 | 1 | 13187367 | 7.851 |
+| Plotly full export | 8 | 3 | 39562107 | 19.699 |
+
+Renderer preparation includes resolution, decimation and native Path preparation,
+but not GPU drawing; JVM counters exclude Skia native allocations. Live Plotly
+updates allocate coordinate arrays for A, not unchanged B. Full export necessarily
+creates coordinates for every source. Neither path is claimed to be zero-copy
+end to end. Wasm allocated bytes and external Plotly JS costs are unknown.
+
+## Legacy Controls And Limits
+
+Compared with [the earlier optimized baseline](optimization-after.csv), real
+100000-point updates retain their approximately 0.40 MB array-copy cost: one-view,
+one-point updates change from 401472 to 401504 B/op. Most control allocations are
+unchanged or increase by 32 B; grid resolution changes from 728 to 816 B/op.
+
+Timing is mixed. For 100000 points, batch 1 and three views, median process p95
+changes from 0.242 to 0.273 ms, but process ranges overlap (0.188-0.413 versus
+0.264-0.298 ms). For 600 points, batch 1 and one view, it changes from 1.9 to
+2.3 microseconds, with overlapping 1.7-2.5 and 1.7-2.9 microsecond ranges.
+Other cases improve. These runs establish neither a general speedup nor a
+universal <=5% regression bound; attributing smaller differences needs controlled
+paired reruns. Streaming storage remains a separate measured follow-up.
+
+## Verification
+
+- Common/JVM tests cover original binding identity, canonical revisions,
+  concurrent capture, source transactions, cancellation, scoped IDs, independent
+  visibility/selection and unchanged Plotly coordinates.
+- JVM API descriptor comparison against `538fd27` preserves every prior class
+  and member. Scoped Gradle JVM `apiCheck` passes; Klib validation is skipped by
+  the configured plugin, so this is not a Klib ABI compatibility claim.
+- Five GC diagnostic forks release the obsolete initial payload while the live
+  source remains reachable (`Reference.reachabilityFence`). This is a bounded
+  retention diagnostic, not a proof about all native/browser caches.
+- Five further forks each create and close 100 controller/binding pairs; weak
+  references to all 300 controllers, bindings and Plot models clear while the
+  composite source remains reachable. Jobs are cancelled and joined first.
+- Browser checks at 1440x900 and 390x844 exercise independent streaming, scoped
+  legend isolation, hover, click/Ctrl/rectangle selection, pan, zoom, reset and
+  mobile pinch without browser errors. `Initial` fit remains owned by `ChartState`.
+- Root `build` passes, including the production Wasm demo. The three chart
+  modules pass `allTests` on their configured JVM/JS/Wasm targets.
+- The JVM demo opens a responsive window and exits successfully after closing.

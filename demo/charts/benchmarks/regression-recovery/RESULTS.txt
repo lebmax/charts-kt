@@ -1,0 +1,282 @@
+# Chart Regression Recovery
+
+Protocol: [approved plan](../../../../docs/plans/2026-11-21-1632-perf-chart-regression-recovery-plan.md).
+Branch: `feature/chart-regression-recovery`; starting runtime C0 is `0a0728f`.
+No push or merge is implied. Results below are bounded workload observations,
+not physical display latency or universal performance guarantees.
+
+## Measurement Ledger
+
+- Captured all three C0 JVM runtimes before production edits.
+- Kept Windows' existing Balanced power scheme explicitly active; this machine
+  exposes no other scheme. CPU frequency and external load are not locked.
+- First C0/C0 five-pair calibration: cached-1024 p95 noiseAbs 3900 ns,
+  noiseRel 0.293; unsorted-1024 noiseAbs 22800 ns, noiseRel about 0.40.
+  Therefore 5% timing parity is not distinguishable in this pilot.
+- Near-zero cached allocation noise is 1 B/batch; unsorted allocation noise
+  is zero. All forks and paired directions are retained.
+- The first longer-control capture (`noise-controls-long.log`) matched no
+  scenarios because its full-match regex omitted the `.p95_batch` suffix.
+  It is invalid, not a fast run. The runner now rejects empty filtered timings;
+  the corrected capture is `noise-controls-long-valid.log`.
+- Initial direct JUnit4/console attempts failed before fixture execution;
+  they are infrastructure failures, not timing observations. The successful
+  source-file profile driver invokes the self-contained fixture methods from
+  frozen C0; scenario JFR markers delimit actual warm-up/measurement work.
+- Separate JFR attributes cold cache allocations to `LineDecimationCache.get`,
+  cache construction, viewport construction and `ArrayList.grow`. A candidate
+  removes temporary keys, combines each retained key/result into one entry,
+  starts the entry list at one slot and skips promotion when already MRU.
+  Bounded LRU and dataset/revision characterization passed on C0 first.
+
+## Constraints
+
+Old H1-H6 results are untouched. Bounds and Plotly candidates are evaluated
+separately; neither can close an unresolved regression control by proxy.
+Core/renderer target JVM/Wasm (core also JS), Plotly JVM/JS. Klib ABI skips
+must not be reported as successful binary validation.
+
+## Local Candidates
+
+Cache entry layout (`0b4c058`) versus C0 with the same frozen controls:
+cold-cache B/op ratio 0.79 in all three tested cold cases; cached-8192 B/op
+falls from 393216 to 0 in this mixed lifecycle workload. Median process-p95
+ratios are 1.03 (large unsorted cold), 0.79/0.88 (small cold) and 0.65 (reuse).
+The longer C0/C0 pilot still has 12-56% maximum pairwise p95 noise, so these
+timing directions do not establish 5% parity. Isolated and mixed JIT contexts
+differ; the report does not extrapolate the allocation result to every caller.
+
+Time projection (`63e776d`) passes the read probe after a baseline failure:
+shared line/area X reads are 2002 -> 1000 at N=1000. Existing ownership and
+coordinate characterization passes. Main live Time pipeline: p95 ratio 0.66,
+B/op 0.56, both directions 5/5. Single-consumer static B/op is unchanged.
+Numeric pipeline/control p95 ratios 1.08/1.06 fail immediate timing qualification;
+one bounded follow-up creates contexts only for shared dataset consumers.
+No numeric temporary-array removal is bundled into the first Time projection:
+the first conversion retains the original DoubleArray path.
+
+Stacked bounds (`d00a80e`) versus C0: five paired JVMs, bitwise map oracles
+pass, sorted large-data p95 ratios 0.04-0.17 (all 5/5); N=600 ratio 0.33.
+Large resolved bounds allocate about 1.2-2.5 kB instead of 15.9-87.2 MB.
+Cached effective-bounds p95/B-op ratios are 1.00/1.00. Full renderer pipeline
+qualification and fallback/platform checks remain separate gates.
+
+Snapshot labels preserve the exact frozen binaries, not just the latest
+working tree. `CacheCandidate` uses C0 core; `StackCandidate` uses sorted core
+and the first cache layout. `TimeCandidate` is Time projection with C0 core;
+`TimeSharedCandidate` also contains sorted core. Final C0 comparisons must
+therefore be reported as combined-package results, not attributed to one guard.
+
+## Invalid Module Calibration Attempt
+
+`noise-plotly.log` is invalid: a separate Time profile was started while its
+Gradle session was still active. The first export was also premature (40/60
+records), and the noise validator correctly rejected missing pairs. Keep all
+records, but use neither this attempt nor its partial CSV for acceptance.
+`time-shared-profile.log` is likewise only an instrumented diagnostic, not
+eligible timing evidence. Repeat both separately under a shared experiment
+lease; this is exclusion by recorded interference, never by slow p95.
+
+## Residual Profile And U6
+
+The optional whole-range cache fast path is rejected. Compared with the first
+cache layout (same sorted core), five pairs reduce cold allocations by 13.6%,
+below the 20% byte gate. Unsorted/small-inversion p95 ratios are 0.85/0.77,
+small-sorted is 0.99, cached is 1.15 (only 2/5 faster). The unsorted improvement
+does not exceed its 18% pilot noise; cached parity is unresolved. Its frozen
+`CacheFastCandidate` and `cache-whole-range-*` results are retained, but the
+production fast path is removed. Invalid-width characterization is retained.
+
+The valid replacement is `noise-plotly-isolated.log` (five pairs, 60 records).
+Maximum observed p95 noise is 6% numeric, 11% live Time/one-axis, 35% style,
+17% static large Time and 47% static small Time. This is not a confidence
+interval and does not resolve a 5% parity budget.
+
+`time-shared-isolated.jfr` was recorded separately under the experiment lease.
+The decoded summary is `time-shared-profile.json`: 640 allocation samples,
+76 execution samples, warm-up plus measurement, scenario thread only.
+StringValue accounts for about 11% of sampled allocation weight; the coordinate
+setter is the top frame in 2/76 execution samples (about 2.6%). Top frames alone
+do not establish the U6 gate: the ancestor summary (`time-shared-profile-stacks.json`)
+leaves 26/76 samples unattributed, including ArrayList.grow with only five
+recorded frames. No captured metadata ancestors is not proof of zero metadata
+CPU. A separate deep/debug-stack profile will distinguish this uncertainty.
+Direct Value assembly is not accepted on these data alone.
+ISO/date construction and temporary area arrays remain separate candidates;
+H2b is not reintroduced here. Sample weights are not exact per-class B/op.
+
+The separate `time-deep-profile.json` uses `DebugNonSafepoints` and stack depth
+128 (flags retained in the profile wrapper/metadata). It recovers the missing
+context: 24/68 execution samples have TraceValues ancestors, and 25/68 first
+chart frames are the coordinate setter. The initial top-frame-only attribution
+was insufficient. U6 now warrants one bounded prepared-Value trial, not an
+assumption that metadata is below threshold. Instrumented timings remain
+excluded from paired comparisons; the small sample is not a precise CPU share.
+
+The published-container characterization verifies distinct Value/list
+containers and external-input mutation isolation, rather than comparing array
+getters that could return copies. An initial nullable-Value compile error was
+corrected in the test; the corrected JVM suite passes.
+
+The bounded shared-consumer follow-up keeps the live Time improvement (p95
+ratio 0.66, B/op 0.56, faster 4/5), with unchanged single-consumer allocations.
+One-axis/style p95 ratios are 0.97/0.98. Numeric three-view is 1.17 (only 1/5
+faster); static small Time is 1.17 (0/5 faster). These controls remain open;
+the Time improvement does not qualify the combined package for merge.
+No further local tuning wave is selected by these results. Final preplanned
+qualification waves are still required and will be reported even if negative.
+
+## Full Stacked Pipeline
+
+`stack-renderer-*` compares C0 core + first cache against sorted core + same
+cache, using the same frozen full-renderer harness. Two independent sources;
+only A rolls, B stays unchanged and offscreen; paths and visible rectangles
+are forced and consumed inside measurement. N=100000, one view: Stack p95
+ratio 0.14 and B/op 0.20, faster 5/5. N=600, three views: 0.81/0.22, faster
+4/5. Overlay controls: 0.89/1.00 and 1.02/1.00. This establishes that the
+large sorted-bounds benefit survives preparation in this workload, not just
+an isolated helper. It does not establish sub-5% control parity or GPU speed.
+
+The final runtime is frozen at `4619ad6` (`Selected`, three module snapshots).
+`run-chart-recovery-qualification.ps1` predeclares both control waves and the
+A/B/without-H6 anchors. Rejected CacheFast is not in Selected.
+
+## Final C0 Qualification
+
+Both predeclared five-pair waves completed (200 observations each: six renderer,
+eight Plotly, six core scenarios). Ratios below are Selected/C0, medians of
+per-process p95, not pooled samples or per-call p95 derived from batches.
+
+| Scenario | Wave 1 p95 | Wave 2 p95 | B/op ratio, both waves |
+| --- | ---: | ---: | ---: |
+| Renderer, 600 points, three views | 1.28 | 1.05 | 1.00 |
+| Renderer, 100000 points, three views | 1.28 | 0.94 | 1.00 |
+| Stacked full pipeline, 100000, one view | 0.25 | 0.13 | 0.20 |
+| Unsorted cold decimation, 1024-call batch | 0.95 | 0.80 | 0.81 |
+| Shared live Plotly Time, 100000, one view | 0.78 | 0.68 | 0.56 |
+| Numeric Plotly, 100000, three views | 1.12 | 1.01 | 1.00 |
+| Numeric Plotly, 600, one view | 1.08 | 1.25 | 1.00 |
+| Plotly style-only | 1.15 | 1.74 | 1.00 |
+| Plotly one-axis | 0.77 | 0.97 | 1.00 |
+| Static Time, 100000 | 1.07 | 1.03 | 1.00 |
+| Static Time, 600 | 0.98 | 1.02 | 1.00 |
+| Append metadata | 1.00 | 0.79 | approximately 1.00 |
+| Cached effective bounds | 1.00 | 1.00 | 1.00 |
+
+Stacked pipeline improves in 5/5 pairs of both waves; live Time allocations
+improve in 5/5 of both waves, but live Time p95 only 3/5 in wave 1, 5/5 in
+wave 2. Cached decimation p95 ratios are 0.89/0.79; its approximately zero
+allocations are evaluated in absolute B/batch (pilot budget 1), not percentages.
+All individual directions, warm-up stability and outliers remain in the CSVs.
+
+**Combined-package merge gate remains OPEN, not passed.** In particular, numeric
+small and style-only controls do not meet two-wave parity; high pilot noise
+also prevents a general 5% parity claim. Useful local byte reductions and large
+sorted-stack speedups do not waive these controls. No production revision was
+tuned after inspecting either final wave. This branch retains the candidates
+for review; it is not a recommendation to merge the entire package.
+
+## Historical Anchors And Retention
+
+Five-pair A/B comparisons retain the earlier gains. Renderer large three-view
+p95 ratios are 0.15/0.14 (A/B), small three-view 0.76/0.80, cached-1024
+0.83/0.80 and unsorted-1024 0.74/0.75. Live Time is 0.69/0.65, numeric
+large three-view 0.76/0.74. Without-H6 metadata control is 0.97 p95, 1.01 B/op.
+These anchor medians are below the historic runtime medians; they do not
+override the open C0 controls or resolve the noisy 5% budget.
+
+C0/C0 and C0/Selected post-GC captures each use five pairs, current-only and
+64 snapshots, cold and primed width caches. Median retained-heap ratios for
+Selected/C0 are approximately 1.00, 1.00, 0.99, 1.00 respectively; raw bytes
+and per-pair differences are retained. All 80 release checks succeed across
+both calibrations and candidate captures. No >10% median retention growth is
+observed. These are requested-GC used-heap deltas, not exact retained sizes.
+Both numeric and Time lifecycle checks release 300/300 weak references after
+100 close/cancel/join cycles, for both C0 and Selected. Wasm/native/GPU memory
+retention is not measured.
+
+## U6 Verdict And Fallback
+
+The prepared-Value prototype keeps the first DoubleArray projection, boxes
+immutable string Values once per pass, and publishes a fresh ListValue/list
+for each trace. JVM ownership, X/Y/both read probes and serialized-coordinate
+equivalence with the original strings setter pass. The exact candidate diff is
+`prepared-value-candidate.patch`; `MetadataCandidate` preserves its binaries.
+
+Five pairs versus Selected: live Time p95 ratio approximately 0.90 (4/5 faster),
+B/op 0.92 (5/5 lower), below the 20% byte gate and not beyond the 11% Time
+pilot p95 noise. One-axis control is 1.17 (only 1/5 faster); numeric 1.00,
+style 0.81, static large Time 0.97, static small Time 1.07. **Do not adopt U6.**
+The prototype is removed from production; no further tuning wave is selected.
+Its full JS/lifecycle qualification is unnecessary for adoption after rejection
+and is not claimed. Final production exactly matches Selected again.
+
+The separate unsorted-stack fallback control (five pairs, frozen common
+harness) has p95 ratios 0.93 at N=600 and 1.02 at N=100000; allocations are
+approximately unchanged. The old map algorithm is retained. No fallback
+speedup or sub-5% timing parity is claimed.
+
+## Correctness And Platform Verification
+
+- Configured allTests pass for all three chart modules: core JVM/JS/Wasm,
+  renderer JVM/Wasm, Plotly JVM/JS. New bitwise stack oracles include signed
+  zero Y/baselines; cache tests isolate source identity with all other key
+  components identical. Static Time read probes cover X, Y and both axes.
+- Plotly coordinates serialize identically to the original strings setter;
+  mutable trace containers stay independent. Old snapshots, sample IDs and
+  independent-source bindings are covered by the common and pipeline fixtures.
+- Scoped chart JVM apiCheck and descriptor preservation against C0 pass.
+  Klib extraction/build/merge/check tasks are SKIPPED by the existing
+  configuration; no Klib binary-compatibility claim is made. API dumps unchanged.
+- JVM/Wasm demo compilation, production Wasm distribution and ordinary root
+  build pass. A combined init-script + root build accidentally enabled API
+  validation for unrelated modules and failed on the missing maps-kt-compose
+  API dump. It was rerun as separate scoped API and ordinary build commands;
+  no unrelated dump was created. Both failed and successful logs are retained.
+- An added Europe/Berlin test initially failed on JS without a timezone database.
+  The common timezone-switch test now uses UTC+03:00 and UTC, without a new
+  dependency; both configured platforms pass.
+- Production Chrome 157.0.8103.80 passes eight pipeline cases across 1440x900
+  and 390x844, with zero page errors and nonzero data pixels in every plot.
+  Interaction/composition checks cover legend, hover, selection, Ctrl toggle,
+  Shift rectangle, pan, wheel, reset and mobile pinch, plus independent B.
+  Desktop/mobile screenshots were also inspected; labels are not overlapping.
+  publication-to-draw is diagnostic, not GPU completion or physical display latency.
+- The temporary HTTP server on 4174 was stopped; listener count is zero.
+- Experiment lease/noise-tool self-tests and eligible ten-distinct-PID fork
+  inventories pass. Invalid overlap and the one-pair diagnostic stay labelled.
+
+## Reproduction And Decision
+
+Runtime/source digests, raw logs, whitelisted JFR events and browser captures
+are in `provenance/`. Raw JFR recordings and JFR environment/system-property
+events are excluded.
+Historical A/B/without-H6 runtime digests also exist in the unchanged prior
+[provenance](../hypotheses/provenance/runtime-snapshots.json); paired metadata
+names the exact frozen paths used here. Frozen binaries are local build
+artifacts, not distributed jars. Capture them with chartBenchmarkSnapshot
+before running the paired scripts; never substitute the current classpath.
+
+```powershell
+./benchmarks/run-chart-recovery-qualification.ps1 -Stage wave1
+./benchmarks/run-chart-recovery-qualification.ps1 -Stage wave2
+./benchmarks/run-chart-recovery-qualification.ps1 -Stage anchors
+./benchmarks/run-chart-recovery-qualification.ps1 -Stage retention-noise
+./benchmarks/run-chart-recovery-qualification.ps1 -Stage retention
+./benchmarks/verify-chart-recovery.ps1
+```
+
+Use fresh output paths for repeats; never overwrite the original evidence.
+Adoptable evidence is local to the stated workload. Keep the combined merge
+gate open until small numeric/style-only controls can meet the predeclared
+two-wave parity/noise protocol. Do not add persistent projection history or
+change storage to hide that gap. Rejected CacheFast and prepared-Value trials
+are not part of the production diff. No push or merge was performed.
+
+`SHA256SUMS` covers every delivered evidence file except itself. After staging,
+`node benchmarks/verify-chart-evidence.cjs` checks both disk bytes and Git-index
+blobs, including raw logs and archives. Scoped attributes preserve those bytes.
+`provenance/time-shared-isolated-input.zip` preserves the exact original decoder
+bytes matching `time-shared-profile.json`'s inputSha256. Archive-time redecoding
+in `time-shared-isolated-events.zip` differs only by a terminal newline. The
+deep-profile archive also matches its summary inputSha256 exactly.

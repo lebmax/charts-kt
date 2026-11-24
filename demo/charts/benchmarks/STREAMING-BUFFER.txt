@@ -1,0 +1,132 @@
+# Chunked Streaming Storage Prototype
+
+Branch: `feature/chunked-streaming-buffer`, based on `5fa9c7b`.
+
+## Scope
+
+The existing `XyData`, `ChartDataStore`, chart controllers and snapshot APIs stay
+unchanged. Only the internal owned XY representation changes. This is an
+experimental branch, not a new buffering or batching API.
+
+Storage uses immutable 512-slot blocks. Published full blocks are shared;
+appending copies the incomplete tail and creates the required new blocks. The
+snapshot owns a fresh block-reference array. There is no reference to a previous
+snapshot, no mutable ring, no buffer pool, no global scope and no ingestion delay.
+
+Each block caches extrema and sortedness. Snapshot metadata folds full-block
+summaries and scans the remaining partial head. This is part of the storage
+experiment: timing changes include metadata work, not just array-copy removal.
+Indexed access remains constant-time through a block/slot calculation, but that
+does not imply the same constant cost as a flat array.
+
+## Comparison Method
+
+The flat baseline is built in a detached checkout of `5fa9c7b`. Both builds run
+the identical `StreamingStoragePipelinePerformanceTest` source plus the existing
+`CorePipelinePerformanceTest`, using five independent JVM processes each.
+No other build or browser workload runs during timing.
+
+See [the shared harness method](../../../benchmarks/README.md): JDK 17.0.18,
+Windows 11, 1073741824 B maximum test heap, 200 ms warm-up windows, at least 1 s
+measurement per scenario. The final 100000 timing samples determine each process
+median/p95; allocation counters cover the whole measurement window. Tables use
+the median of five process values, not a pooled p95 or a production latency SLA.
+
+Isolated ingestion reuses an already-created input batch and does no resolution.
+Windows are 600/100000 points, batches 1/100/2048. The legacy core scenarios also
+create fresh monotonic input points and resolve one/three views. Indexed traversal
+reads both coordinates of every point, exposing the read-side trade-off.
+
+## Results
+
+All 90 measurement records per implementation reported stable warm-up. Raw
+[array](streaming-array.csv) and [chunked](streaming-chunked.csv) records feed the
+[five-process comparison](streaming-comparison.json). Environment and matching
+source hashes are in [streaming-environment.json](streaming-environment.json).
+
+| Workload | Array B/update | Chunked B/update | Array p95, us | Chunked p95, us |
+| --- | ---: | ---: | ---: | ---: |
+| Isolated rolling, 100000 points, batch 1 | 401008 | 4908 | 196.7 | 4.4 |
+| Isolated rolling, 100000 points, batch 100 | 401424 | 5729 | 221.1 | 4.1 |
+| Isolated rolling, 100000 points, batch 2048 | 409216 | 21688 | 169.6 | 12.8 |
+| Fresh input + resolve, 100000 points, batch 1, one view | 401496 | 5460 | 233.6 | 5.0 |
+| Fresh input + resolve, 100000 points, batch 1, three views | 402376 | 6516 | 188.8 | 4.5 |
+| Fresh input + resolve, 600 points, batch 1, one view | 3824 | 3858 | 2.0 | 2.2 |
+| Fresh input + resolve, 600 points, batch 100, three views | 8752 | 9342 | 4.4 | 5.5 |
+| Four-append transaction, 600-point window | 11056 | 11406 | 2.8 | 3.8 |
+
+For isolated 100000-point/batch-1 updates, allocation falls by 98.8% and the
+median process p95 falls by about 45 times in this workload. This is not a
+renderer/export speedup claim. The 600-point cases are mixed: some allocate more
+and have worse p95. The unmodified grid control also varies; its differences are
+not attributed to the new storage.
+
+| Indexed traversal | Array p95, us | Chunked p95, us | B/traversal, both |
+| --- | ---: | ---: | ---: |
+| 600 points | 0.3 | 0.7 | 24 |
+| 100000 points | 49.4 | 151.5 | 24 |
+
+The full 100000-point indexed read is approximately 3.1 times slower. The 24 B
+include the consumed boxed result. Large-window write savings therefore do not
+establish a complete chart-pipeline win. Sequential reading should be addressed
+before adopting this as the only backend; 512 is an experimental, untuned block
+size, not an established optimum. Small-window and import costs need their own
+acceptance criteria before production adoption.
+
+## Memory Diagnostic
+
+Separate GC diagnostics compare current-only storage with 64 retained historical
+snapshots plus the current one, each containing 100000 points. The records retain
+heap usage before/after fixture construction and the difference. These are
+process-wide used-heap deltas after explicit GC, not exact object-graph sizes.
+Reachability fences keep the fixture alive while measuring it.
+
+After releasing history and replacing the dataset, weak references verify that
+the old snapshots, data objects and original first point can be collected while
+the store stays alive. A partially expired shared head block may temporarily
+retain at most 511 expired points. Keeping arbitrary history still retains memory;
+the prototype does not impose a history limit.
+
+Median five-process used-heap deltas from [the raw GC diagnostics](streaming-retention.csv):
+
+| Live fixture | Array, B | Chunked, B |
+| --- | ---: | ---: |
+| Current snapshot only | 3535584 | 3598704 |
+| 64 historical snapshots plus current | 29547192 | 3789112 |
+
+Current-only used heap is slightly higher; sharing primarily reduces retained
+history (about 7.8 times smaller in this fixture). All five forks for both
+implementations pass both release checks. These figures do not measure Wasm,
+native rendering memory, arbitrary application caches or an exact live-object graph.
+
+## Reproduction
+
+For each `chartBenchmarkRun1` through `chartBenchmarkRun5`, pass both test filters:
+
+```powershell
+.\gradlew.bat :maps-kt-charts-core:chartBenchmarkRun1 --tests '*CorePipelinePerformanceTest' --tests '*StreamingStoragePipelinePerformanceTest' --no-parallel --max-workers=1 --no-daemon
+```
+
+Use [export-chart-benchmarks.ps1](../../../benchmarks/export-chart-benchmarks.ps1)
+to retain records and [compare-chart-benchmarks.ps1](../../../benchmarks/compare-chart-benchmarks.ps1)
+to compare the matching five-fork CSVs. The benchmark source SHA-256 is recorded
+with the results. A preliminary flat run interrupted by a long environment pause
+is excluded; only the fresh consecutive comparison is used.
+
+See [downstream candidates](STREAMING-PIPELINE-NOTES.md) for geometry, decimation,
+bounds and Plotly follow-up measurements. No downstream optimization is included
+in this storage prototype.
+
+## Compatibility And Verification
+
+The three chart modules pass their configured JVM/JS/Wasm `allTests`, scoped JVM
+`apiCheck` and demo JVM/development-Wasm compilation. The JVM API descriptor
+comparison against `5fa9c7b` retains every prior class and member; no API dump is
+changed. Klib validation is skipped by the configured plugin, not proven here.
+Root `build` also passes, including the production Wasm demo; the JVM demo opens
+a responsive window and exits successfully after closing it.
+
+The independent-source Wasm demo passes 1440x900 and 390x844 browser checks for
+streaming, legend isolation, hover/selection, pan/zoom/reset and touch pinch with
+no browser errors ([functional record](streaming-browser.json)). No browser/native
+allocation or performance claim follows.

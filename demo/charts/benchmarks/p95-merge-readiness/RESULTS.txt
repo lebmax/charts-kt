@@ -1,0 +1,150 @@
+# Chart p95 Merge Readiness
+
+Baseline C0: `0a0728f`. Recovery R0: `a44c2d3`, production-identical to
+`4619ad6` and the current plan commit `9295b83`. No push or merge is authorized.
+
+## Preserved Production Result
+
+This checkpoint retains R0's existing block storage, geometry culling, numeric
+coordinate preparation, decimation-cache allocation reduction, sorted stacked
+bounds and shared Time projection reuse. It does not revert those optimizations.
+Their measurements and limits remain in [the pipeline report](../hypotheses/RESULTS.md)
+and [the recovery report](../regression-recovery/RESULTS.md). This report covers
+the subsequent p95-recovery experiments, not a newly qualified production variant.
+
+## Predeclared Protocol
+
+Primary timings use the unchanged frozen `build/chart-regression/snapshots/Selected`
+harness and the previous eight-case Plotly matrix. First calibrate C0/C0 and
+R0/R0, five alternating pairs each. Do not transfer large-numeric noise to N=600.
+Local candidate comparisons are against R0 with the same core/dependencies;
+final qualification remains against C0, not only R0.
+
+The first configuration is the existing local Balanced scheme; its state,
+power-online information and background processes are captured before timing.
+No user applications are stopped. A stable runner is a separate configuration,
+not a sequence of repeated pilots until a favorable budget appears.
+
+Required p95 parity: both predeclared five-pair final waves have ratio of medians
+at most 1.05 and at least 4/5 paired ratios at most 1.05, with observable noise
+below 5%. Preserve full-data semantics, immutable payloads, bindings and trace
+identity. Allocation/retention budgets remain those of the approved plan.
+
+## Measurement Boundaries
+
+Old target captures have at most 36920 operations for small numeric and 47369
+for style-only. Neither overwrote the 100000-sample ring. Sampler, duration,
+operation boundaries and canonical fixture names are not changed.
+
+The new profiling-only harness adds a `charts.Measurement` interval; the old
+`charts.Scenario` includes warm-up and remains readable. Decode with explicit
+`--stack-depth 128`; recording depth alone does not control printed frames.
+Profiling and compilation logs never contribute paired timing evidence.
+New profile helpers are not substituted for the frozen primary timing harness.
+
+## Calibration And Attribution
+
+Both eight-case calibrations completed, five pairs/80 observations each.
+C0/C0 maximum observed p95 noise: small numeric 97%, style-only 707% (the
+last style pair is 30700 -> 247800 ns). R0/R0: small numeric 11%, style-only
+18%. All observations are retained, including the large C0 outlier. The local
+configuration cannot qualify 5% parity. No successful merge gate is claimed.
+The user confirmed that no separate stable runner is available. The tests
+already use BellSoft JDK 17.0.18; changing Java versions is not a remedy selected
+by this evidence. No additional local noise pilots are selected by the results.
+
+The seven initial presentation characterization tests pass before production
+edits. Strengthened tests also check Value identity and acknowledgement of a
+distinct equivalent spec. An initial no-op assertion incorrectly expected the
+same ChartResolution object; it was corrected to the existing observable
+acknowledgement behavior before candidate implementation, not fixed in production.
+
+Four separate JFR/JIT runs cover C0/R0 target and pre-resolved stage workloads.
+Measurement-only summaries contain 37-59 execution samples for the real targets,
+with 60-66 recorded frames after explicit deep decoding. StateFlow continuation
+frames dominate these short samples; this is diagnostic attribution, not proof
+of a precise CPU percentage or a newly introduced Flow regression. The direct
+pre-resolved reflective stage excludes spec construction/Flow/validation by
+design and is never presented as the end-to-end result. These fast diagnostic
+stages can exceed the ring capacity; their latency is not qualification evidence.
+
+JIT logs show reconcileTrace at 475/513 bytecodes (C0/R0), with large-method
+inlining failures in both. setNumericCoordinates stays at 245 bytecodes and the
+full presentation writer at 961 in both. A larger method alone does not diagnose
+the regression. Raw compilation XML is not distributed; method-only summaries
+omit VM arguments and system properties.
+Raw XML remains local under `build/chart-p95-merge/`; its SHA-256 is recorded
+in each compilation summary. These method-only summaries cannot reproduce the
+complete JIT analysis without that local input. Decoded whitelisted JFR events
+are archived separately and checked against each measurement summary's hash.
+
+Matched adapter ablation uses R0 core on both sides. R0/old-adapter p95 ratios:
+small numeric 1.10 (only 1/5 faster), style-only 0.99 (3/5), large numeric 1.01,
+Time 0.64 with B/op 0.56. Core-only ablation at fixed R0 adapter: small numeric
+0.95, style 1.03, allocations unchanged. These do not isolate a reproducible
+style regression to Time code; the small numeric signal is below the calibrated
+noise. Do not revert the Time benefit or rewrite numeric plumbing on that basis.
+
+## Bounded Presentation Candidate
+
+One candidate checks identical immutable snapshot, stable topology/keys and
+unchanged scales for line/scatter-only updates, then skips redundant data-token
+lookups and coordinate classification. The original full presentation writer
+and final acknowledgement remain unchanged. Data changes, different bindings,
+kind/scale changes, area/bar/heatmap and structural updates retain the old path.
+It creates no cache or update-plan object. Baseline and candidate JVM tests pass;
+the candidate patch and its frozen runtime are retained for measurement.
+
+Five pairs against R0 used the unchanged primary harness. Ratios below are
+candidate/R0 ratios of medians, not final C0 qualification:
+
+| Scenario | p95 ratio | Faster pairs | B/op ratio |
+| --- | --- | --- | --- |
+| Small numeric N=600 | 1.00 | 3/5 | 1.00 |
+| Style-only | 0.93 | 4/5 | 1.00 |
+| Large numeric | 1.01 | 2/5 | 1.00 |
+| Shared live Time | 0.96 | 2/5 | 1.00 |
+| One-axis update | 0.97 | 4/5 | 1.00 |
+| Static Time N=600 | 1.11 | 1/5 | 1.00 |
+
+Reject this candidate. The apparent 7% style benefit is below observed R0 noise
+and the predeclared 10% optimization threshold; small numeric does not improve,
+and static Time has an adverse signal. The production patch was removed before
+final functional verification. No unconfirmed setter diff or numeric inlining
+rewrite was substituted. Current production is still R0, not this candidate.
+
+The timing driver temporarily lost its tool connection. Its original process
+and Java workers continued to completion; process observation and completed
+metadata confirmed exit 0 and all 60 observations. The timings were not rerun.
+
+## Verification And Disposition
+
+After reverting the candidate, the sequential verification driver passed:
+configured allTests for core, renderer and Plotly; scoped JVM apiCheck for all
+three chart modules; JVM/Wasm demo compilation; production Wasm distribution;
+and the ordinary root build. Descriptor comparison against C0 also passed.
+Klib API checks were SKIPPED by the existing configuration, not verified.
+The eight new common presentation tests pass on unchanged production, including
+external presentation mutation, immutable source snapshots, coordinate Value
+identity, invalid-spec rejection and line/area transitions. Existing composition
+and independent-source checks were included in the configured module suites.
+
+U1 calibration and U2 bounded attribution are recorded. U3 has no justified
+production change: attribution did not establish Time plumbing as the cause.
+U4's first compatible trial is rejected. U5 functional checks pass, but its two
+final timing waves, repeated retention/lifecycle captures and desktop/mobile
+browser checks were not performed for a rejected candidate. Historical results
+are not represented as fresh verification. No demo server was started.
+
+Final verdict: **blocked/inconclusive, not merge-ready**. No additional production
+speedup is accepted from this stage; small-numeric/style p95 regressions are not closed.
+Keep the Time improvement and current public API; retain these diagnostics and
+negative results. Further work needs a distinct, evidence-backed intervention
+and a predeclared measurement configuration with observable noise below 5%,
+not relaxed thresholds or repeated pilots selected for favorable results.
+The repository has not been pushed or merged.
+
+The owner stopped further optimization after reviewing these results. Keep the
+previously accepted R0 production optimizations; leave residual p95 qualification
+unresolved. Further experiments and final candidate qualification are deferred,
+not ongoing work.

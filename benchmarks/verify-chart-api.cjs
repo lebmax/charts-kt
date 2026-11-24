@@ -3,7 +3,7 @@ const path = require('path');
 const {execFileSync} = require('child_process');
 
 const root = path.resolve(__dirname, '..');
-const baseline = process.argv[2] || '538fd27';
+const baseline = process.argv[2] || 'feature/chart-pipeline-optimization';
 const modules = ['maps-kt-charts-core', 'maps-kt-charts', 'maps-kt-charts-plotly'];
 
 function declarations(text) {

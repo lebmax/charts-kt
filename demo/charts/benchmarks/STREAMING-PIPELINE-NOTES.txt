@@ -1,0 +1,66 @@
+# Streaming Pipeline Follow-up Candidates
+
+Scope: downstream candidates to measure with immutable chunked storage. Do not duplicate or replace the storage implementation. `ChunkedXyStorage` already reuses full-block extrema/sortedness summaries and rescans a partial head when aggregating bounds (`maps-kt-charts-core/src/commonMain/kotlin/space/kscience/maps/charts/ChunkedXyStorage.kt:27-50`). The confidence values below estimate whether a path merits measurement, not the probability or size of a speedup.
+
+## Earlier Measurements
+
+These records predate the current chunked implementation; they are context, not a chunked-versus-flat comparison.
+
+- `OPTIMIZATION.md`: 100,000-point rolling append, batch 1, changed from 401,480 to 401,472 B/op for one view and 402,360 to 402,352 B/op for three views. The report treats these small differences as noise. Its separate JFR profile attributed 99.74% of weighted allocation samples to `ChartPoint[]`; all 106 execution samples ended in `OwnedXyData.<init>`, including warm-up.
+- `COMPOSITION.md`: at 100,000 points, one source and one view, renderer preparation measured 143,487 B/op and 0.679 ms p95; live Plotly update measured 1,603,099 B/op and 0.580 ms p95; full Plotly export measured 1,857,962 B/op and 0.825 ms p95. Renderer preparation excludes GPU drawing; Plotly results exclude the external JS renderer.
+- The earlier single-run browser streaming callback totals increased from 516 to 711 ms on desktop and 388 to 650 ms on mobile over 5 s. This is diagnostic only, not evidence about chunked storage or physical presentation latency.
+
+## Measured Read-side Priority
+
+The [new storage comparison](STREAMING-BUFFER.md) measures a full 100000-point
+indexed traversal at 49.4 us p95 for the array and 151.5 us for blocks. This is a
+read regression, even though large-window append becomes much cheaper. These
+are JVM measurements, not Wasm or full-renderer predictions.
+
+First prototype an efficient read-only `iterator`/`listIterator(start)` behind
+the existing `XyData.points` API, then make sequential consumers fetch a point
+once for both coordinates. Keep indexed access for binary searches. This can
+avoid exposing a new public streaming abstraction; arbitrary `XyData` still
+needs a correct fallback. Measure iteration, viewport seeks and full pipeline
+before retaining it. Confidence that this merits the first experiment: P ~= 0.95.
+
+The recommendations below are candidates, not changes already implemented.
+
+## Candidates
+
+1. **Plotly coordinate materialization : P ~= 0.85.** `PlotlyAdapter.applyLayerCoordinates` (`maps-kt-charts-plotly/src/commonMain/kotlin/space/kscience/maps/charts/plotly/PlotlyAdapter.kt:297-339`) builds X and Y separately; `TraceValues.setCoordinates` and `areaCoordinates` (`:448-471`) allocate contiguous arrays, with time scales additionally producing timestamp strings and non-zero area baselines adding closure points. Stack mode also builds per-layer base lists (`:368-394`). Extend `PlotlyPipelinePerformanceTest.workloads()` (`maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/PlotlyPipelinePerformanceTest.kt:11-36`): it currently measures style-only changes at 10k. Add changed-data updates for line/area/bar at 10k and 100k points, numeric and time axes; keep style-only as a negative control. Compare allocation and p95, and only then test filling paired output arrays in one sequential chunk traversal. Preserve ordering, time conversion, area closure/baseline, bar baseline, and stack order. Do not assume zero-copy or reuse mutable arrays without proving Plotly ownership semantics.
+
+2. **Bar geometry and implicit width : P ~= 0.75.** `prepareBarGeometry` (`maps-kt-charts/src/commonMain/kotlin/space/kscience/maps/charts/ChartGeometry.kt:104-148`) walks every point in each visible bar layer and creates a `BarGeometry`/`Rect`; lazy layer/key maps add work when accessed (`:45-55`). If no width is supplied, `OwnedXyData.suggestedBarWidth` calls `automaticBarWidth(points)` (`maps-kt-charts-core/src/commonMain/kotlin/space/kscience/maps/charts/ChartData.kt:47`, `ChartLayers.kt:139-157`), which scans sorted points and allocates/sorts distinct X values for unsorted input. `ChartView` already remembers frame geometry/drawing (`ChartView.kt:114-133`), and `ChartDrawing` caches paths per frame (`ChartDrawing.kt:14-54`); retain that reuse. Extend `RendererPipelinePerformanceTest.workloads()` (`maps-kt-charts/src/jvmTest/kotlin/space/kscience/maps/charts/RendererPipelinePerformanceTest.kt:28-36`) from its 10k bar case to 100k, Overlay/Group/Stack and multiple layers; separately measure implicit-width resolution on sorted/unsorted rolling data. Preserve duplicate-X width rules, layer-order stack accumulation, positive/negative baselines, and hit/selection sample identity.
+
+3. **Bounds after block summaries : P ~= 0.65.** Generic XY extrema and sortedness are already summarized per block (`ChunkedXyStorage.kt:27-50,151-169`); measure their block-summary fold and partial-head rescan before considering a tree/queue. Remaining full-data candidates are `automaticBarWidth` above and `ResolvedChart.stackedBounds` (`maps-kt-charts-core/src/commonMain/kotlin/space/kscience/maps/charts/ChartResolution.kt:41-100`), which walks visible stacked bars and maintains positive/negative per-X sums. Extend `CorePipelinePerformanceTest.workloads()` (`maps-kt-charts-core/src/jvmTest/kotlin/space/kscience/maps/charts/CorePipelinePerformanceTest.kt:12-20`), which already combines append and `effectiveBounds`, with line-only versus stacked charts, 600/100k points, batch 1/100, one/three views, dropped extrema, and partial-block trims. Preserve exact duplicate-X aggregation, bar order/baselines, visibility, and current range expansion. Do not replace the existing XY block-summary path with a window scan.
+
+4. **Uncached line decimation : P ~= 0.60.** `decimateLineIndices` (`maps-kt-charts-core/src/commonMain/kotlin/space/kscience/maps/charts/LineDecimation.kt:62-102`) binary-searches sorted X, then scans the visible interval plus neighbors, builds bucket extrema arrays, and sorts selected indices. The cache (`ChartGeometry.LineDecimationCache`, `maps-kt-charts/src/commonMain/kotlin/space/kscience/maps/charts/ChartGeometry.kt:312-326`) is keyed by data revision, viewport, scale, and pixel width, so streaming revisions miss even when the viewport is unchanged. Extend `RendererPipelinePerformanceTest.workloads()` (`maps-kt-charts/src/jvmTest/kotlin/space/kscience/maps/charts/RendererPipelinePerformanceTest.kt:35-36`) with an uncached case at 10k/100k, 10%/100% viewport, and multiple pixel widths against the existing cached control. If access dominates, test local X/Y hoisting or traversal over existing chunks before adding metadata; global block extrema alone cannot preserve per-pixel-bucket extrema. Keep neighbor points, duplicate-X handling, extrema, sorted output, and the unsorted-data fallback unchanged.
+
+## Measurement Guardrails
+
+Use the existing opt-in chart benchmark harness and report per-fork allocations, median/p95, warm-up stability, and workload parameters. Compare flat and chunked storage under the same JDK, inputs, and harness revision; separate cold preparation from cached queries and style-only Plotly updates from changed-data updates. Validate output/bounds equivalence for each candidate. These are hypotheses only; no speedup is implied by the source inspection or earlier records.
+
+## Practical Experiment Order
+
+1. Fix sequential reading first using the existing points-list iteration contract.
+   Measure the 100000-point read regression again, then renderer and Plotly updates.
+2. For Plotly, fill changed numeric X/Y arrays in one point traversal. For time
+   axes, avoid building a temporary DoubleArray just to map it to timestamp
+   strings. Keep fresh published arrays until ownership/reuse semantics are proven;
+   unrelated traces and style-only updates must remain untouched.
+3. In decimation, fetch each point once, retain bucket extrema values rather than
+   repeatedly looking up their coordinates, and test emitting min/max indices in
+   bucket order without the HashSet/global sort. Preserve first-on-tie behavior,
+   boundaries, duplicate X and the zero-span path; compare exact output indices.
+   Recompute bucket membership when viewport/scale changes.
+4. Cull sorted bar data by the plot's X range before allocating screen geometry,
+   retaining intersecting boundary bars and stack accumulation semantics. Only
+   then test compact rectangle buffers against the current object list.
+5. Keep the current block-summary bounds path until it is profiled as a remaining
+   bottleneck. Benchmark implicit sorted-bar width and stacked bounds separately;
+   minimum positive X spacing could join block metadata for sorted data. A new
+   tree or monotonic queue is not justified by append timings alone.
+
+Before promoting the storage backend, also test a small-window flat-array path
+and initial-import cost. The measured small-window regressions and indexed-read
+penalty make unconditional adoption premature (P ~= 0.95 for this recommendation).
