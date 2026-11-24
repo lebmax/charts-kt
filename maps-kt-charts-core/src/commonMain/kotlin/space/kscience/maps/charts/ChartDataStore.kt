@@ -82,8 +82,17 @@ public class ChartDataTransaction internal constructor(
 
     public fun <T : ChartData> replace(key: DatasetKey<T>, data: T) {
         checkKey(key)
-        require(key.kind == data.datasetKind()) { "Dataset kind does not match key '${key.name}'" }
-        operations += ReplaceOperation(key, freeze(data))
+        val owned = when (key.kind) {
+            DatasetKind.XY -> {
+                require(data is XyData) { "Dataset '${key.name}' requires XY data" }
+                ownedCopy(data)
+            }
+            DatasetKind.GRID -> {
+                require(data is GridData) { "Dataset '${key.name}' requires grid data" }
+                ownedCopy(data)
+            }
+        }
+        operations += ReplaceOperation(key, owned)
     }
 
     public fun remove(key: DatasetKey<*>) {
