@@ -1,0 +1,15 @@
+{
+  "startedUtc": "2026-11-21T15:22:54.2123455Z",
+  "module": "maps-kt-charts-plotly",
+  "pairs": 5,
+  "methods": [
+    "*CoordinateHypothesesPipelinePerformanceTest*"
+  ],
+  "cases": "(pipeline[.]plotly[.]append[.](timeArea[.]w100000[.]b1[.]v1|numericArea[.]w100000[.]b100[.]v3)|plotly[.]coordinates[.](static[.]time[.](600|100000)|control[.](style-only|one-axis)[.]100k))",
+  "baselineRevision": "4619ad6",
+  "candidateRevision": "4619ad6-prepared-value",
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "harness": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\MetadataCandidate",
+  "finishedUtc": "2026-11-21T15:25:40.8635277Z",
+  "exitCode": 0
+}

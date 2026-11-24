@@ -1,0 +1,159 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts-core:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,0a0728f,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_PROCESS,29124,17.0.18,1073741824
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5931416,used_after_bytes=9311984,delta_bytes=3380568
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5695712,used_after_bytes=9446944,delta_bytes=3751232
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,0a0728f,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_PROCESS,32636,17.0.18,1073741824
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5964776,used_after_bytes=9342648,delta_bytes=3377872
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5688304,used_after_bytes=9439880,delta_bytes=3751576
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,0a0728f,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_PROCESS,25648,17.0.18,1073741824
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=6012680,used_after_bytes=9332368,delta_bytes=3319688
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5697192,used_after_bytes=9447920,delta_bytes=3750728
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,0a0728f,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_PROCESS,46540,17.0.18,1073741824
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5954480,used_after_bytes=9334784,delta_bytes=3380304
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5679400,used_after_bytes=9482592,delta_bytes=3803192
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,0a0728f,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_PROCESS,48664,17.0.18,1073741824
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5965080,used_after_bytes=9325032,delta_bytes=3359952
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5690080,used_after_bytes=9441008,delta_bytes=3750928
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,0a0728f,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_PROCESS,47036,17.0.18,1073741824
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5923728,used_after_bytes=9284056,delta_bytes=3360328
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5648624,used_after_bytes=9399488,delta_bytes=3750864
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,0a0728f,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_PROCESS,43780,17.0.18,1073741824
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5924552,used_after_bytes=9283072,delta_bytes=3358520
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5648216,used_after_bytes=9399288,delta_bytes=3751072
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,0a0728f,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_PROCESS,18712,17.0.18,1073741824
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5957512,used_after_bytes=9276288,delta_bytes=3318776
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5640664,used_after_bytes=9391104,delta_bytes=3750440
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,0a0728f,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_PROCESS,51796,17.0.18,1073741824
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5938048,used_after_bytes=9296152,delta_bytes=3358104
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5661480,used_after_bytes=9412592,delta_bytes=3751112
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,0a0728f,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_PROCESS,43152,17.0.18,1073741824
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5996720,used_after_bytes=9317712,delta_bytes=3320992
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5682240,used_after_bytes=9433000,delta_bytes=3750760
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 27s
+10 actionable tasks: 10 executed

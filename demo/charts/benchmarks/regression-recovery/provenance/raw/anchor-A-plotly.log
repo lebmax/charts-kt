@@ -1,0 +1,179 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,5fa9c7b,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,46968,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,41,24603046,23644400,29835300,72401757,9,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,287,3493810,3209000,5005400,10030146,32,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,4619ad6,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,18508,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,65,15452958,14860800,19231100,40411165,9,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,433,2311050,2081500,3734100,9634056,31,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,4619ad6,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,13224,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,70,14372104,13592600,19338600,40411009,9,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,441,2272590,2084000,3621300,9633621,35,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,5fa9c7b,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,49356,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,45,22257857,21214500,26450500,72401451,11,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,256,3915171,3601600,5456900,10030219,26,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,5fa9c7b,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,37120,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,33,30417318,30328300,36103600,72402730,8,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,133,7529752,7036500,11019100,10029943,13,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,4619ad6,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,17592,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,60,16919430,17427700,20190700,40411351,7,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,403,2483298,2204100,3856300,9634569,45,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,4619ad6,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,19952,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,76,13275627,12468000,18400200,40410805,10,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,368,2725124,2410600,4201700,9634135,24,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,5fa9c7b,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,23108,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,45,22377791,21341400,27051900,72401451,11,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,285,3516392,3213400,4875700,10030138,31,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,5fa9c7b,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,37092,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,44,23168784,22523800,27720700,72401546,11,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,280,3579317,3275400,4995200,10030159,36,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,4619ad6,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > staticNumericArea100k() STANDARD_OUT
+    CHART_PROCESS,31096,17.0.18,1073741824
+
+CoordinateHypothesesPipelinePerformanceTest > independentTime100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.timeArea.w100000.b1.v1,75,13459313,12700800,18891600,40410849,9,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,421,2376353,2103800,3816000,9633570,37,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 16s
+10 actionable tasks: 10 executed

@@ -1,0 +1,41 @@
+diff --git a/maps-kt-charts-plotly/src/commonMain/kotlin/space/kscience/maps/charts/plotly/PlotlyAdapter.kt b/maps-kt-charts-plotly/src/commonMain/kotlin/space/kscience/maps/charts/plotly/PlotlyAdapter.kt
+index 9e6de01..f5a8169 100644
+--- a/maps-kt-charts-plotly/src/commonMain/kotlin/space/kscience/maps/charts/plotly/PlotlyAdapter.kt
++++ b/maps-kt-charts-plotly/src/commonMain/kotlin/space/kscience/maps/charts/plotly/PlotlyAdapter.kt
+@@ -125,6 +125,17 @@ public class PlotlyBinding internal constructor(
+     }
+ 
+     private fun reconcileTraces(previous: ResolvedChart, next: ResolvedChart) {
++        if (canReconcilePresentationOnly(previous, next)) {
++            val globalPresentationChanged = previous.spec.legend.visible != next.spec.legend.visible ||
++                previous.spec.theme.selection != next.spec.theme.selection
++            next.spec.layers.forEachIndexed { index, layer ->
++                val trace = plot.data[index]
++                if (globalPresentationChanged || previous.spec.layers[index] != layer) {
++                    applyLayerPresentation(trace, layer, next)
++                }
++            }
++            return
++        }
+         var timeCoordinates: TimeCoordinateContext? = null
+         val stackContextChanged = previous.spec.barMode != next.spec.barMode ||
+             (next.spec.barMode == BarMode.Stack && stackInputsChanged(previous, next))
+@@ -185,6 +196,18 @@ private fun hasStableTopology(previous: ResolvedChart, next: ResolvedChart): Boo
+             previous.spec.layers[index].traceType() == next.spec.layers[index].traceType()
+     }
+ 
++private fun canReconcilePresentationOnly(previous: ResolvedChart, next: ResolvedChart): Boolean {
++    if (previous.snapshot !== next.snapshot || previous.spec.xAxis.scale != next.spec.xAxis.scale ||
++        previous.spec.yAxis.scale != next.spec.yAxis.scale || !hasStableTopology(previous, next)
++    ) return false
++    return previous.spec.layers.indices.all { index ->
++        val old = previous.spec.layers[index]
++        val new = next.spec.layers[index]
++        (old is LineChartLayer && new is LineChartLayer && old.data == new.data) ||
++            (old is ScatterChartLayer && new is ScatterChartLayer && old.data == new.data)
++    }
++}
++
+ private fun reconcileTrace(
+     trace: Trace,
+     previousLayer: ChartLayer,

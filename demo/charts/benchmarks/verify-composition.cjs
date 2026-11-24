@@ -15,7 +15,7 @@ async function blueLegendPixels(image) {
 }
 
 (async () => {
-  const output = path.resolve('demo/charts/build/screenshots/composition');
+  const output = path.resolve(process.env.CHART_SCREENSHOTS_DIR || 'demo/charts/build/screenshots/composition');
   await fs.mkdir(output, {recursive: true});
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_BIN || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined),
@@ -28,7 +28,7 @@ async function blueLegendPixels(image) {
     for (const viewport of [{width: 1440, height: 900}, {width: 390, height: 844}]) {
       const page = await browser.newPage({viewport, hasTouch: viewport.width < 500});
       page.on('pageerror', error => errors.push(error.message));
-      await page.goto('http://127.0.0.1:4173/', {waitUntil: 'networkidle'});
+      await page.goto(process.env.CHART_DEMO_URL || 'http://127.0.0.1:4173/', {waitUntil: 'networkidle'});
       await page.waitForTimeout(2500);
       await page.mouse.click(viewport.width * 0.75, 80);
       await page.waitForTimeout(1000);

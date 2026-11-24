@@ -1,0 +1,72 @@
+[
+  {
+    "taskRun": "1",
+    "pair": "1",
+    "variant": "baseline",
+    "revision": "ae5048f",
+    "module": "maps-kt-charts-plotly"
+  },
+  {
+    "taskRun": "2",
+    "pair": "1",
+    "variant": "candidate",
+    "revision": "H2a-candidate",
+    "module": "maps-kt-charts-plotly"
+  },
+  {
+    "taskRun": "3",
+    "pair": "2",
+    "variant": "candidate",
+    "revision": "H2a-candidate",
+    "module": "maps-kt-charts-plotly"
+  },
+  {
+    "taskRun": "4",
+    "pair": "2",
+    "variant": "baseline",
+    "revision": "ae5048f",
+    "module": "maps-kt-charts-plotly"
+  },
+  {
+    "taskRun": "5",
+    "pair": "3",
+    "variant": "baseline",
+    "revision": "ae5048f",
+    "module": "maps-kt-charts-plotly"
+  },
+  {
+    "taskRun": "6",
+    "pair": "3",
+    "variant": "candidate",
+    "revision": "H2a-candidate",
+    "module": "maps-kt-charts-plotly"
+  },
+  {
+    "taskRun": "7",
+    "pair": "4",
+    "variant": "candidate",
+    "revision": "H2a-candidate",
+    "module": "maps-kt-charts-plotly"
+  },
+  {
+    "taskRun": "8",
+    "pair": "4",
+    "variant": "baseline",
+    "revision": "ae5048f",
+    "module": "maps-kt-charts-plotly"
+  },
+  {
+    "taskRun": "9",
+    "pair": "5",
+    "variant": "baseline",
+    "revision": "ae5048f",
+    "module": "maps-kt-charts-plotly"
+  },
+  {
+    "taskRun": "10",
+    "pair": "5",
+    "variant": "candidate",
+    "revision": "H2a-candidate",
+    "module": "maps-kt-charts-plotly"
+  }
+]

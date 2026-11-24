@@ -1,0 +1,282 @@
+[
+  {
+    "scenario": "bounds.import.n0",
+    "beforeBytes": {
+      "min": 728,
+      "median": 728,
+      "max": 776
+    },
+    "afterBytes": {
+      "min": 752,
+      "median": 776,
+      "max": 776
+    },
+    "beforeP95Ns": {
+      "min": 200,
+      "median": 300,
+      "max": 300
+    },
+    "afterP95Ns": {
+      "min": 200,
+      "median": 200,
+      "max": 300
+    },
+    "allocationRatio": 1.065934065934066,
+    "p95Ratio": 0.6666666666666666,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 1,
+    "lowerAllocationPairs": 1,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 1.0,
+        "allocationRatio": 1.065934065934066
+      },
+      {
+        "run": 2,
+        "p95Ratio": 1.0,
+        "allocationRatio": 1.065934065934066
+      },
+      {
+        "run": 3,
+        "p95Ratio": 0.6666666666666666,
+        "allocationRatio": 1.032967032967033
+      },
+      {
+        "run": 4,
+        "p95Ratio": 1.0,
+        "allocationRatio": 1.065934065934066
+      },
+      {
+        "run": 5,
+        "p95Ratio": 1.0,
+        "allocationRatio": 0.9690721649484536
+      }
+    ]
+  },
+  {
+    "scenario": "bounds.import.n100000",
+    "beforeBytes": {
+      "min": 801124,
+      "median": 801198,
+      "max": 801296
+    },
+    "afterBytes": {
+      "min": 1225385,
+      "median": 1225390,
+      "max": 1225394
+    },
+    "beforeP95Ns": {
+      "min": 430200,
+      "median": 696800,
+      "max": 1032500
+    },
+    "afterP95Ns": {
+      "min": 535700,
+      "median": 563900,
+      "max": 576100
+    },
+    "allocationRatio": 1.5294471528885494,
+    "p95Ratio": 0.8092709529276694,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 3,
+    "lowerAllocationPairs": 0,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 1.310785681078568,
+        "allocationRatio": 1.5295821870272268
+      },
+      {
+        "run": 2,
+        "p95Ratio": 0.5507021791767555,
+        "allocationRatio": 1.529260098640203
+      },
+      {
+        "run": 3,
+        "p95Ratio": 0.6844481406676963,
+        "allocationRatio": 1.529400605323099
+      },
+      {
+        "run": 4,
+        "p95Ratio": 0.7959242250287026,
+        "allocationRatio": 1.5294508972813212
+      },
+      {
+        "run": 5,
+        "p95Ratio": 1.1510528577567685,
+        "allocationRatio": 1.5295706575196097
+      }
+    ]
+  },
+  {
+    "scenario": "bounds.import.n16",
+    "beforeBytes": {
+      "min": 1000,
+      "median": 1000,
+      "max": 1048
+    },
+    "afterBytes": {
+      "min": 3256,
+      "median": 3280,
+      "max": 3280
+    },
+    "beforeP95Ns": {
+      "min": 200,
+      "median": 300,
+      "max": 600
+    },
+    "afterP95Ns": {
+      "min": 700,
+      "median": 800,
+      "max": 1100
+    },
+    "allocationRatio": 3.28,
+    "p95Ratio": 2.6666666666666665,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 0,
+    "lowerAllocationPairs": 0,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 1.6,
+        "allocationRatio": 3.28
+      },
+      {
+        "run": 2,
+        "p95Ratio": 4.0,
+        "allocationRatio": 3.28
+      },
+      {
+        "run": 3,
+        "p95Ratio": 3.6666666666666665,
+        "allocationRatio": 3.256
+      },
+      {
+        "run": 4,
+        "p95Ratio": 1.3333333333333333,
+        "allocationRatio": 3.28
+      },
+      {
+        "run": 5,
+        "p95Ratio": 2.3333333333333335,
+        "allocationRatio": 3.1297709923664123
+      }
+    ]
+  },
+  {
+    "scenario": "bounds.import.n4096",
+    "beforeBytes": {
+      "min": 33664,
+      "median": 33664,
+      "max": 33712
+    },
+    "afterBytes": {
+      "min": 51064,
+      "median": 51088,
+      "max": 51088
+    },
+    "beforeP95Ns": {
+      "min": 14300,
+      "median": 14900,
+      "max": 23700
+    },
+    "afterP95Ns": {
+      "min": 21200,
+      "median": 22000,
+      "max": 25700
+    },
+    "allocationRatio": 1.5175855513307985,
+    "p95Ratio": 1.476510067114094,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 1,
+    "lowerAllocationPairs": 0,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 1.4133333333333333,
+        "allocationRatio": 1.5175855513307985
+      },
+      {
+        "run": 2,
+        "p95Ratio": 1.4827586206896552,
+        "allocationRatio": 1.5175855513307985
+      },
+      {
+        "run": 3,
+        "p95Ratio": 1.7248322147651007,
+        "allocationRatio": 1.5168726235741445
+      },
+      {
+        "run": 4,
+        "p95Ratio": 0.9704641350210971,
+        "allocationRatio": 1.5175855513307985
+      },
+      {
+        "run": 5,
+        "p95Ratio": 1.5384615384615385,
+        "allocationRatio": 1.5154247745609872
+      }
+    ]
+  },
+  {
+    "scenario": "bounds.import.n600",
+    "beforeBytes": {
+      "min": 5696,
+      "median": 5696,
+      "max": 5744
+    },
+    "afterBytes": {
+      "min": 10112,
+      "median": 10136,
+      "max": 10136
+    },
+    "beforeP95Ns": {
+      "min": 1900,
+      "median": 2200,
+      "max": 2400
+    },
+    "afterP95Ns": {
+      "min": 2600,
+      "median": 3500,
+      "max": 6000
+    },
+    "allocationRatio": 1.779494382022472,
+    "p95Ratio": 1.5909090909090908,
+    "beforeStableForks": 5,
+    "afterStableForks": 5,
+    "fasterPairs": 0,
+    "lowerAllocationPairs": 0,
+    "pairs": [
+      {
+        "run": 1,
+        "p95Ratio": 1.368421052631579,
+        "allocationRatio": 1.779494382022472
+      },
+      {
+        "run": 2,
+        "p95Ratio": 2.727272727272727,
+        "allocationRatio": 1.779494382022472
+      },
+      {
+        "run": 3,
+        "p95Ratio": 1.3333333333333333,
+        "allocationRatio": 1.7752808988764044
+      },
+      {
+        "run": 4,
+        "p95Ratio": 1.95,
+        "allocationRatio": 1.779494382022472
+      },
+      {
+        "run": 5,
+        "p95Ratio": 1.5217391304347827,
+        "allocationRatio": 1.7646239554317549
+      }
+    ]
+  }
+]

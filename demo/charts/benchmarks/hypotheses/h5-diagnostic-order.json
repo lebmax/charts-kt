@@ -1,0 +1,16 @@
+[
+  {
+    "taskRun": "1",
+    "pair": "1",
+    "variant": "baseline",
+    "revision": "H1-candidate",
+    "module": "maps-kt-charts-core"
+  },
+  {
+    "taskRun": "2",
+    "pair": "1",
+    "variant": "candidate",
+    "revision": "H1-candidate",
+    "module": "maps-kt-charts-core"
+  }
+]

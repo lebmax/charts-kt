@@ -1,0 +1,15 @@
+{
+  "startedUtc": "2026-11-21T15:11:34.5272645Z",
+  "module": "maps-kt-charts-core",
+  "pairs": 5,
+  "methods": [
+    "*StreamingStoragePipelinePerformanceTest.primedWidthHeapRetentionDiagnostic"
+  ],
+  "cases": "",
+  "baselineRevision": "0a0728f",
+  "candidateRevision": "4619ad6",
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "harness": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\Selected",
+  "finishedUtc": "2026-11-21T15:12:00.0663628Z",
+  "exitCode": 0
+}

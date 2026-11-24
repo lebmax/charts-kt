@@ -1,0 +1,299 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,H1-candidate,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w390,1744,573564,543700,762600,89329,1,true
+
+DecimationHypothesesPipelinePerformanceTest > dataRevisionMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.dataRevision,1724,580331,534600,781700,89086,1,true
+
+DecimationHypothesesPipelinePerformanceTest > panMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.pan,11059,90451,83700,114000,89017,3,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch32.p95_batch,1002047,998,900,1200,8192,26,true
+
+DecimationHypothesesPipelinePerformanceTest > cached600Control() STANDARD_OUT
+    CHART_PERF,renderer.decimation.cached.w600.batch32.p95_batch,1661910,601,500,600,1536,9,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth1440() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w1440,1130,885287,808700,1381400,316211,1,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kTenPercentWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.view10.w390,10850,92167,84200,121200,89168,3,true
+
+> Task :maps-kt-charts:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,H3a-candidate,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w390,2641,378835,346600,562800,95539,1,true
+
+DecimationHypothesesPipelinePerformanceTest > dataRevisionMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.dataRevision,2648,377737,343000,563600,95329,1,true
+
+DecimationHypothesesPipelinePerformanceTest > panMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.pan,14180,70526,65500,92600,95273,4,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch32.p95_batch,1006451,993,900,1400,8192,26,true
+
+DecimationHypothesesPipelinePerformanceTest > cached600Control() STANDARD_OUT
+    CHART_PERF,renderer.decimation.cached.w600.batch32.p95_batch,1707945,585,500,700,1536,8,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth1440() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w1440,1752,571204,518600,860200,339266,2,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kTenPercentWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.view10.w390,16080,62189,56500,85000,95424,5,true
+
+> Task :maps-kt-charts:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,H3a-candidate,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w390,2690,371866,340200,568800,95537,1,true
+
+DecimationHypothesesPipelinePerformanceTest > dataRevisionMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.dataRevision,2527,395866,357700,596700,95329,1,true
+
+DecimationHypothesesPipelinePerformanceTest > panMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.pan,9895,101067,91400,158600,95273,3,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch32.p95_batch,927620,1078,900,1200,8192,24,true
+
+DecimationHypothesesPipelinePerformanceTest > cached600Control() STANDARD_OUT
+    CHART_PERF,renderer.decimation.cached.w600.batch32.p95_batch,1596349,626,500,700,1536,8,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth1440() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w1440,1707,585922,529600,938700,339266,2,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kTenPercentWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.view10.w390,13685,73074,69100,99800,95424,4,true
+
+> Task :maps-kt-charts:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,H1-candidate,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w390,1383,723074,715500,923100,89365,1,true
+
+DecimationHypothesesPipelinePerformanceTest > dataRevisionMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.dataRevision,1733,577674,533100,808100,89087,1,true
+
+DecimationHypothesesPipelinePerformanceTest > panMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.pan,9021,110854,103500,144400,89017,3,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch32.p95_batch,831729,1202,1000,1600,8192,22,true
+
+DecimationHypothesesPipelinePerformanceTest > cached600Control() STANDARD_OUT
+    CHART_PERF,renderer.decimation.cached.w600.batch32.p95_batch,1329251,752,600,800,1536,6,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth1440() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w1440,1093,915110,839100,1455900,316211,1,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kTenPercentWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.view10.w390,10816,92462,83500,130100,89168,3,true
+
+> Task :maps-kt-charts:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,H1-candidate,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w390,1615,619243,576500,831300,89340,1,true
+
+DecimationHypothesesPipelinePerformanceTest > dataRevisionMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.dataRevision,1581,632519,577700,948600,89082,1,true
+
+DecimationHypothesesPipelinePerformanceTest > panMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.pan,10150,98530,89500,147800,89017,3,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch32.p95_batch,945841,1057,900,1300,8192,24,true
+
+DecimationHypothesesPipelinePerformanceTest > cached600Control() STANDARD_OUT
+    CHART_PERF,renderer.decimation.cached.w600.batch32.p95_batch,1537070,650,500,700,1536,8,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth1440() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w1440,1081,925890,876000,1270300,316211,1,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kTenPercentWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.view10.w390,10629,94082,86500,114300,89168,3,true
+
+> Task :maps-kt-charts:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,H3a-candidate,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w390,2547,392651,386200,519400,95542,1,true
+
+DecimationHypothesesPipelinePerformanceTest > dataRevisionMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.dataRevision,1966,508721,477600,704700,95330,0,true
+
+DecimationHypothesesPipelinePerformanceTest > panMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.pan,13242,75517,70600,91100,95273,4,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch32.p95_batch,915886,1091,900,1200,8192,24,true
+
+DecimationHypothesesPipelinePerformanceTest > cached600Control() STANDARD_OUT
+    CHART_PERF,renderer.decimation.cached.w600.batch32.p95_batch,1575402,634,500,1000,1536,7,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth1440() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w1440,1753,570508,515200,928600,339266,2,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kTenPercentWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.view10.w390,15831,63168,58000,69700,95424,4,true
+
+> Task :maps-kt-charts:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,H3a-candidate,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w390,2929,341424,312300,501400,95529,1,true
+
+DecimationHypothesesPipelinePerformanceTest > dataRevisionMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.dataRevision,2493,401238,376400,550500,95329,1,true
+
+DecimationHypothesesPipelinePerformanceTest > panMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.pan,13319,75084,68200,110500,95273,4,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch32.p95_batch,974137,1026,900,1500,8192,26,true
+
+DecimationHypothesesPipelinePerformanceTest > cached600Control() STANDARD_OUT
+    CHART_PERF,renderer.decimation.cached.w600.batch32.p95_batch,1570607,636,500,900,1536,7,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth1440() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w1440,1752,570961,512900,956700,339266,2,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kTenPercentWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.view10.w390,14738,67854,59900,98700,95424,4,true
+
+> Task :maps-kt-charts:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,H1-candidate,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w390,1256,796271,769100,975000,89383,0,true
+
+DecimationHypothesesPipelinePerformanceTest > dataRevisionMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.dataRevision,1188,842066,825500,1094700,89119,0,true
+
+DecimationHypothesesPipelinePerformanceTest > panMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.pan,10119,98824,89500,150000,89017,2,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch32.p95_batch,935276,1069,900,1200,8192,25,true
+
+DecimationHypothesesPipelinePerformanceTest > cached600Control() STANDARD_OUT
+    CHART_PERF,renderer.decimation.cached.w600.batch32.p95_batch,1577192,634,500,700,1536,8,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth1440() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w1440,975,1025829,956400,1545000,316212,1,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kTenPercentWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.view10.w390,7205,138793,121100,212800,89168,2,true
+
+> Task :maps-kt-charts:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,H1-candidate,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w390,1616,619099,572000,898000,89340,0,true
+
+DecimationHypothesesPipelinePerformanceTest > dataRevisionMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.dataRevision,1721,581380,528100,911100,89081,1,true
+
+DecimationHypothesesPipelinePerformanceTest > panMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.pan,10670,93723,86900,116700,89017,3,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch32.p95_batch,975415,1025,900,1400,8192,25,true
+
+DecimationHypothesesPipelinePerformanceTest > cached600Control() STANDARD_OUT
+    CHART_PERF,renderer.decimation.cached.w600.batch32.p95_batch,1493197,669,600,700,1536,8,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth1440() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w1440,1102,908054,830700,1438000,316211,1,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kTenPercentWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.view10.w390,10556,94733,82300,161000,89168,3,true
+
+> Task :maps-kt-charts:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,H3a-candidate,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w390,2434,410986,393900,511600,95546,1,true
+
+DecimationHypothesesPipelinePerformanceTest > dataRevisionMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.dataRevision,2492,401318,361300,645200,95329,1,true
+
+DecimationHypothesesPipelinePerformanceTest > panMiss() STANDARD_OUT
+    CHART_PERF,renderer.decimation.miss.pan,12712,78667,69400,120600,95273,4,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch32.p95_batch,824887,1212,1100,1500,8192,22,true
+
+DecimationHypothesesPipelinePerformanceTest > cached600Control() STANDARD_OUT
+    CHART_PERF,renderer.decimation.cached.w600.batch32.p95_batch,1400462,714,500,800,1536,7,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kFullWidth1440() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.full.w1440,1712,584832,545800,751500,339266,2,true
+
+DecimationHypothesesPipelinePerformanceTest > uncached100kTenPercentWidth390() STANDARD_OUT
+    CHART_PERF,renderer.decimation.uncached.view10.w390,15063,66391,60400,79200,95424,5,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 40s
+10 actionable tasks: 10 executed

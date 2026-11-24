@@ -1,0 +1,54 @@
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v3,2596,385231,351800,558700,52408,0,true
+
+StackedRendererPipelinePerformanceTest > appendResolveAndPrepareIndependentSources() STANDARD_OUT
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.stack,153,6556242,6169700,9577700,3875108,2,true
+    CHART_PERF,pipeline.stacked.append.resolve.prepare.n100000.v1.overlay,780,1283271,1209600,1594100,2078746,5,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 31s
+10 actionable tasks: 10 executed
+60 measurements; pair order retained
+6 scenarios compared; p95 is a median of per-process p95 values, not a pooled p95
+CoordinateHypothesesPipelinePerformanceTest > independentImplicitBars100kOneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.bar.w100000.b1.v1,328,3056328,2958100,3960900,7214488,6,true
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.plotly.append.numericArea.w600.b1.v1,29141,34316,32000,42100,31824,3,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 3m 25s
+10 actionable tasks: 10 executed
+80 measurements; pair order retained
+8 scenarios compared; p95 is a median of per-process p95 values, not a pooled p95
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.line.rolling.n100000,269099,3716,3500,4400,5364,5,true
+    CHART_PERF,bounds.append-resolve.explicit-width-bars.rolling.n100000,275324,3632,3500,4300,5540,5,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,187997,5319,5100,6400,5588,4,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 36s
+10 actionable tasks: 10 executed
+60 measurements; pair order retained
+6 scenarios compared; p95 is a median of per-process p95 values, not a pooled p95

@@ -1,0 +1,15 @@
+{
+  "startedUtc": "2026-11-21T14:41:28.0637669Z",
+  "module": "maps-kt-charts",
+  "pairs": 5,
+  "methods": [
+    "*StackedRendererPipelinePerformanceTest*"
+  ],
+  "cases": "pipeline[.]stacked[.]append[.]resolve[.]prepare[.](n100000[.]v1|n600[.]v3)[.](stack|overlay)",
+  "baselineRevision": "0a0728f-cache-entry",
+  "candidateRevision": "d569e08-sorted-stack",
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "harness": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\StackCandidate",
+  "finishedUtc": "2026-11-21T14:43:19.8149739Z",
+  "exitCode": 0
+}

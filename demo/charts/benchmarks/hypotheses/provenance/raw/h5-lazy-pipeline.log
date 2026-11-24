@@ -1,0 +1,149 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,H1-H2a-H3b-H4-H6-no-gap,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2584,387106,358100,489500,1099599,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,1576,634561,559000,1140600,1099247,6,true
+
+> Task :maps-kt-charts:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,H5-lazy-block-gap,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2585,386900,351500,528800,1099696,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,2600,384714,346200,592800,1099293,9,true
+
+> Task :maps-kt-charts:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,H5-lazy-block-gap,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2611,383069,346800,517200,1099652,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,2500,400013,345900,706800,1099269,9,true
+
+> Task :maps-kt-charts:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,H1-H2a-H3b-H4-H6-no-gap,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2531,395216,364500,476100,1099652,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,1504,665024,574300,1297300,1099226,5,true
+
+> Task :maps-kt-charts:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,H1-H2a-H3b-H4-H6-no-gap,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2595,385482,352200,511600,1099634,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,1613,619978,563800,929000,1099241,6,true
+
+> Task :maps-kt-charts:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,H5-lazy-block-gap,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2565,389958,365300,475600,1099663,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,2519,396990,358000,613900,1099245,8,true
+
+> Task :maps-kt-charts:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,H5-lazy-block-gap,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2597,385165,350500,529900,1099688,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,2534,394687,353800,589800,1099293,9,true
+
+> Task :maps-kt-charts:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,H1-H2a-H3b-H4-H6-no-gap,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2514,397832,364500,530600,1099628,8,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,1502,665805,594300,1103200,1099240,5,true
+
+> Task :maps-kt-charts:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,H1-H2a-H3b-H4-H6-no-gap,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2329,429481,396100,505900,1099724,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,1466,682308,625300,973600,1099292,5,true
+
+> Task :maps-kt-charts:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,H5-lazy-block-gap,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2000,500165,463800,694500,1099842,7,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareImplicitBars100000() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1.implicit-width,2242,446053,409900,632500,1099388,8,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 58s
+10 actionable tasks: 10 executed

@@ -1,0 +1,15 @@
+{
+  "startedUtc": "2026-11-21T11:44:03.3101669Z",
+  "module": "maps-kt-charts-plotly",
+  "pairs": 1,
+  "methods": [
+    "*LifecycleHypothesesPipelinePerformanceTest.closedBindingsReleaseControllersAndSupersededPayloads"
+  ],
+  "cases": "",
+  "baselineRevision": "f3e933f",
+  "candidateRevision": "H5-lazy-block-gap",
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "harness": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-experiments\\snapshots\\LifecycleHarness",
+  "finishedUtc": "2026-11-21T11:44:16.0634002Z",
+  "exitCode": 0
+}

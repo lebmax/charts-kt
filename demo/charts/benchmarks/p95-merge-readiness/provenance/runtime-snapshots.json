@@ -1,0 +1,743 @@
+[
+  {
+    "snapshot": "AdapterC0",
+    "module": ":maps-kt-charts-plotly",
+    "revisionLabel": "R0-core-C0-adapter",
+    "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+    "fixtureSourceSha256": {
+      "benchmarks/src/jvmTest/kotlin/space/kscience/maps/charts/benchmarks/ChartBenchmark.kt": "4888d6aa7fe899fdb97ba3d1095a396eb29c921631b34852ef0b748cc359438f",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/CompositionPlotlyPipelinePerformanceTest.kt": "ddfaec4efd378d48399f6db5350120229f60dd89afc64a4646c516652ae0696a",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/CoordinateHypothesesPipelinePerformanceTest.kt": "8b3d509b449d11b3b2f854c2e9f27715d78a8a0644ac9e8eaee76a7973450957",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/LifecycleHypothesesPipelinePerformanceTest.kt": "7059a1f0cd3ef60ae722e092a8ec713e60a6c5d11f7eb8774223f9168b9811bc",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/PlotlyPipelinePerformanceTest.kt": "d9a2a60b21526eb36456d3629d4deb7d78c1db6900ea59535d9b688163859162"
+    },
+    "runtimeArtifacts": [
+      {
+        "external": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\Selected\\maps-kt-charts-plotly\\entry-0",
+        "sha256": "fd95b18355e561fe490b90c0151abe4f212819ef05512ff0a792befe8888eb9f"
+      },
+      {
+        "external": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\C0\\maps-kt-charts-plotly\\entry-1",
+        "sha256": "36e6acf78872c9a17c1c0a22c99b673db923f12fc3a616b9f9cfcf66896d8554"
+      },
+      {
+        "external": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\Selected\\maps-kt-charts-plotly\\entry-2.jar",
+        "sha256": "63bc0795a5cf64a7076523f1adcdd2cd4d1f9606ff95e883b64f78fb5a0ff9fe"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-coroutines-core-jvm\\1.10.2\\4a9f78ef49483748e2c129f3d124b8fa249dafbf\\kotlinx-coroutines-core-jvm-1.10.2.jar",
+        "sha256": "5ca175b38df331fd64155b35cd8cae1251fa9ee369709b36d42e0a288ccce3fd"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-coroutines-test-jvm\\1.10.2\\deb87732ba15dc455f08af4b120fca0d96d6cb5f\\kotlinx-coroutines-test-jvm-1.10.2.jar",
+        "sha256": "590a549f8c1db590c9d98a8a20424a1f581a34162a369e6a6bd884ce7d36d3d7"
+      },
+      {
+        "external": "space.kscience\\plotly-kt-core-jvm\\0.5.0\\23b662b98b0a27d6048556dcddb71c421bc3cc14\\plotly-kt-core-jvm-0.5.0.jar",
+        "sha256": "3c3efb0e9fb629142629153ce991e98cb8b53a98063279bc25c095e98c03fe49"
+      },
+      {
+        "external": "space.kscience\\visionforge-core-jvm\\0.5.0\\7f21c4fc8edd8f4004fdbbf9023a1756f9211fcb\\visionforge-core-jvm-0.5.0.jar",
+        "sha256": "f4274cfd84b162ae90a1d18c1f1af8fb1ea34138208d95f3b1c7791fad3cfbfa"
+      },
+      {
+        "external": "space.kscience\\dataforge-context-jvm\\0.10.1\\e3a4fb301c0251a9b536bffd45c35681c0ba8840\\dataforge-context-jvm-0.10.1.jar",
+        "sha256": "78101436a556b07f271f120ebf258a999372b50edb7ae329fa98c55108af369d"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-test-junit5\\2.2.20\\49ae856307ab7fc0e35864099c0c1300976987f6\\kotlin-test-junit5-2.2.20.jar",
+        "sha256": "677dcbb681b33eb5df548f16171fcedf37214302a8b2d7731a37d30cdc6a20af"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-test\\2.2.20\\e8b447088d8f3cfd945177f307ec7ee524fb96\\kotlin-test-2.2.20.jar",
+        "sha256": "0054c51c672512a918440703e35ea946a8e7a210872f2196dbd6b9f2959198b0"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-datetime-jvm\\0.7.1\\81c2e0246bd28cc2dcbdf0ab53628322e66a9de9\\kotlinx-datetime-jvm-0.7.1.jar",
+        "sha256": "3b8b98657c9aff3be7f6b4b575e9f3fb9a3a1f452a801da0f438901734acdade"
+      },
+      {
+        "external": "space.kscience\\dataforge-meta-jvm\\0.10.1\\3774707a8851f9ea4770d67b64686b7cb16dfe8e\\dataforge-meta-jvm-0.10.1.jar",
+        "sha256": "04665647b6fff4260e2d81849efb568bdc9bff52bb3b20daf48f5a63602fc56e"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-serialization-json-jvm\\1.8.0\\8253bf6e8c713a3dace54493a838e0f8fd3e08fa\\kotlinx-serialization-json-jvm-1.8.0.jar",
+        "sha256": "7b7c445880cef94dc464f4733da1b33b94bee78805041ea08ae06e8507e4620e"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-serialization-core-jvm\\1.8.0\\fe5bb37ab4a3771f14c63e0c333c98bdfeb1d7cc\\kotlinx-serialization-core-jvm-1.8.0.jar",
+        "sha256": "d3c94e9d829bba6e0c4cd3ae478a40846dd49d5475d6707877be853976afe416"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-html-jvm\\0.12.0\\5848165ef07532e4b72919ac26f527c0835b7555\\kotlinx-html-jvm-0.12.0.jar",
+        "sha256": "f854126f39acbd963fd54e0cd226000a151a76f7225ee28185d52f44e262befb"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-reflect\\2.1.0\\dc3753b59b67d79b7d2f546d51e22a0ec1f082d8\\kotlin-reflect-2.1.0.jar",
+        "sha256": "b5f608edfa98a8cfa2372cc12d18ada974be1c56c1093eff06cc061f4fc088b2"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-stdlib\\2.2.20\\5380b19fa1924399b62ce3a1faffebb2b4f82272\\kotlin-stdlib-2.2.20.jar",
+        "sha256": "8836ccffd3585fadda9901244b20d42901d2f3cd581058d8434e2ffabcf3a3e7"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-engine\\5.10.2\\f1f8fe97bd58e85569205f071274d459c2c4f8cd\\junit-jupiter-engine-5.10.2.jar",
+        "sha256": "b6df35da750a546ae932376f11b3c0df841f0c90c7cb2944cd39adb432886e4b"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-params\\5.10.2\\359132c82a9d3fa87a325db6edd33b5fdc67a3d8\\junit-jupiter-params-5.10.2.jar",
+        "sha256": "edb1e43ff0b8067626ffb55e5e9eeca1d9ab2478141a7c7f253d115b29cc7cf2"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-api\\5.10.2\\fb55d6e2bce173f35fd28422e7975539621055ef\\junit-jupiter-api-5.10.2.jar",
+        "sha256": "afff77c186cd317275803872fa5133aa801fd6ac40bd91c78a6cf8009b4b17cc"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-launcher\\1.10.2\\8125dd29e847ca274dd1a7a9ca54859acc284cb3\\junit-platform-launcher-1.10.2.jar",
+        "sha256": "aed4f42fb90ada9b347c231f13656fc09121ba20dab6dc646a6bd9d4da31e4aa"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-engine\\1.10.2\\d53bb4e0ce7f211a498705783440614bfaf0df2e\\junit-platform-engine-1.10.2.jar",
+        "sha256": "905cba9b4998ccc29d1239085a7fb1fe0e28024d7526152356d810edec0a49a3"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-commons\\1.10.2\\3197154a1f0c88da46c47a9ca27611ac7ec5d797\\junit-platform-commons-1.10.2.jar",
+        "sha256": "b56a5ec000a479df4973b18bba24c98fe0db8faa14c8907d3ef451d8c71fd8ae"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter\\5.10.2\\831c0b86ddc2ce38391c5b81ea662b0cfdc02cce\\junit-jupiter-5.10.2.jar",
+        "sha256": "263e43447f4b40f126ad6b1dcbd7df379448413bdedb8e0d240c5bcbba7c7a4f"
+      },
+      {
+        "external": "org.jetbrains\\annotations\\23.0.0\\8cc20c07506ec18e0834947b84a864bfc094484e\\annotations-23.0.0.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      },
+      {
+        "external": "org.opentest4j\\opentest4j\\1.3.0\\152ea56b3a72f655d4fd677fc0ef2596c3dd5e6e\\opentest4j-1.3.0.jar",
+        "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+      },
+      {
+        "external": "org.slf4j\\slf4j-api\\2.0.16\\172931663a09a1fa515567af5fbef00897d3c04\\slf4j-api-2.0.16.jar",
+        "sha256": "a12578dde1ba00bd9b816d388a0b879928d00bab3c83c240f7013bf4196c579a"
+      }
+    ]
+  },
+  {
+    "snapshot": "CoreC0",
+    "module": ":maps-kt-charts-plotly",
+    "revisionLabel": "C0-core-R0-adapter",
+    "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+    "fixtureSourceSha256": {
+      "benchmarks/src/jvmTest/kotlin/space/kscience/maps/charts/benchmarks/ChartBenchmark.kt": "4888d6aa7fe899fdb97ba3d1095a396eb29c921631b34852ef0b748cc359438f",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/CompositionPlotlyPipelinePerformanceTest.kt": "ddfaec4efd378d48399f6db5350120229f60dd89afc64a4646c516652ae0696a",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/CoordinateHypothesesPipelinePerformanceTest.kt": "8b3d509b449d11b3b2f854c2e9f27715d78a8a0644ac9e8eaee76a7973450957",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/LifecycleHypothesesPipelinePerformanceTest.kt": "7059a1f0cd3ef60ae722e092a8ec713e60a6c5d11f7eb8774223f9168b9811bc",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/PlotlyPipelinePerformanceTest.kt": "d9a2a60b21526eb36456d3629d4deb7d78c1db6900ea59535d9b688163859162"
+    },
+    "runtimeArtifacts": [
+      {
+        "external": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\Selected\\maps-kt-charts-plotly\\entry-0",
+        "sha256": "fd95b18355e561fe490b90c0151abe4f212819ef05512ff0a792befe8888eb9f"
+      },
+      {
+        "external": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\Selected\\maps-kt-charts-plotly\\entry-1",
+        "sha256": "babe603234e923f4bc11865e43eaa96dbcd5ccd829b65e10c569dc96ae58762a"
+      },
+      {
+        "external": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\C0\\maps-kt-charts-plotly\\entry-2.jar",
+        "sha256": "db5cc5eaf5e4be307312496db39ba05eb9c2f3ea4c120b86d03e0b008333ad7a"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-coroutines-core-jvm\\1.10.2\\4a9f78ef49483748e2c129f3d124b8fa249dafbf\\kotlinx-coroutines-core-jvm-1.10.2.jar",
+        "sha256": "5ca175b38df331fd64155b35cd8cae1251fa9ee369709b36d42e0a288ccce3fd"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-coroutines-test-jvm\\1.10.2\\deb87732ba15dc455f08af4b120fca0d96d6cb5f\\kotlinx-coroutines-test-jvm-1.10.2.jar",
+        "sha256": "590a549f8c1db590c9d98a8a20424a1f581a34162a369e6a6bd884ce7d36d3d7"
+      },
+      {
+        "external": "space.kscience\\plotly-kt-core-jvm\\0.5.0\\23b662b98b0a27d6048556dcddb71c421bc3cc14\\plotly-kt-core-jvm-0.5.0.jar",
+        "sha256": "3c3efb0e9fb629142629153ce991e98cb8b53a98063279bc25c095e98c03fe49"
+      },
+      {
+        "external": "space.kscience\\visionforge-core-jvm\\0.5.0\\7f21c4fc8edd8f4004fdbbf9023a1756f9211fcb\\visionforge-core-jvm-0.5.0.jar",
+        "sha256": "f4274cfd84b162ae90a1d18c1f1af8fb1ea34138208d95f3b1c7791fad3cfbfa"
+      },
+      {
+        "external": "space.kscience\\dataforge-context-jvm\\0.10.1\\e3a4fb301c0251a9b536bffd45c35681c0ba8840\\dataforge-context-jvm-0.10.1.jar",
+        "sha256": "78101436a556b07f271f120ebf258a999372b50edb7ae329fa98c55108af369d"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-test-junit5\\2.2.20\\49ae856307ab7fc0e35864099c0c1300976987f6\\kotlin-test-junit5-2.2.20.jar",
+        "sha256": "677dcbb681b33eb5df548f16171fcedf37214302a8b2d7731a37d30cdc6a20af"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-test\\2.2.20\\e8b447088d8f3cfd945177f307ec7ee524fb96\\kotlin-test-2.2.20.jar",
+        "sha256": "0054c51c672512a918440703e35ea946a8e7a210872f2196dbd6b9f2959198b0"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-datetime-jvm\\0.7.1\\81c2e0246bd28cc2dcbdf0ab53628322e66a9de9\\kotlinx-datetime-jvm-0.7.1.jar",
+        "sha256": "3b8b98657c9aff3be7f6b4b575e9f3fb9a3a1f452a801da0f438901734acdade"
+      },
+      {
+        "external": "space.kscience\\dataforge-meta-jvm\\0.10.1\\3774707a8851f9ea4770d67b64686b7cb16dfe8e\\dataforge-meta-jvm-0.10.1.jar",
+        "sha256": "04665647b6fff4260e2d81849efb568bdc9bff52bb3b20daf48f5a63602fc56e"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-serialization-json-jvm\\1.8.0\\8253bf6e8c713a3dace54493a838e0f8fd3e08fa\\kotlinx-serialization-json-jvm-1.8.0.jar",
+        "sha256": "7b7c445880cef94dc464f4733da1b33b94bee78805041ea08ae06e8507e4620e"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-serialization-core-jvm\\1.8.0\\fe5bb37ab4a3771f14c63e0c333c98bdfeb1d7cc\\kotlinx-serialization-core-jvm-1.8.0.jar",
+        "sha256": "d3c94e9d829bba6e0c4cd3ae478a40846dd49d5475d6707877be853976afe416"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-html-jvm\\0.12.0\\5848165ef07532e4b72919ac26f527c0835b7555\\kotlinx-html-jvm-0.12.0.jar",
+        "sha256": "f854126f39acbd963fd54e0cd226000a151a76f7225ee28185d52f44e262befb"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-reflect\\2.1.0\\dc3753b59b67d79b7d2f546d51e22a0ec1f082d8\\kotlin-reflect-2.1.0.jar",
+        "sha256": "b5f608edfa98a8cfa2372cc12d18ada974be1c56c1093eff06cc061f4fc088b2"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-stdlib\\2.2.20\\5380b19fa1924399b62ce3a1faffebb2b4f82272\\kotlin-stdlib-2.2.20.jar",
+        "sha256": "8836ccffd3585fadda9901244b20d42901d2f3cd581058d8434e2ffabcf3a3e7"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-engine\\5.10.2\\f1f8fe97bd58e85569205f071274d459c2c4f8cd\\junit-jupiter-engine-5.10.2.jar",
+        "sha256": "b6df35da750a546ae932376f11b3c0df841f0c90c7cb2944cd39adb432886e4b"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-params\\5.10.2\\359132c82a9d3fa87a325db6edd33b5fdc67a3d8\\junit-jupiter-params-5.10.2.jar",
+        "sha256": "edb1e43ff0b8067626ffb55e5e9eeca1d9ab2478141a7c7f253d115b29cc7cf2"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-api\\5.10.2\\fb55d6e2bce173f35fd28422e7975539621055ef\\junit-jupiter-api-5.10.2.jar",
+        "sha256": "afff77c186cd317275803872fa5133aa801fd6ac40bd91c78a6cf8009b4b17cc"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-launcher\\1.10.2\\8125dd29e847ca274dd1a7a9ca54859acc284cb3\\junit-platform-launcher-1.10.2.jar",
+        "sha256": "aed4f42fb90ada9b347c231f13656fc09121ba20dab6dc646a6bd9d4da31e4aa"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-engine\\1.10.2\\d53bb4e0ce7f211a498705783440614bfaf0df2e\\junit-platform-engine-1.10.2.jar",
+        "sha256": "905cba9b4998ccc29d1239085a7fb1fe0e28024d7526152356d810edec0a49a3"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-commons\\1.10.2\\3197154a1f0c88da46c47a9ca27611ac7ec5d797\\junit-platform-commons-1.10.2.jar",
+        "sha256": "b56a5ec000a479df4973b18bba24c98fe0db8faa14c8907d3ef451d8c71fd8ae"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter\\5.10.2\\831c0b86ddc2ce38391c5b81ea662b0cfdc02cce\\junit-jupiter-5.10.2.jar",
+        "sha256": "263e43447f4b40f126ad6b1dcbd7df379448413bdedb8e0d240c5bcbba7c7a4f"
+      },
+      {
+        "external": "org.jetbrains\\annotations\\23.0.0\\8cc20c07506ec18e0834947b84a864bfc094484e\\annotations-23.0.0.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      },
+      {
+        "external": "org.opentest4j\\opentest4j\\1.3.0\\152ea56b3a72f655d4fd677fc0ef2596c3dd5e6e\\opentest4j-1.3.0.jar",
+        "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+      },
+      {
+        "external": "org.slf4j\\slf4j-api\\2.0.16\\172931663a09a1fa515567af5fbef00897d3c04\\slf4j-api-2.0.16.jar",
+        "sha256": "a12578dde1ba00bd9b816d388a0b879928d00bab3c83c240f7013bf4196c579a"
+      }
+    ]
+  },
+  {
+    "snapshot": "PresentationCandidate",
+    "module": ":maps-kt-charts-plotly",
+    "revisionLabel": "9295b83-presentation-only",
+    "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+    "fixtureSourceSha256": {
+      "benchmarks/src/jvmTest/kotlin/space/kscience/maps/charts/benchmarks/ChartBenchmark.kt": "2ed847e299d1ab23e2b693fb995a6096b35834d6234f58915b0ad357deec9573",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/CompositionPlotlyPipelinePerformanceTest.kt": "ddfaec4efd378d48399f6db5350120229f60dd89afc64a4646c516652ae0696a",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/CoordinateHypothesesPipelinePerformanceTest.kt": "8b3d509b449d11b3b2f854c2e9f27715d78a8a0644ac9e8eaee76a7973450957",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/LifecycleHypothesesPipelinePerformanceTest.kt": "7059a1f0cd3ef60ae722e092a8ec713e60a6c5d11f7eb8774223f9168b9811bc",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/PlotlyPipelinePerformanceTest.kt": "d9a2a60b21526eb36456d3629d4deb7d78c1db6900ea59535d9b688163859162",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/PlotlyRegressionPipelinePerformanceTest.kt": "98b7a2607dc7ee86c9da177be4ac3354eecfcc93324f02ba08e71314a4acf484"
+    },
+    "runtimeArtifacts": [
+      {
+        "entry": "/entry-0",
+        "sha256": "37019fd0209b8c087a67762ce73e3cf7ada22f270b93d92c0b7af0d7f2625af4"
+      },
+      {
+        "entry": "/entry-1",
+        "sha256": "f6ba502f05e237ee780df2ae8f3ca647120cb6d9d55203ab820928f99c785a83"
+      },
+      {
+        "entry": "/entry-2.jar",
+        "sha256": "63bc0795a5cf64a7076523f1adcdd2cd4d1f9606ff95e883b64f78fb5a0ff9fe"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-coroutines-core-jvm\\1.10.2\\4a9f78ef49483748e2c129f3d124b8fa249dafbf\\kotlinx-coroutines-core-jvm-1.10.2.jar",
+        "sha256": "5ca175b38df331fd64155b35cd8cae1251fa9ee369709b36d42e0a288ccce3fd"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-coroutines-test-jvm\\1.10.2\\deb87732ba15dc455f08af4b120fca0d96d6cb5f\\kotlinx-coroutines-test-jvm-1.10.2.jar",
+        "sha256": "590a549f8c1db590c9d98a8a20424a1f581a34162a369e6a6bd884ce7d36d3d7"
+      },
+      {
+        "external": "space.kscience\\plotly-kt-core-jvm\\0.5.0\\23b662b98b0a27d6048556dcddb71c421bc3cc14\\plotly-kt-core-jvm-0.5.0.jar",
+        "sha256": "3c3efb0e9fb629142629153ce991e98cb8b53a98063279bc25c095e98c03fe49"
+      },
+      {
+        "external": "space.kscience\\visionforge-core-jvm\\0.5.0\\7f21c4fc8edd8f4004fdbbf9023a1756f9211fcb\\visionforge-core-jvm-0.5.0.jar",
+        "sha256": "f4274cfd84b162ae90a1d18c1f1af8fb1ea34138208d95f3b1c7791fad3cfbfa"
+      },
+      {
+        "external": "space.kscience\\dataforge-context-jvm\\0.10.1\\e3a4fb301c0251a9b536bffd45c35681c0ba8840\\dataforge-context-jvm-0.10.1.jar",
+        "sha256": "78101436a556b07f271f120ebf258a999372b50edb7ae329fa98c55108af369d"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-test-junit5\\2.2.20\\49ae856307ab7fc0e35864099c0c1300976987f6\\kotlin-test-junit5-2.2.20.jar",
+        "sha256": "677dcbb681b33eb5df548f16171fcedf37214302a8b2d7731a37d30cdc6a20af"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-test\\2.2.20\\e8b447088d8f3cfd945177f307ec7ee524fb96\\kotlin-test-2.2.20.jar",
+        "sha256": "0054c51c672512a918440703e35ea946a8e7a210872f2196dbd6b9f2959198b0"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-datetime-jvm\\0.7.1\\81c2e0246bd28cc2dcbdf0ab53628322e66a9de9\\kotlinx-datetime-jvm-0.7.1.jar",
+        "sha256": "3b8b98657c9aff3be7f6b4b575e9f3fb9a3a1f452a801da0f438901734acdade"
+      },
+      {
+        "external": "space.kscience\\dataforge-meta-jvm\\0.10.1\\3774707a8851f9ea4770d67b64686b7cb16dfe8e\\dataforge-meta-jvm-0.10.1.jar",
+        "sha256": "04665647b6fff4260e2d81849efb568bdc9bff52bb3b20daf48f5a63602fc56e"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-serialization-json-jvm\\1.8.0\\8253bf6e8c713a3dace54493a838e0f8fd3e08fa\\kotlinx-serialization-json-jvm-1.8.0.jar",
+        "sha256": "7b7c445880cef94dc464f4733da1b33b94bee78805041ea08ae06e8507e4620e"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-serialization-core-jvm\\1.8.0\\fe5bb37ab4a3771f14c63e0c333c98bdfeb1d7cc\\kotlinx-serialization-core-jvm-1.8.0.jar",
+        "sha256": "d3c94e9d829bba6e0c4cd3ae478a40846dd49d5475d6707877be853976afe416"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-html-jvm\\0.12.0\\5848165ef07532e4b72919ac26f527c0835b7555\\kotlinx-html-jvm-0.12.0.jar",
+        "sha256": "f854126f39acbd963fd54e0cd226000a151a76f7225ee28185d52f44e262befb"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-reflect\\2.1.0\\dc3753b59b67d79b7d2f546d51e22a0ec1f082d8\\kotlin-reflect-2.1.0.jar",
+        "sha256": "b5f608edfa98a8cfa2372cc12d18ada974be1c56c1093eff06cc061f4fc088b2"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-stdlib\\2.2.20\\5380b19fa1924399b62ce3a1faffebb2b4f82272\\kotlin-stdlib-2.2.20.jar",
+        "sha256": "8836ccffd3585fadda9901244b20d42901d2f3cd581058d8434e2ffabcf3a3e7"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-engine\\5.10.2\\f1f8fe97bd58e85569205f071274d459c2c4f8cd\\junit-jupiter-engine-5.10.2.jar",
+        "sha256": "b6df35da750a546ae932376f11b3c0df841f0c90c7cb2944cd39adb432886e4b"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-params\\5.10.2\\359132c82a9d3fa87a325db6edd33b5fdc67a3d8\\junit-jupiter-params-5.10.2.jar",
+        "sha256": "edb1e43ff0b8067626ffb55e5e9eeca1d9ab2478141a7c7f253d115b29cc7cf2"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-api\\5.10.2\\fb55d6e2bce173f35fd28422e7975539621055ef\\junit-jupiter-api-5.10.2.jar",
+        "sha256": "afff77c186cd317275803872fa5133aa801fd6ac40bd91c78a6cf8009b4b17cc"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-launcher\\1.10.2\\8125dd29e847ca274dd1a7a9ca54859acc284cb3\\junit-platform-launcher-1.10.2.jar",
+        "sha256": "aed4f42fb90ada9b347c231f13656fc09121ba20dab6dc646a6bd9d4da31e4aa"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-engine\\1.10.2\\d53bb4e0ce7f211a498705783440614bfaf0df2e\\junit-platform-engine-1.10.2.jar",
+        "sha256": "905cba9b4998ccc29d1239085a7fb1fe0e28024d7526152356d810edec0a49a3"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-commons\\1.10.2\\3197154a1f0c88da46c47a9ca27611ac7ec5d797\\junit-platform-commons-1.10.2.jar",
+        "sha256": "b56a5ec000a479df4973b18bba24c98fe0db8faa14c8907d3ef451d8c71fd8ae"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter\\5.10.2\\831c0b86ddc2ce38391c5b81ea662b0cfdc02cce\\junit-jupiter-5.10.2.jar",
+        "sha256": "263e43447f4b40f126ad6b1dcbd7df379448413bdedb8e0d240c5bcbba7c7a4f"
+      },
+      {
+        "external": "org.jetbrains\\annotations\\23.0.0\\8cc20c07506ec18e0834947b84a864bfc094484e\\annotations-23.0.0.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      },
+      {
+        "external": "org.opentest4j\\opentest4j\\1.3.0\\152ea56b3a72f655d4fd677fc0ef2596c3dd5e6e\\opentest4j-1.3.0.jar",
+        "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+      },
+      {
+        "external": "org.slf4j\\slf4j-api\\2.0.16\\172931663a09a1fa515567af5fbef00897d3c04\\slf4j-api-2.0.16.jar",
+        "sha256": "a12578dde1ba00bd9b816d388a0b879928d00bab3c83c240f7013bf4196c579a"
+      }
+    ]
+  },
+  {
+    "snapshot": "ProfileC0",
+    "module": ":maps-kt-charts-plotly",
+    "revisionLabel": "C0-with-profile-harness",
+    "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+    "fixtureSourceSha256": {
+      "benchmarks/src/jvmTest/kotlin/space/kscience/maps/charts/benchmarks/ChartBenchmark.kt": "2ed847e299d1ab23e2b693fb995a6096b35834d6234f58915b0ad357deec9573",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/CompositionPlotlyPipelinePerformanceTest.kt": "ddfaec4efd378d48399f6db5350120229f60dd89afc64a4646c516652ae0696a",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/CoordinateHypothesesPipelinePerformanceTest.kt": "8b3d509b449d11b3b2f854c2e9f27715d78a8a0644ac9e8eaee76a7973450957",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/LifecycleHypothesesPipelinePerformanceTest.kt": "7059a1f0cd3ef60ae722e092a8ec713e60a6c5d11f7eb8774223f9168b9811bc",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/PlotlyPipelinePerformanceTest.kt": "d9a2a60b21526eb36456d3629d4deb7d78c1db6900ea59535d9b688163859162",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/PlotlyRegressionPipelinePerformanceTest.kt": "98b7a2607dc7ee86c9da177be4ac3354eecfcc93324f02ba08e71314a4acf484"
+    },
+    "runtimeArtifacts": [
+      {
+        "entry": "lotly/entry-0",
+        "sha256": "8654e56123e88a6ad9b0a631c5e459a61849b7958a31519fb1871b83dc1ad488"
+      },
+      {
+        "external": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\C0\\maps-kt-charts-plotly\\entry-1",
+        "sha256": "36e6acf78872c9a17c1c0a22c99b673db923f12fc3a616b9f9cfcf66896d8554"
+      },
+      {
+        "external": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\C0\\maps-kt-charts-plotly\\entry-2.jar",
+        "sha256": "db5cc5eaf5e4be307312496db39ba05eb9c2f3ea4c120b86d03e0b008333ad7a"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-coroutines-core-jvm\\1.10.2\\4a9f78ef49483748e2c129f3d124b8fa249dafbf\\kotlinx-coroutines-core-jvm-1.10.2.jar",
+        "sha256": "5ca175b38df331fd64155b35cd8cae1251fa9ee369709b36d42e0a288ccce3fd"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-coroutines-test-jvm\\1.10.2\\deb87732ba15dc455f08af4b120fca0d96d6cb5f\\kotlinx-coroutines-test-jvm-1.10.2.jar",
+        "sha256": "590a549f8c1db590c9d98a8a20424a1f581a34162a369e6a6bd884ce7d36d3d7"
+      },
+      {
+        "external": "space.kscience\\plotly-kt-core-jvm\\0.5.0\\23b662b98b0a27d6048556dcddb71c421bc3cc14\\plotly-kt-core-jvm-0.5.0.jar",
+        "sha256": "3c3efb0e9fb629142629153ce991e98cb8b53a98063279bc25c095e98c03fe49"
+      },
+      {
+        "external": "space.kscience\\visionforge-core-jvm\\0.5.0\\7f21c4fc8edd8f4004fdbbf9023a1756f9211fcb\\visionforge-core-jvm-0.5.0.jar",
+        "sha256": "f4274cfd84b162ae90a1d18c1f1af8fb1ea34138208d95f3b1c7791fad3cfbfa"
+      },
+      {
+        "external": "space.kscience\\dataforge-context-jvm\\0.10.1\\e3a4fb301c0251a9b536bffd45c35681c0ba8840\\dataforge-context-jvm-0.10.1.jar",
+        "sha256": "78101436a556b07f271f120ebf258a999372b50edb7ae329fa98c55108af369d"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-test-junit5\\2.2.20\\49ae856307ab7fc0e35864099c0c1300976987f6\\kotlin-test-junit5-2.2.20.jar",
+        "sha256": "677dcbb681b33eb5df548f16171fcedf37214302a8b2d7731a37d30cdc6a20af"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-test\\2.2.20\\e8b447088d8f3cfd945177f307ec7ee524fb96\\kotlin-test-2.2.20.jar",
+        "sha256": "0054c51c672512a918440703e35ea946a8e7a210872f2196dbd6b9f2959198b0"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-datetime-jvm\\0.7.1\\81c2e0246bd28cc2dcbdf0ab53628322e66a9de9\\kotlinx-datetime-jvm-0.7.1.jar",
+        "sha256": "3b8b98657c9aff3be7f6b4b575e9f3fb9a3a1f452a801da0f438901734acdade"
+      },
+      {
+        "external": "space.kscience\\dataforge-meta-jvm\\0.10.1\\3774707a8851f9ea4770d67b64686b7cb16dfe8e\\dataforge-meta-jvm-0.10.1.jar",
+        "sha256": "04665647b6fff4260e2d81849efb568bdc9bff52bb3b20daf48f5a63602fc56e"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-serialization-json-jvm\\1.8.0\\8253bf6e8c713a3dace54493a838e0f8fd3e08fa\\kotlinx-serialization-json-jvm-1.8.0.jar",
+        "sha256": "7b7c445880cef94dc464f4733da1b33b94bee78805041ea08ae06e8507e4620e"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-serialization-core-jvm\\1.8.0\\fe5bb37ab4a3771f14c63e0c333c98bdfeb1d7cc\\kotlinx-serialization-core-jvm-1.8.0.jar",
+        "sha256": "d3c94e9d829bba6e0c4cd3ae478a40846dd49d5475d6707877be853976afe416"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-html-jvm\\0.12.0\\5848165ef07532e4b72919ac26f527c0835b7555\\kotlinx-html-jvm-0.12.0.jar",
+        "sha256": "f854126f39acbd963fd54e0cd226000a151a76f7225ee28185d52f44e262befb"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-reflect\\2.1.0\\dc3753b59b67d79b7d2f546d51e22a0ec1f082d8\\kotlin-reflect-2.1.0.jar",
+        "sha256": "b5f608edfa98a8cfa2372cc12d18ada974be1c56c1093eff06cc061f4fc088b2"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-stdlib\\2.2.20\\5380b19fa1924399b62ce3a1faffebb2b4f82272\\kotlin-stdlib-2.2.20.jar",
+        "sha256": "8836ccffd3585fadda9901244b20d42901d2f3cd581058d8434e2ffabcf3a3e7"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-engine\\5.10.2\\f1f8fe97bd58e85569205f071274d459c2c4f8cd\\junit-jupiter-engine-5.10.2.jar",
+        "sha256": "b6df35da750a546ae932376f11b3c0df841f0c90c7cb2944cd39adb432886e4b"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-params\\5.10.2\\359132c82a9d3fa87a325db6edd33b5fdc67a3d8\\junit-jupiter-params-5.10.2.jar",
+        "sha256": "edb1e43ff0b8067626ffb55e5e9eeca1d9ab2478141a7c7f253d115b29cc7cf2"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-api\\5.10.2\\fb55d6e2bce173f35fd28422e7975539621055ef\\junit-jupiter-api-5.10.2.jar",
+        "sha256": "afff77c186cd317275803872fa5133aa801fd6ac40bd91c78a6cf8009b4b17cc"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-launcher\\1.10.2\\8125dd29e847ca274dd1a7a9ca54859acc284cb3\\junit-platform-launcher-1.10.2.jar",
+        "sha256": "aed4f42fb90ada9b347c231f13656fc09121ba20dab6dc646a6bd9d4da31e4aa"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-engine\\1.10.2\\d53bb4e0ce7f211a498705783440614bfaf0df2e\\junit-platform-engine-1.10.2.jar",
+        "sha256": "905cba9b4998ccc29d1239085a7fb1fe0e28024d7526152356d810edec0a49a3"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-commons\\1.10.2\\3197154a1f0c88da46c47a9ca27611ac7ec5d797\\junit-platform-commons-1.10.2.jar",
+        "sha256": "b56a5ec000a479df4973b18bba24c98fe0db8faa14c8907d3ef451d8c71fd8ae"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter\\5.10.2\\831c0b86ddc2ce38391c5b81ea662b0cfdc02cce\\junit-jupiter-5.10.2.jar",
+        "sha256": "263e43447f4b40f126ad6b1dcbd7df379448413bdedb8e0d240c5bcbba7c7a4f"
+      },
+      {
+        "external": "org.jetbrains\\annotations\\23.0.0\\8cc20c07506ec18e0834947b84a864bfc094484e\\annotations-23.0.0.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      },
+      {
+        "external": "org.opentest4j\\opentest4j\\1.3.0\\152ea56b3a72f655d4fd677fc0ef2596c3dd5e6e\\opentest4j-1.3.0.jar",
+        "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+      },
+      {
+        "external": "org.slf4j\\slf4j-api\\2.0.16\\172931663a09a1fa515567af5fbef00897d3c04\\slf4j-api-2.0.16.jar",
+        "sha256": "a12578dde1ba00bd9b816d388a0b879928d00bab3c83c240f7013bf4196c579a"
+      }
+    ]
+  },
+  {
+    "snapshot": "ProfileHarness",
+    "module": ":maps-kt-charts-plotly",
+    "revisionLabel": "9295b83-profiling-harness",
+    "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+    "fixtureSourceSha256": {
+      "benchmarks/src/jvmTest/kotlin/space/kscience/maps/charts/benchmarks/ChartBenchmark.kt": "2ed847e299d1ab23e2b693fb995a6096b35834d6234f58915b0ad357deec9573",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/CompositionPlotlyPipelinePerformanceTest.kt": "ddfaec4efd378d48399f6db5350120229f60dd89afc64a4646c516652ae0696a",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/CoordinateHypothesesPipelinePerformanceTest.kt": "8b3d509b449d11b3b2f854c2e9f27715d78a8a0644ac9e8eaee76a7973450957",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/LifecycleHypothesesPipelinePerformanceTest.kt": "7059a1f0cd3ef60ae722e092a8ec713e60a6c5d11f7eb8774223f9168b9811bc",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/PlotlyPipelinePerformanceTest.kt": "d9a2a60b21526eb36456d3629d4deb7d78c1db6900ea59535d9b688163859162",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/PlotlyRegressionPipelinePerformanceTest.kt": "98b7a2607dc7ee86c9da177be4ac3354eecfcc93324f02ba08e71314a4acf484"
+    },
+    "runtimeArtifacts": [
+      {
+        "entry": "/entry-0",
+        "sha256": "8654e56123e88a6ad9b0a631c5e459a61849b7958a31519fb1871b83dc1ad488"
+      },
+      {
+        "entry": "/entry-1",
+        "sha256": "babe603234e923f4bc11865e43eaa96dbcd5ccd829b65e10c569dc96ae58762a"
+      },
+      {
+        "entry": "/entry-2.jar",
+        "sha256": "63bc0795a5cf64a7076523f1adcdd2cd4d1f9606ff95e883b64f78fb5a0ff9fe"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-coroutines-core-jvm\\1.10.2\\4a9f78ef49483748e2c129f3d124b8fa249dafbf\\kotlinx-coroutines-core-jvm-1.10.2.jar",
+        "sha256": "5ca175b38df331fd64155b35cd8cae1251fa9ee369709b36d42e0a288ccce3fd"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-coroutines-test-jvm\\1.10.2\\deb87732ba15dc455f08af4b120fca0d96d6cb5f\\kotlinx-coroutines-test-jvm-1.10.2.jar",
+        "sha256": "590a549f8c1db590c9d98a8a20424a1f581a34162a369e6a6bd884ce7d36d3d7"
+      },
+      {
+        "external": "space.kscience\\plotly-kt-core-jvm\\0.5.0\\23b662b98b0a27d6048556dcddb71c421bc3cc14\\plotly-kt-core-jvm-0.5.0.jar",
+        "sha256": "3c3efb0e9fb629142629153ce991e98cb8b53a98063279bc25c095e98c03fe49"
+      },
+      {
+        "external": "space.kscience\\visionforge-core-jvm\\0.5.0\\7f21c4fc8edd8f4004fdbbf9023a1756f9211fcb\\visionforge-core-jvm-0.5.0.jar",
+        "sha256": "f4274cfd84b162ae90a1d18c1f1af8fb1ea34138208d95f3b1c7791fad3cfbfa"
+      },
+      {
+        "external": "space.kscience\\dataforge-context-jvm\\0.10.1\\e3a4fb301c0251a9b536bffd45c35681c0ba8840\\dataforge-context-jvm-0.10.1.jar",
+        "sha256": "78101436a556b07f271f120ebf258a999372b50edb7ae329fa98c55108af369d"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-test-junit5\\2.2.20\\49ae856307ab7fc0e35864099c0c1300976987f6\\kotlin-test-junit5-2.2.20.jar",
+        "sha256": "677dcbb681b33eb5df548f16171fcedf37214302a8b2d7731a37d30cdc6a20af"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-test\\2.2.20\\e8b447088d8f3cfd945177f307ec7ee524fb96\\kotlin-test-2.2.20.jar",
+        "sha256": "0054c51c672512a918440703e35ea946a8e7a210872f2196dbd6b9f2959198b0"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-datetime-jvm\\0.7.1\\81c2e0246bd28cc2dcbdf0ab53628322e66a9de9\\kotlinx-datetime-jvm-0.7.1.jar",
+        "sha256": "3b8b98657c9aff3be7f6b4b575e9f3fb9a3a1f452a801da0f438901734acdade"
+      },
+      {
+        "external": "space.kscience\\dataforge-meta-jvm\\0.10.1\\3774707a8851f9ea4770d67b64686b7cb16dfe8e\\dataforge-meta-jvm-0.10.1.jar",
+        "sha256": "04665647b6fff4260e2d81849efb568bdc9bff52bb3b20daf48f5a63602fc56e"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-serialization-json-jvm\\1.8.0\\8253bf6e8c713a3dace54493a838e0f8fd3e08fa\\kotlinx-serialization-json-jvm-1.8.0.jar",
+        "sha256": "7b7c445880cef94dc464f4733da1b33b94bee78805041ea08ae06e8507e4620e"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-serialization-core-jvm\\1.8.0\\fe5bb37ab4a3771f14c63e0c333c98bdfeb1d7cc\\kotlinx-serialization-core-jvm-1.8.0.jar",
+        "sha256": "d3c94e9d829bba6e0c4cd3ae478a40846dd49d5475d6707877be853976afe416"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-html-jvm\\0.12.0\\5848165ef07532e4b72919ac26f527c0835b7555\\kotlinx-html-jvm-0.12.0.jar",
+        "sha256": "f854126f39acbd963fd54e0cd226000a151a76f7225ee28185d52f44e262befb"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-reflect\\2.1.0\\dc3753b59b67d79b7d2f546d51e22a0ec1f082d8\\kotlin-reflect-2.1.0.jar",
+        "sha256": "b5f608edfa98a8cfa2372cc12d18ada974be1c56c1093eff06cc061f4fc088b2"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-stdlib\\2.2.20\\5380b19fa1924399b62ce3a1faffebb2b4f82272\\kotlin-stdlib-2.2.20.jar",
+        "sha256": "8836ccffd3585fadda9901244b20d42901d2f3cd581058d8434e2ffabcf3a3e7"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-engine\\5.10.2\\f1f8fe97bd58e85569205f071274d459c2c4f8cd\\junit-jupiter-engine-5.10.2.jar",
+        "sha256": "b6df35da750a546ae932376f11b3c0df841f0c90c7cb2944cd39adb432886e4b"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-params\\5.10.2\\359132c82a9d3fa87a325db6edd33b5fdc67a3d8\\junit-jupiter-params-5.10.2.jar",
+        "sha256": "edb1e43ff0b8067626ffb55e5e9eeca1d9ab2478141a7c7f253d115b29cc7cf2"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-api\\5.10.2\\fb55d6e2bce173f35fd28422e7975539621055ef\\junit-jupiter-api-5.10.2.jar",
+        "sha256": "afff77c186cd317275803872fa5133aa801fd6ac40bd91c78a6cf8009b4b17cc"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-launcher\\1.10.2\\8125dd29e847ca274dd1a7a9ca54859acc284cb3\\junit-platform-launcher-1.10.2.jar",
+        "sha256": "aed4f42fb90ada9b347c231f13656fc09121ba20dab6dc646a6bd9d4da31e4aa"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-engine\\1.10.2\\d53bb4e0ce7f211a498705783440614bfaf0df2e\\junit-platform-engine-1.10.2.jar",
+        "sha256": "905cba9b4998ccc29d1239085a7fb1fe0e28024d7526152356d810edec0a49a3"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-commons\\1.10.2\\3197154a1f0c88da46c47a9ca27611ac7ec5d797\\junit-platform-commons-1.10.2.jar",
+        "sha256": "b56a5ec000a479df4973b18bba24c98fe0db8faa14c8907d3ef451d8c71fd8ae"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter\\5.10.2\\831c0b86ddc2ce38391c5b81ea662b0cfdc02cce\\junit-jupiter-5.10.2.jar",
+        "sha256": "263e43447f4b40f126ad6b1dcbd7df379448413bdedb8e0d240c5bcbba7c7a4f"
+      },
+      {
+        "external": "org.jetbrains\\annotations\\23.0.0\\8cc20c07506ec18e0834947b84a864bfc094484e\\annotations-23.0.0.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      },
+      {
+        "external": "org.opentest4j\\opentest4j\\1.3.0\\152ea56b3a72f655d4fd677fc0ef2596c3dd5e6e\\opentest4j-1.3.0.jar",
+        "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+      },
+      {
+        "external": "org.slf4j\\slf4j-api\\2.0.16\\172931663a09a1fa515567af5fbef00897d3c04\\slf4j-api-2.0.16.jar",
+        "sha256": "a12578dde1ba00bd9b816d388a0b879928d00bab3c83c240f7013bf4196c579a"
+      }
+    ]
+  },
+  {
+    "snapshot": "Selected",
+    "module": ":maps-kt-charts-plotly",
+    "revisionLabel": "R0-no-accepted-candidate",
+    "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+    "fixtureSourceSha256": {
+      "benchmarks/src/jvmTest/kotlin/space/kscience/maps/charts/benchmarks/ChartBenchmark.kt": "4888d6aa7fe899fdb97ba3d1095a396eb29c921631b34852ef0b748cc359438f",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/CompositionPlotlyPipelinePerformanceTest.kt": "ddfaec4efd378d48399f6db5350120229f60dd89afc64a4646c516652ae0696a",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/CoordinateHypothesesPipelinePerformanceTest.kt": "8b3d509b449d11b3b2f854c2e9f27715d78a8a0644ac9e8eaee76a7973450957",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/LifecycleHypothesesPipelinePerformanceTest.kt": "7059a1f0cd3ef60ae722e092a8ec713e60a6c5d11f7eb8774223f9168b9811bc",
+      "maps-kt-charts-plotly/src/jvmTest/kotlin/space/kscience/maps/charts/plotly/PlotlyPipelinePerformanceTest.kt": "d9a2a60b21526eb36456d3629d4deb7d78c1db6900ea59535d9b688163859162"
+    },
+    "runtimeArtifacts": [
+      {
+        "external": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\Selected\\maps-kt-charts-plotly\\entry-0",
+        "sha256": "fd95b18355e561fe490b90c0151abe4f212819ef05512ff0a792befe8888eb9f"
+      },
+      {
+        "external": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\Selected\\maps-kt-charts-plotly\\entry-1",
+        "sha256": "babe603234e923f4bc11865e43eaa96dbcd5ccd829b65e10c569dc96ae58762a"
+      },
+      {
+        "external": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\Selected\\maps-kt-charts-plotly\\entry-2.jar",
+        "sha256": "63bc0795a5cf64a7076523f1adcdd2cd4d1f9606ff95e883b64f78fb5a0ff9fe"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-coroutines-core-jvm\\1.10.2\\4a9f78ef49483748e2c129f3d124b8fa249dafbf\\kotlinx-coroutines-core-jvm-1.10.2.jar",
+        "sha256": "5ca175b38df331fd64155b35cd8cae1251fa9ee369709b36d42e0a288ccce3fd"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-coroutines-test-jvm\\1.10.2\\deb87732ba15dc455f08af4b120fca0d96d6cb5f\\kotlinx-coroutines-test-jvm-1.10.2.jar",
+        "sha256": "590a549f8c1db590c9d98a8a20424a1f581a34162a369e6a6bd884ce7d36d3d7"
+      },
+      {
+        "external": "space.kscience\\plotly-kt-core-jvm\\0.5.0\\23b662b98b0a27d6048556dcddb71c421bc3cc14\\plotly-kt-core-jvm-0.5.0.jar",
+        "sha256": "3c3efb0e9fb629142629153ce991e98cb8b53a98063279bc25c095e98c03fe49"
+      },
+      {
+        "external": "space.kscience\\visionforge-core-jvm\\0.5.0\\7f21c4fc8edd8f4004fdbbf9023a1756f9211fcb\\visionforge-core-jvm-0.5.0.jar",
+        "sha256": "f4274cfd84b162ae90a1d18c1f1af8fb1ea34138208d95f3b1c7791fad3cfbfa"
+      },
+      {
+        "external": "space.kscience\\dataforge-context-jvm\\0.10.1\\e3a4fb301c0251a9b536bffd45c35681c0ba8840\\dataforge-context-jvm-0.10.1.jar",
+        "sha256": "78101436a556b07f271f120ebf258a999372b50edb7ae329fa98c55108af369d"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-test-junit5\\2.2.20\\49ae856307ab7fc0e35864099c0c1300976987f6\\kotlin-test-junit5-2.2.20.jar",
+        "sha256": "677dcbb681b33eb5df548f16171fcedf37214302a8b2d7731a37d30cdc6a20af"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-test\\2.2.20\\e8b447088d8f3cfd945177f307ec7ee524fb96\\kotlin-test-2.2.20.jar",
+        "sha256": "0054c51c672512a918440703e35ea946a8e7a210872f2196dbd6b9f2959198b0"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-datetime-jvm\\0.7.1\\81c2e0246bd28cc2dcbdf0ab53628322e66a9de9\\kotlinx-datetime-jvm-0.7.1.jar",
+        "sha256": "3b8b98657c9aff3be7f6b4b575e9f3fb9a3a1f452a801da0f438901734acdade"
+      },
+      {
+        "external": "space.kscience\\dataforge-meta-jvm\\0.10.1\\3774707a8851f9ea4770d67b64686b7cb16dfe8e\\dataforge-meta-jvm-0.10.1.jar",
+        "sha256": "04665647b6fff4260e2d81849efb568bdc9bff52bb3b20daf48f5a63602fc56e"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-serialization-json-jvm\\1.8.0\\8253bf6e8c713a3dace54493a838e0f8fd3e08fa\\kotlinx-serialization-json-jvm-1.8.0.jar",
+        "sha256": "7b7c445880cef94dc464f4733da1b33b94bee78805041ea08ae06e8507e4620e"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-serialization-core-jvm\\1.8.0\\fe5bb37ab4a3771f14c63e0c333c98bdfeb1d7cc\\kotlinx-serialization-core-jvm-1.8.0.jar",
+        "sha256": "d3c94e9d829bba6e0c4cd3ae478a40846dd49d5475d6707877be853976afe416"
+      },
+      {
+        "external": "org.jetbrains.kotlinx\\kotlinx-html-jvm\\0.12.0\\5848165ef07532e4b72919ac26f527c0835b7555\\kotlinx-html-jvm-0.12.0.jar",
+        "sha256": "f854126f39acbd963fd54e0cd226000a151a76f7225ee28185d52f44e262befb"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-reflect\\2.1.0\\dc3753b59b67d79b7d2f546d51e22a0ec1f082d8\\kotlin-reflect-2.1.0.jar",
+        "sha256": "b5f608edfa98a8cfa2372cc12d18ada974be1c56c1093eff06cc061f4fc088b2"
+      },
+      {
+        "external": "org.jetbrains.kotlin\\kotlin-stdlib\\2.2.20\\5380b19fa1924399b62ce3a1faffebb2b4f82272\\kotlin-stdlib-2.2.20.jar",
+        "sha256": "8836ccffd3585fadda9901244b20d42901d2f3cd581058d8434e2ffabcf3a3e7"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-engine\\5.10.2\\f1f8fe97bd58e85569205f071274d459c2c4f8cd\\junit-jupiter-engine-5.10.2.jar",
+        "sha256": "b6df35da750a546ae932376f11b3c0df841f0c90c7cb2944cd39adb432886e4b"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-params\\5.10.2\\359132c82a9d3fa87a325db6edd33b5fdc67a3d8\\junit-jupiter-params-5.10.2.jar",
+        "sha256": "edb1e43ff0b8067626ffb55e5e9eeca1d9ab2478141a7c7f253d115b29cc7cf2"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter-api\\5.10.2\\fb55d6e2bce173f35fd28422e7975539621055ef\\junit-jupiter-api-5.10.2.jar",
+        "sha256": "afff77c186cd317275803872fa5133aa801fd6ac40bd91c78a6cf8009b4b17cc"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-launcher\\1.10.2\\8125dd29e847ca274dd1a7a9ca54859acc284cb3\\junit-platform-launcher-1.10.2.jar",
+        "sha256": "aed4f42fb90ada9b347c231f13656fc09121ba20dab6dc646a6bd9d4da31e4aa"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-engine\\1.10.2\\d53bb4e0ce7f211a498705783440614bfaf0df2e\\junit-platform-engine-1.10.2.jar",
+        "sha256": "905cba9b4998ccc29d1239085a7fb1fe0e28024d7526152356d810edec0a49a3"
+      },
+      {
+        "external": "org.junit.platform\\junit-platform-commons\\1.10.2\\3197154a1f0c88da46c47a9ca27611ac7ec5d797\\junit-platform-commons-1.10.2.jar",
+        "sha256": "b56a5ec000a479df4973b18bba24c98fe0db8faa14c8907d3ef451d8c71fd8ae"
+      },
+      {
+        "external": "org.junit.jupiter\\junit-jupiter\\5.10.2\\831c0b86ddc2ce38391c5b81ea662b0cfdc02cce\\junit-jupiter-5.10.2.jar",
+        "sha256": "263e43447f4b40f126ad6b1dcbd7df379448413bdedb8e0d240c5bcbba7c7a4f"
+      },
+      {
+        "external": "org.jetbrains\\annotations\\23.0.0\\8cc20c07506ec18e0834947b84a864bfc094484e\\annotations-23.0.0.jar",
+        "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+      },
+      {
+        "external": "org.opentest4j\\opentest4j\\1.3.0\\152ea56b3a72f655d4fd677fc0ef2596c3dd5e6e\\opentest4j-1.3.0.jar",
+        "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+      },
+      {
+        "external": "org.slf4j\\slf4j-api\\2.0.16\\172931663a09a1fa515567af5fbef00897d3c04\\slf4j-api-2.0.16.jar",
+        "sha256": "a12578dde1ba00bd9b816d388a0b879928d00bab3c83c240f7013bf4196c579a"
+      }
+    ]
+  }
+]

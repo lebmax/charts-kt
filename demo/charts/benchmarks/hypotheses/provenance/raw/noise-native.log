@@ -1,0 +1,139 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts-core:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,f3e933f,maps-kt-charts-core
+
+TraversalHypothesesPipelinePerformanceTest > traversalScenarios() STANDARD_OUT
+    CHART_PERF,traversal.indexed.n100000,8370,119476,112000,145900,74,0,true
+    CHART_PERF,traversal.iterator.n100000,8066,123979,111000,212500,48,0,true
+    CHART_PERF,traversal.iterator.n600.control,2436972,410,300,400,48,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,f3e933f,maps-kt-charts-core
+
+TraversalHypothesesPipelinePerformanceTest > traversalScenarios() STANDARD_OUT
+    CHART_PERF,traversal.indexed.n100000,8232,121485,114200,143400,75,0,true
+    CHART_PERF,traversal.iterator.n100000,8301,120472,111000,156400,48,0,true
+    CHART_PERF,traversal.iterator.n600.control,2413228,414,300,400,48,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,f3e933f,maps-kt-charts-core
+
+TraversalHypothesesPipelinePerformanceTest > traversalScenarios() STANDARD_OUT
+    CHART_PERF,traversal.indexed.n100000,8704,114896,107700,137700,72,0,true
+    CHART_PERF,traversal.iterator.n100000,8499,117664,106600,181700,48,0,true
+    CHART_PERF,traversal.iterator.n600.control,2355397,424,300,400,48,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,f3e933f,maps-kt-charts-core
+
+TraversalHypothesesPipelinePerformanceTest > traversalScenarios() STANDARD_OUT
+    CHART_PERF,traversal.indexed.n100000,8445,118423,107600,176500,73,0,true
+    CHART_PERF,traversal.iterator.n100000,8342,119886,106800,178200,48,0,true
+    CHART_PERF,traversal.iterator.n600.control,2410408,414,300,400,48,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,f3e933f,maps-kt-charts-core
+
+TraversalHypothesesPipelinePerformanceTest > traversalScenarios() STANDARD_OUT
+    CHART_PERF,traversal.indexed.n100000,8421,118761,110000,148100,74,0,true
+    CHART_PERF,traversal.iterator.n100000,8637,115787,106700,147800,48,0,true
+    CHART_PERF,traversal.iterator.n600.control,1358222,736,700,700,48,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,f3e933f,maps-kt-charts-core
+
+TraversalHypothesesPipelinePerformanceTest > traversalScenarios() STANDARD_OUT
+    CHART_PERF,traversal.indexed.n100000,8592,116393,108700,140700,73,0,true
+    CHART_PERF,traversal.iterator.n100000,8594,116369,106800,156400,48,0,true
+    CHART_PERF,traversal.iterator.n600.control,2363832,423,300,500,48,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,f3e933f,maps-kt-charts-core
+
+TraversalHypothesesPipelinePerformanceTest > traversalScenarios() STANDARD_OUT
+    CHART_PERF,traversal.indexed.n100000,8338,119943,110800,160700,74,0,true
+    CHART_PERF,traversal.iterator.n100000,8376,119394,107000,195800,48,0,true
+    CHART_PERF,traversal.iterator.n600.control,2508936,398,300,400,48,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,f3e933f,maps-kt-charts-core
+
+TraversalHypothesesPipelinePerformanceTest > traversalScenarios() STANDARD_OUT
+    CHART_PERF,traversal.indexed.n100000,8407,118949,107700,173600,74,0,true
+    CHART_PERF,traversal.iterator.n100000,8677,115252,106700,144300,48,0,true
+    CHART_PERF,traversal.iterator.n600.control,1289885,775,700,800,48,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,f3e933f,maps-kt-charts-core
+
+TraversalHypothesesPipelinePerformanceTest > traversalScenarios() STANDARD_OUT
+    CHART_PERF,traversal.indexed.n100000,8278,120802,115200,138300,74,0,true
+    CHART_PERF,traversal.iterator.n100000,8519,117399,107000,162000,48,0,true
+    CHART_PERF,traversal.iterator.n600.control,1291871,774,700,900,48,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,f3e933f,maps-kt-charts-core
+
+TraversalHypothesesPipelinePerformanceTest > traversalScenarios() STANDARD_OUT
+    CHART_PERF,traversal.indexed.n100000,8156,122616,111000,195600,75,0,true
+    CHART_PERF,traversal.iterator.n100000,8405,118984,108900,163000,48,0,true
+    CHART_PERF,traversal.iterator.n600.control,1363230,733,600,700,48,0,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 17s
+10 actionable tasks: 10 executed

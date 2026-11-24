@@ -93,12 +93,21 @@ public fun decimateLineIndices(data: XyData, request: LineDecimationRequest): Li
         if (maxIndices[bucket] == -1 || data.yAt(index) > data.yAt(maxIndices[bucket])) maxIndices[bucket] = index
     }
 
-    return buildSet {
-        add(start)
-        add(end)
-        minIndices.filter { it >= 0 }.forEach(::add)
-        maxIndices.filter { it >= 0 }.forEach(::add)
-    }.sorted()
+    // Sorted X makes bucket order match source-index order.
+    val selected = ArrayList<Int>(2 + bucketCount * 2)
+    selected.add(start)
+    for (bucket in 0 until bucketCount) {
+        val minIndex = minIndices[bucket]
+        val maxIndex = maxIndices[bucket]
+        if (minIndex >= 0 && maxIndex >= 0) {
+            val first = minOf(minIndex, maxIndex)
+            val second = maxOf(minIndex, maxIndex)
+            if (first > selected.last()) selected.add(first)
+            if (second > selected.last()) selected.add(second)
+        }
+    }
+    if (end > selected.last()) selected.add(end)
+    return selected
 }
 
 private fun XyData.lowerBound(value: Double): Int {

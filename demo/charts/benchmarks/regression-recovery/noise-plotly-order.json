@@ -1,0 +1,72 @@
+[
+  {
+    "taskRun": "1",
+    "pair": "1",
+    "variant": "baseline",
+    "revision": "0a0728f",
+    "module": "maps-kt-charts-plotly",
+    "processId": 30340,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "2",
+    "pair": "1",
+    "variant": "candidate",
+    "revision": "0a0728f",
+    "module": "maps-kt-charts-plotly",
+    "processId": 23828,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "3",
+    "pair": "2",
+    "variant": "candidate",
+    "revision": "0a0728f",
+    "module": "maps-kt-charts-plotly",
+    "processId": 47016,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "4",
+    "pair": "2",
+    "variant": "baseline",
+    "revision": "0a0728f",
+    "module": "maps-kt-charts-plotly",
+    "processId": 19404,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "5",
+    "pair": "3",
+    "variant": "baseline",
+    "revision": "0a0728f",
+    "module": "maps-kt-charts-plotly",
+    "processId": 24608,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "6",
+    "pair": "3",
+    "variant": "candidate",
+    "revision": "0a0728f",
+    "module": "maps-kt-charts-plotly",
+    "processId": 9832,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "7",
+    "pair": "4",
+    "variant": "candidate",
+    "revision": "0a0728f",
+    "module": "maps-kt-charts-plotly",
+    "processId": 18004,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  }
+]

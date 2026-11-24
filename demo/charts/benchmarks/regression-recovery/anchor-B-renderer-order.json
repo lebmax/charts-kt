@@ -1,0 +1,102 @@
+[
+  {
+    "taskRun": "1",
+    "pair": "1",
+    "variant": "baseline",
+    "revision": "f3e933f",
+    "module": "maps-kt-charts",
+    "processId": 45156,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "2",
+    "pair": "1",
+    "variant": "candidate",
+    "revision": "4619ad6",
+    "module": "maps-kt-charts",
+    "processId": 48164,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "3",
+    "pair": "2",
+    "variant": "candidate",
+    "revision": "4619ad6",
+    "module": "maps-kt-charts",
+    "processId": 42272,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "4",
+    "pair": "2",
+    "variant": "baseline",
+    "revision": "f3e933f",
+    "module": "maps-kt-charts",
+    "processId": 28692,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "5",
+    "pair": "3",
+    "variant": "baseline",
+    "revision": "f3e933f",
+    "module": "maps-kt-charts",
+    "processId": 32352,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "6",
+    "pair": "3",
+    "variant": "candidate",
+    "revision": "4619ad6",
+    "module": "maps-kt-charts",
+    "processId": 34320,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "7",
+    "pair": "4",
+    "variant": "candidate",
+    "revision": "4619ad6",
+    "module": "maps-kt-charts",
+    "processId": 21892,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "8",
+    "pair": "4",
+    "variant": "baseline",
+    "revision": "f3e933f",
+    "module": "maps-kt-charts",
+    "processId": 22084,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "9",
+    "pair": "5",
+    "variant": "baseline",
+    "revision": "f3e933f",
+    "module": "maps-kt-charts",
+    "processId": 29372,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  },
+  {
+    "taskRun": "10",
+    "pair": "5",
+    "variant": "candidate",
+    "revision": "4619ad6",
+    "module": "maps-kt-charts",
+    "processId": 16604,
+    "javaVersion": "17.0.18",
+    "maxHeapBytes": 1073741824
+  }
+]

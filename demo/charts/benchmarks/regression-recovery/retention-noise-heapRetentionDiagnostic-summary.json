@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "current_only",
+    "beforeDeltaBytes": {
+      "min": 3318776,
+      "median": 3359952,
+      "max": 3380568
+    },
+    "afterDeltaBytes": {
+      "min": 3319688,
+      "median": 3358520,
+      "max": 3377872
+    },
+    "deltaRatio": 0.9995738034352871,
+    "note": "Used-heap delta after requested GC; not an exact object-graph size or native-memory measurement."
+  },
+  {
+    "scenario": "retained_snapshots",
+    "beforeDeltaBytes": {
+      "min": 3750440,
+      "median": 3751112,
+      "max": 3803192
+    },
+    "afterDeltaBytes": {
+      "min": 3750728,
+      "median": 3750864,
+      "max": 3751576
+    },
+    "deltaRatio": 0.999933886271591,
+    "note": "Used-heap delta after requested GC; not an exact object-graph size or native-memory measurement."
+  }
+]

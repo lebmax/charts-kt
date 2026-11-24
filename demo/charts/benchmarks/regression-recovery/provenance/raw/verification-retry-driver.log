@@ -1,0 +1,5 @@
+Verified alltests-plotly: build\chart-regression\verification-retry\verify-alltests-plotly.log
+Verified api: build\chart-regression\verification-retry\verify-api.log
+Verified demo-compile: build\chart-regression\verification-retry\verify-demo-compile.log
+Verified wasm-distribution: build\chart-regression\verification-retry\verify-wasm-distribution.log
+Verified root-build: build\chart-regression\verification-retry\verify-root-build.log

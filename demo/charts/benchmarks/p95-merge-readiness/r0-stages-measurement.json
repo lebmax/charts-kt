@@ -1,0 +1,739 @@
+{
+  "inputSha256": "01da939d481ba183648857e9a0defb6ef4fb7b94189242c986fef88e3b251f6d",
+  "interval": "measurement",
+  "note": "One instrumented JVM, measurement interval only, scenario thread only. Allocation weights are sampled estimates, not object counts or exact B/op. Millisecond timestamp filtering can include boundary samples. Truncated stacks and JFR overhead limit attribution; not a paired timing result.",
+  "scenarios": [
+    {
+      "scenario": "diagnostic.plotly.style.spec-construction",
+      "duration": "PT1.007072S",
+      "allocationSamples": 281,
+      "sampledAllocationWeight": 4504173112,
+      "allocationClasses": [
+        {
+          "name": "java/util/LinkedHashMap$LinkedKeyIterator",
+          "value": 1502737784
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartAxis",
+          "value": 976058904
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartTheme",
+          "value": 827950712
+        },
+        {
+          "name": "space/kscience/maps/charts/LineChartLayer",
+          "value": 291694232
+        },
+        {
+          "name": "[Ljava/util/HashMap$Node;",
+          "value": 267604080
+        },
+        {
+          "name": "java/util/LinkedHashMap",
+          "value": 223090512
+        },
+        {
+          "name": "java/util/ArrayList",
+          "value": 204761776
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartSpec",
+          "value": 204238192
+        },
+        {
+          "name": "[J",
+          "value": 6036920
+        }
+      ],
+      "allocationSites": [
+        {
+          "name": "java/util/LinkedHashMap$LinkedKeySet.iterator",
+          "value": 1502737784
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartSpecBuilder.<init>",
+          "value": 976058904
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartTheme$Companion.plotlyLight",
+          "value": 827950712
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartSpecBuilder.line",
+          "value": 291694232
+        },
+        {
+          "name": "java/util/HashMap.resize",
+          "value": 267604080
+        },
+        {
+          "name": "java/util/HashSet.<init>",
+          "value": 223090512
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartSpec.<init>",
+          "value": 204761776
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartSpecBuilder.build",
+          "value": 204238192
+        },
+        {
+          "name": "java/util/Arrays.copyOf",
+          "value": 6036920
+        }
+      ],
+      "allocationFirstChartOrDateFrame": [
+        {
+          "name": "space/kscience/maps/charts/ChartSpec.<init>",
+          "value": 2198194152
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartSpecBuilder.<init>",
+          "value": 976058904
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartTheme$Companion.plotlyLight",
+          "value": 827950712
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartSpecBuilder.line",
+          "value": 291694232
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartSpecBuilder.build",
+          "value": 204238192
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.measure",
+          "value": 6036920
+        }
+      ],
+      "executionSamples": 20,
+      "executionTopFrames": [
+        {
+          "name": "space/kscience/maps/charts/ChartSpec.<init>",
+          "value": 7
+        },
+        {
+          "name": "java/util/HashSet.iterator",
+          "value": 4
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.measure",
+          "value": 2
+        },
+        {
+          "name": "kotlin/jvm/internal/Intrinsics.checkNotNullParameter",
+          "value": 1
+        },
+        {
+          "name": "java/util/HashMap.tableSizeFor",
+          "value": 1
+        },
+        {
+          "name": "java/util/HashMap.resize",
+          "value": 1
+        },
+        {
+          "name": "kotlin/collections/AbstractList$IteratorImpl.hasNext",
+          "value": 1
+        },
+        {
+          "name": "java/util/LinkedHashMap.linkNodeLast",
+          "value": 1
+        },
+        {
+          "name": "java/util/LinkedHashMap$LinkedHashIterator.nextNode",
+          "value": 1
+        },
+        {
+          "name": "java/util/ArrayList.add",
+          "value": 1
+        }
+      ],
+      "executionFirstChartOrDateFrame": [
+        {
+          "name": "space/kscience/maps/charts/ChartSpec.<init>",
+          "value": 18
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.measure",
+          "value": 2
+        }
+      ],
+      "executionMetadataAncestors": 0,
+      "executionTruncatedStacks": 0,
+      "executionMaximumFrames": 28
+    },
+    {
+      "scenario": "diagnostic.plotly.style.sync-validate-publish.prebuilt",
+      "duration": "PT1.0009143S",
+      "allocationSamples": 294,
+      "sampledAllocationWeight": 2301562120,
+      "allocationClasses": [
+        {
+          "name": "[Ljava/lang/Object;",
+          "value": 754647184
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartRange",
+          "value": 577391544
+        },
+        {
+          "name": "space.kscience.maps.charts.ResolvedChart$$Lambda$280+0x0000029ba21c70c0/795326519",
+          "value": 397486520
+        },
+        {
+          "name": "java/util/ArrayList",
+          "value": 367793832
+        },
+        {
+          "name": "space/kscience/maps/charts/ResolvedChart",
+          "value": 204243040
+        }
+      ],
+      "allocationSites": [
+        {
+          "name": "space/kscience/maps/charts/ChartBounds$Companion.wrap",
+          "value": 577391544
+        },
+        {
+          "name": "java/util/ArrayList.grow",
+          "value": 550405440
+        },
+        {
+          "name": "java/lang/invoke/DirectMethodHandle.allocateInstance",
+          "value": 397486520
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartResolutionKt.resolveChart",
+          "value": 204243040
+        },
+        {
+          "name": "java/util/Arrays.copyOf",
+          "value": 204241744
+        },
+        {
+          "name": "kotlin/collections/CollectionsKt___CollectionsKt.toMutableList",
+          "value": 193768752
+        },
+        {
+          "name": "space/kscience/maps/charts/ResolvedChart.dataBounds_delegate$lambda$0",
+          "value": 174025080
+        }
+      ],
+      "allocationFirstChartOrDateFrame": [
+        {
+          "name": "space/kscience/maps/charts/ResolvedChart.dataBounds_delegate$lambda$0",
+          "value": 1122441016
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartBounds$Companion.wrap",
+          "value": 577391544
+        },
+        {
+          "name": "space/kscience/maps/charts/ResolvedChart.<init>",
+          "value": 397486520
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartResolutionKt.resolveChart",
+          "value": 204243040
+        }
+      ],
+      "executionSamples": 35,
+      "executionTopFrames": [
+        {
+          "name": "kotlin/SynchronizedLazyImpl.getValue",
+          "value": 7
+        },
+        {
+          "name": "kotlin/SynchronizedLazyImpl.<init>",
+          "value": 5
+        },
+        {
+          "name": "kotlinx/coroutines/flow/StateFlowImpl.updateState",
+          "value": 4
+        },
+        {
+          "name": "java/util/concurrent/atomic/AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl.set",
+          "value": 3
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyRegressionPipelinePerformanceTest.styleSynchronousValidation$lambda$2",
+          "value": 3
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.measure",
+          "value": 2
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.consume",
+          "value": 1
+        },
+        {
+          "name": "kotlin/jvm/internal/Intrinsics.areEqual",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartResolutionKt.requireDomain",
+          "value": 1
+        },
+        {
+          "name": "java/util/ArrayList.grow",
+          "value": 1
+        },
+        {
+          "name": "java/util/HashMap.getNode",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ChunkedXyStorage.getBounds",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ResolvedChart.dataBounds_delegate$lambda$0",
+          "value": 1
+        },
+        {
+          "name": "kotlin/LazyKt__LazyJVMKt.lazy",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartController.updateSpec",
+          "value": 1
+        },
+        {
+          "name": "java/util/concurrent/atomic/AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl.get",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ResolvedChart.xy",
+          "value": 1
+        }
+      ],
+      "executionFirstChartOrDateFrame": [
+        {
+          "name": "space/kscience/maps/charts/ChartController.updateSpec",
+          "value": 10
+        },
+        {
+          "name": "space/kscience/maps/charts/ResolvedChart.getDataBounds",
+          "value": 7
+        },
+        {
+          "name": "space/kscience/maps/charts/ResolvedChart.<init>",
+          "value": 6
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyRegressionPipelinePerformanceTest.styleSynchronousValidation$lambda$2",
+          "value": 3
+        },
+        {
+          "name": "space/kscience/maps/charts/ResolvedChart.dataBounds_delegate$lambda$0",
+          "value": 2
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.measure",
+          "value": 2
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.consume",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartResolutionKt.requireDomain",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartDataSnapshot.get",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ChunkedXyStorage.getBounds",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ResolvedChart.xy",
+          "value": 1
+        }
+      ],
+      "executionMetadataAncestors": 0,
+      "executionTruncatedStacks": 0,
+      "executionMaximumFrames": 31
+    },
+    {
+      "scenario": "diagnostic.plotly.style.reconcile.pre-resolved.reflective",
+      "duration": "PT1.0005414S",
+      "allocationSamples": 267,
+      "sampledAllocationWeight": 2407595696,
+      "allocationClasses": [
+        {
+          "name": "space/kscience/dataforge/names/Name",
+          "value": 734756408
+        },
+        {
+          "name": "java/util/ArrayList$SubList",
+          "value": 517171432
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MutableMetaDelegateKt$value$3",
+          "value": 230429560
+        },
+        {
+          "name": "space/kscience/dataforge/meta/NumberValue",
+          "value": 207909608
+        },
+        {
+          "name": "space/kscience/dataforge/meta/StringValue",
+          "value": 128307848
+        },
+        {
+          "name": "[Ljava/lang/Object;",
+          "value": 112595872
+        },
+        {
+          "name": "space/kscience/dataforge/names/NameToken",
+          "value": 112595576
+        },
+        {
+          "name": "[B",
+          "value": 112072344
+        },
+        {
+          "name": "java/util/LinkedHashMap",
+          "value": 112015696
+        },
+        {
+          "name": "java/util/LinkedHashMap$LinkedKeySet",
+          "value": 107882784
+        },
+        {
+          "name": "[Ljava/util/HashMap$Node;",
+          "value": 10910664
+        },
+        {
+          "name": "space/kscience/plotly/models/SelectMarker",
+          "value": 10473960
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MetaKt$valueSequence$1",
+          "value": 10473944
+        }
+      ],
+      "allocationSites": [
+        {
+          "name": "space/kscience/dataforge/names/NameKt.asName",
+          "value": 621635592
+        },
+        {
+          "name": "java/util/ArrayList$SubList.subList",
+          "value": 310308424
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MutableMetaDelegateKt.value",
+          "value": 230429560
+        },
+        {
+          "name": "space/kscience/dataforge/names/NameKt.plus",
+          "value": 225716392
+        },
+        {
+          "name": "space/kscience/dataforge/meta/ValueKt.asValue",
+          "value": 207909608
+        },
+        {
+          "name": "java/util/ArrayList.subList",
+          "value": 206863008
+        },
+        {
+          "name": "space/kscience/dataforge/meta/StringValue.box-impl",
+          "value": 128307848
+        },
+        {
+          "name": "java/util/AbstractCollection.toArray",
+          "value": 112595872
+        },
+        {
+          "name": "java/util/Arrays.copyOfRange",
+          "value": 112072344
+        },
+        {
+          "name": "java/util/HashSet.<init>",
+          "value": 112015696
+        },
+        {
+          "name": "java/util/LinkedHashMap.keySet",
+          "value": 107882784
+        },
+        {
+          "name": "java/util/HashMap.resize",
+          "value": 10910664
+        },
+        {
+          "name": "space/kscience/plotly/models/SelectMarker$Companion$1.invoke",
+          "value": 10473960
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MetaKt.valueSequence",
+          "value": 10473944
+        }
+      ],
+      "allocationFirstChartOrDateFrame": [
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.applyLayerPresentation",
+          "value": 2295523352
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.hexComponent",
+          "value": 112072344
+        }
+      ],
+      "executionSamples": 37,
+      "executionTopFrames": [
+        {
+          "name": "space/kscience/dataforge/meta/MutableTypedMeta.get",
+          "value": 8
+        },
+        {
+          "name": "kotlin/SynchronizedLazyImpl.<init>",
+          "value": 4
+        },
+        {
+          "name": "space/kscience/dataforge/meta/EnumValue.<init>",
+          "value": 3
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.applyLayerPresentation",
+          "value": 3
+        },
+        {
+          "name": "java/lang/String.equals",
+          "value": 2
+        },
+        {
+          "name": "java/util/HashMap.getNode",
+          "value": 1
+        },
+        {
+          "name": "kotlin/collections/CollectionsKt___CollectionsKt.plus",
+          "value": 1
+        },
+        {
+          "name": "java/util/HashMap.resize",
+          "value": 1
+        },
+        {
+          "name": "java/util/HashMap.<init>",
+          "value": 1
+        },
+        {
+          "name": "java/util/HashMap.tableSizeFor",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/dataforge/meta/Scheme$SchemeMeta.getValue",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/dataforge/meta/Value$Companion.of",
+          "value": 1
+        },
+        {
+          "name": "java/util/ArrayList.<init>",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MutableMetaDelegateKt$value$3.setValue",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/dataforge/meta/Scheme$SchemeMeta.getItems",
+          "value": 1
+        },
+        {
+          "name": "java/util/Arrays.copyOf",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/dataforge/names/Name.getTokens",
+          "value": 1
+        },
+        {
+          "name": "java/lang/String.length",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MutableTypedMeta.get$find",
+          "value": 1
+        },
+        {
+          "name": "kotlin/ranges/IntProgressionIterator.<init>",
+          "value": 1
+        }
+      ],
+      "executionFirstChartOrDateFrame": [
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.applyLayerPresentation",
+          "value": 36
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.hasStableTopology",
+          "value": 1
+        }
+      ],
+      "executionMetadataAncestors": 31,
+      "executionTruncatedStacks": 0,
+      "executionMaximumFrames": 51
+    },
+    {
+      "scenario": "diagnostic.plotly.numeric600.reconcile.pre-resolved.reflective",
+      "duration": "PT1.0005632S",
+      "allocationSamples": 260,
+      "sampledAllocationWeight": 4685252968,
+      "allocationClasses": [
+        {
+          "name": "[D",
+          "value": 4683929488
+        },
+        {
+          "name": "[J",
+          "value": 1323480
+        }
+      ],
+      "allocationSites": [
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.setNumericCoordinates",
+          "value": 4683929488
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.measure",
+          "value": 1323480
+        }
+      ],
+      "allocationFirstChartOrDateFrame": [
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.setNumericCoordinates",
+          "value": 4683929488
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.measure",
+          "value": 1323480
+        }
+      ],
+      "executionSamples": 48,
+      "executionTopFrames": [
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.setNumericCoordinates",
+          "value": 16
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MutableTypedMeta.get",
+          "value": 9
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartPoint.getY",
+          "value": 6
+        },
+        {
+          "name": "space/kscience/maps/charts/ChunkedXyStorage$listIterator$1.next",
+          "value": 4
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MutableMetaImpl.setValue",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.reusesTime",
+          "value": 1
+        },
+        {
+          "name": "kotlin/collections/CollectionsKt___CollectionsKt.firstOrNull",
+          "value": 1
+        },
+        {
+          "name": "java/util/HashMap.getNode",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartSpec.access$getLayerArray$p",
+          "value": 1
+        },
+        {
+          "name": "jdk/internal/util/ArraysSupport.mismatch",
+          "value": 1
+        },
+        {
+          "name": "kotlinx/coroutines/flow/SharedFlowImpl.tryEmit",
+          "value": 1
+        },
+        {
+          "name": "java/lang/Double.valueOf",
+          "value": 1
+        },
+        {
+          "name": "kotlin/collections/CollectionsKt___CollectionsKt.plus",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/PointBlock.getPoints",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MutableTypedMeta.get$find",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.hasStableTopology",
+          "value": 1
+        },
+        {
+          "name": "space.kscience.maps.charts.plotly.PlotlyRegressionPipelinePerformanceTest$$Lambda$345+0x0000029ba22a3de0/1970528559.invoke",
+          "value": 1
+        }
+      ],
+      "executionFirstChartOrDateFrame": [
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.setNumericCoordinates",
+          "value": 32
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartPoint.getY",
+          "value": 6
+        },
+        {
+          "name": "space/kscience/maps/charts/ChunkedXyStorage$listIterator$1.next",
+          "value": 4
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.reusesTime",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartSpec.access$getLayerArray$p",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.applyLayerCoordinates",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/PointBlock.getPoints",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.hasStableTopology",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.measure",
+          "value": 1
+        }
+      ],
+      "executionMetadataAncestors": 16,
+      "executionTruncatedStacks": 0,
+      "executionMaximumFrames": 44
+    }
+  ]
+}

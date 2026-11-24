@@ -1,0 +1,239 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts-core:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,5fa9c7b,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > importN100000() STANDARD_OUT
+    CHART_PERF,bounds.import.n100000,2711,368960,344500,430200,801124,10,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN0() STANDARD_OUT
+    CHART_PERF,bounds.import.n0,4887110,204,100,200,728,11,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN16() STANDARD_OUT
+    CHART_PERF,bounds.import.n16,3935908,254,200,500,1000,12,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN4096() STANDARD_OUT
+    CHART_PERF,bounds.import.n4096,88685,11275,10100,15000,33664,9,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN600() STANDARD_OUT
+    CHART_PERF,bounds.import.n600,588230,1700,1500,1900,5696,11,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,H1-candidate,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > importN100000() STANDARD_OUT
+    CHART_PERF,bounds.import.n100000,2268,441011,404600,563900,1225385,9,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN0() STANDARD_OUT
+    CHART_PERF,bounds.import.n0,4813251,207,100,200,776,12,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN16() STANDARD_OUT
+    CHART_PERF,bounds.import.n16,1791967,558,500,800,3280,19,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN4096() STANDARD_OUT
+    CHART_PERF,bounds.import.n4096,68887,14516,12900,21200,51088,11,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN600() STANDARD_OUT
+    CHART_PERF,bounds.import.n600,396000,2525,2200,2600,10136,13,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,H1-candidate,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > importN100000() STANDARD_OUT
+    CHART_PERF,bounds.import.n100000,2210,452509,416100,568600,1225390,9,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN0() STANDARD_OUT
+    CHART_PERF,bounds.import.n0,4504989,221,200,200,776,11,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN16() STANDARD_OUT
+    CHART_PERF,bounds.import.n16,1783095,560,500,800,3280,19,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN4096() STANDARD_OUT
+    CHART_PERF,bounds.import.n4096,69451,14398,12700,21500,51088,11,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN600() STANDARD_OUT
+    CHART_PERF,bounds.import.n600,176825,5655,4400,6000,10136,6,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,5fa9c7b,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > importN100000() STANDARD_OUT
+    CHART_PERF,bounds.import.n100000,1253,798438,749700,1032500,801296,4,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN0() STANDARD_OUT
+    CHART_PERF,bounds.import.n0,4074413,245,200,200,728,9,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN16() STANDARD_OUT
+    CHART_PERF,bounds.import.n16,3751636,266,200,200,1000,12,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN4096() STANDARD_OUT
+    CHART_PERF,bounds.import.n4096,79388,12596,11600,14500,33664,9,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN600() STANDARD_OUT
+    CHART_PERF,bounds.import.n600,506451,1974,1900,2200,5696,10,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,5fa9c7b,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > importN100000() STANDARD_OUT
+    CHART_PERF,bounds.import.n100000,1614,619821,557900,841700,801225,6,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN0() STANDARD_OUT
+    CHART_PERF,bounds.import.n0,2159604,463,300,300,728,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN16() STANDARD_OUT
+    CHART_PERF,bounds.import.n16,4158340,240,200,300,1000,13,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN4096() STANDARD_OUT
+    CHART_PERF,bounds.import.n4096,89227,11207,10000,14900,33664,10,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN600() STANDARD_OUT
+    CHART_PERF,bounds.import.n600,564198,1772,1600,2400,5696,10,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,H1-candidate,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > importN100000() STANDARD_OUT
+    CHART_PERF,bounds.import.n100000,2160,463183,456700,576100,1225394,9,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN0() STANDARD_OUT
+    CHART_PERF,bounds.import.n0,4323404,231,200,200,752,11,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN16() STANDARD_OUT
+    CHART_PERF,bounds.import.n16,1064288,939,800,1100,3256,11,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN4096() STANDARD_OUT
+    CHART_PERF,bounds.import.n4096,47743,20945,19400,25700,51064,8,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN600() STANDARD_OUT
+    CHART_PERF,bounds.import.n600,349962,2857,2500,3200,10112,11,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,H1-candidate,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > importN100000() STANDARD_OUT
+    CHART_PERF,bounds.import.n100000,2172,460533,427700,554600,1225393,8,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN0() STANDARD_OUT
+    CHART_PERF,bounds.import.n0,4550687,219,100,300,776,11,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN16() STANDARD_OUT
+    CHART_PERF,bounds.import.n16,1631008,613,500,800,3280,16,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN4096() STANDARD_OUT
+    CHART_PERF,bounds.import.n4096,53658,18636,17400,23000,51088,9,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN600() STANDARD_OUT
+    CHART_PERF,bounds.import.n600,301158,3320,2900,3900,10136,10,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,5fa9c7b,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > importN100000() STANDARD_OUT
+    CHART_PERF,bounds.import.n100000,1815,551172,512900,696800,801198,6,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN0() STANDARD_OUT
+    CHART_PERF,bounds.import.n0,2779152,359,300,300,728,7,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN16() STANDARD_OUT
+    CHART_PERF,bounds.import.n16,1828006,547,500,600,1000,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN4096() STANDARD_OUT
+    CHART_PERF,bounds.import.n4096,51188,19536,18800,23700,33664,6,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN600() STANDARD_OUT
+    CHART_PERF,bounds.import.n600,536756,1863,1700,2000,5696,9,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,5fa9c7b,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > importN100000() STANDARD_OUT
+    CHART_PERF,bounds.import.n100000,2579,387787,369100,465400,801132,9,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN0() STANDARD_OUT
+    CHART_PERF,bounds.import.n0,4440422,225,100,300,776,11,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN16() STANDARD_OUT
+    CHART_PERF,bounds.import.n16,3736222,267,200,300,1048,12,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN4096() STANDARD_OUT
+    CHART_PERF,bounds.import.n4096,81840,12219,11400,14300,33712,9,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN600() STANDARD_OUT
+    CHART_PERF,bounds.import.n600,524507,1906,1800,2300,5744,9,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,H1-candidate,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > importN100000() STANDARD_OUT
+    CHART_PERF,bounds.import.n100000,2240,446479,408600,535700,1225388,9,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN0() STANDARD_OUT
+    CHART_PERF,bounds.import.n0,4634891,215,100,300,752,12,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN16() STANDARD_OUT
+    CHART_PERF,bounds.import.n16,1596768,626,500,700,3280,17,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN4096() STANDARD_OUT
+    CHART_PERF,bounds.import.n4096,58582,17070,15700,22000,51088,10,true
+
+BoundsImportHypothesesPipelinePerformanceTest > importN600() STANDARD_OUT
+    CHART_PERF,bounds.import.n600,315807,3166,2800,3500,10136,10,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 7s
+10 actionable tasks: 10 executed

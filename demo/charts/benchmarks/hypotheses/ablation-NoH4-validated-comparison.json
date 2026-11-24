@@ -1,0 +1,56 @@
+{
+  "scenario": "pipeline.append.resolve.prepare.paths.n100000.v1",
+  "beforeBytes": {
+    "min": 9799228,
+    "median": 9799256,
+    "max": 9799259
+  },
+  "afterBytes": {
+    "min": 1099675,
+    "median": 1099701,
+    "max": 1099713
+  },
+  "beforeP95Ns": {
+    "min": 4086500,
+    "median": 4541600,
+    "max": 4758200
+  },
+  "afterP95Ns": {
+    "min": 502100,
+    "median": 569900,
+    "max": 639300
+  },
+  "allocationRatio": 0.11222290753502102,
+  "p95Ratio": 0.12548441078034173,
+  "beforeStableForks": 5,
+  "afterStableForks": 5,
+  "fasterPairs": 5,
+  "lowerAllocationPairs": 5,
+  "pairs": [
+    {
+      "run": 1,
+      "p95Ratio": 0.12974022411209826,
+      "allocationRatio": 0.1122231793240693
+    },
+    {
+      "run": 2,
+      "p95Ratio": 0.1321813753913951,
+      "allocationRatio": 0.11222025427236516
+    },
+    {
+      "run": 3,
+      "p95Ratio": 0.10552309696944223,
+      "allocationRatio": 0.11222188704938416
+    },
+    {
+      "run": 4,
+      "p95Ratio": 0.14076536903293993,
+      "allocationRatio": 0.11222414357009793
+    },
+    {
+      "run": 5,
+      "p95Ratio": 0.13204453688975895,
+      "allocationRatio": 0.11222322819716002
+    }
+  ]
+}

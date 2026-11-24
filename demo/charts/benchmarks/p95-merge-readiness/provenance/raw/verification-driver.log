@@ -1,0 +1,7 @@
+Verified alltests-core: build\chart-p95-merge\verification\verify-alltests-core.log
+Verified alltests-renderer: build\chart-p95-merge\verification\verify-alltests-renderer.log
+Verified alltests-plotly: build\chart-p95-merge\verification\verify-alltests-plotly.log
+Verified api: build\chart-p95-merge\verification\verify-api.log
+Verified demo-compile: build\chart-p95-merge\verification\verify-demo-compile.log
+Verified wasm-distribution: build\chart-p95-merge\verification\verify-wasm-distribution.log
+Verified root-build: build\chart-p95-merge\verification\verify-root-build.log

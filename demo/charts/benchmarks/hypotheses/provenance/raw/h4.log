@@ -1,0 +1,299 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,H3ab-candidate,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > logFallbackControl() STANDARD_OUT
+    CHART_PERF,geometry.log.fallback.control.100000,256,3919454,3569500,5365900,8483074,7,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayFullViewport() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.full.100000,506,1980258,1799800,2967600,8481456,14,true
+
+GeometryHypothesesPipelinePerformanceTest > cachedHitControl() STANDARD_OUT
+    CHART_PERF,geometry.cachedhit.sorted.overlay.visible1pct.100000,12308,81253,74400,124200,72,0,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedGroupVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.group.visible10pct.100000,99,10562564,6864100,29062800,17282290,41,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayVisibleOnePercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.visible1pct.100000,458,2186985,1849300,3796500,8481604,37,true
+
+GeometryHypothesesPipelinePerformanceTest > unsortedOverlayControl() STANDARD_OUT
+    CHART_PERF,geometry.unsorted.overlay.control.100000,520,1925960,1726200,3082000,8481568,18,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedStackVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.stack.visible10pct.100000,39,25747184,17739200,60706400,33189164,29,true
+
+> Task :maps-kt-charts:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,H4-validated,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > logFallbackControl() STANDARD_OUT
+    CHART_PERF,geometry.log.fallback.control.100000,255,3931553,3535000,5602400,8482445,7,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayFullViewport() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.full.100000,491,2037851,1828800,3027900,8481742,13,true
+
+GeometryHypothesesPipelinePerformanceTest > cachedHitControl() STANDARD_OUT
+    CHART_PERF,geometry.cachedhit.sorted.overlay.visible1pct.100000,1074306,930,800,900,40,0,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedGroupVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.group.visible10pct.100000,2764,361844,322700,585600,1699921,15,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayVisibleOnePercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.visible1pct.100000,62788,15926,14300,22200,88088,17,true
+
+GeometryHypothesesPipelinePerformanceTest > unsortedOverlayControl() STANDARD_OUT
+    CHART_PERF,geometry.unsorted.overlay.control.100000,2232,448279,396700,759400,892625,6,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedStackVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.stack.visible10pct.100000,1139,878022,792100,1298000,3319059,12,true
+
+> Task :maps-kt-charts:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,H4-validated,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > logFallbackControl() STANDARD_OUT
+    CHART_PERF,geometry.log.fallback.control.100000,265,3782476,3520400,5168000,8482411,8,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayFullViewport() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.full.100000,507,1977918,1815400,3018700,8481744,14,true
+
+GeometryHypothesesPipelinePerformanceTest > cachedHitControl() STANDARD_OUT
+    CHART_PERF,geometry.cachedhit.sorted.overlay.visible1pct.100000,1210343,826,700,800,40,0,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedGroupVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.group.visible10pct.100000,2718,367935,325000,541200,1699921,15,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayVisibleOnePercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.visible1pct.100000,60978,16399,14500,22500,88088,17,true
+
+GeometryHypothesesPipelinePerformanceTest > unsortedOverlayControl() STANDARD_OUT
+    CHART_PERF,geometry.unsorted.overlay.control.100000,2154,464368,428700,642000,892625,6,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedStackVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.stack.visible10pct.100000,1103,908016,825200,1243600,3319059,12,true
+
+> Task :maps-kt-charts:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,H3ab-candidate,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > logFallbackControl() STANDARD_OUT
+    CHART_PERF,geometry.log.fallback.control.100000,208,4809962,4615100,5983100,8483448,6,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayFullViewport() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.full.100000,429,2332531,2155300,3094900,8481457,12,true
+
+GeometryHypothesesPipelinePerformanceTest > cachedHitControl() STANDARD_OUT
+    CHART_PERF,geometry.cachedhit.sorted.overlay.visible1pct.100000,12535,79781,72400,128800,72,0,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedGroupVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.group.visible10pct.100000,99,10135141,7083000,28735200,17282290,36,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayVisibleOnePercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.visible1pct.100000,517,1934982,1781400,3031800,8481599,23,true
+
+GeometryHypothesesPipelinePerformanceTest > unsortedOverlayControl() STANDARD_OUT
+    CHART_PERF,geometry.unsorted.overlay.control.100000,536,1867683,1700100,2992800,8481567,20,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedStackVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.stack.visible10pct.100000,45,22241493,17912100,49477600,33189150,25,true
+
+> Task :maps-kt-charts:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,H3ab-candidate,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > logFallbackControl() STANDARD_OUT
+    CHART_PERF,geometry.log.fallback.control.100000,266,3762162,3521500,5217300,8483011,8,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayFullViewport() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.full.100000,457,2196812,2058700,2909400,8481457,13,true
+
+GeometryHypothesesPipelinePerformanceTest > cachedHitControl() STANDARD_OUT
+    CHART_PERF,geometry.cachedhit.sorted.overlay.visible1pct.100000,11446,87367,79900,131500,72,0,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedGroupVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.group.visible10pct.100000,109,9349152,5938200,26451600,17282286,39,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayVisibleOnePercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.visible1pct.100000,493,2029059,1806700,3326100,8481601,19,true
+
+GeometryHypothesesPipelinePerformanceTest > unsortedOverlayControl() STANDARD_OUT
+    CHART_PERF,geometry.unsorted.overlay.control.100000,544,1840865,1694000,2898900,8481567,14,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedStackVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.stack.visible10pct.100000,43,23721372,18096200,48601400,33189154,25,true
+
+> Task :maps-kt-charts:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,H4-validated,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > logFallbackControl() STANDARD_OUT
+    CHART_PERF,geometry.log.fallback.control.100000,265,3780642,3551500,4985500,8482412,7,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayFullViewport() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.full.100000,507,1975147,1809500,2927000,8481712,13,true
+
+GeometryHypothesesPipelinePerformanceTest > cachedHitControl() STANDARD_OUT
+    CHART_PERF,geometry.cachedhit.sorted.overlay.visible1pct.100000,1129938,885,800,900,40,0,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedGroupVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.group.visible10pct.100000,2922,342283,317100,401800,1699921,16,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayVisibleOnePercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.visible1pct.100000,63456,15759,14400,18700,88088,18,true
+
+GeometryHypothesesPipelinePerformanceTest > unsortedOverlayControl() STANDARD_OUT
+    CHART_PERF,geometry.unsorted.overlay.control.100000,2377,420828,393500,540300,892625,7,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedStackVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.stack.visible10pct.100000,1136,881028,789600,1322500,3319059,12,true
+
+> Task :maps-kt-charts:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,H4-validated,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > logFallbackControl() STANDARD_OUT
+    CHART_PERF,geometry.log.fallback.control.100000,269,3726997,3498500,5449800,8482398,8,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayFullViewport() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.full.100000,508,1969755,1790200,3212300,8481744,14,true
+
+GeometryHypothesesPipelinePerformanceTest > cachedHitControl() STANDARD_OUT
+    CHART_PERF,geometry.cachedhit.sorted.overlay.visible1pct.100000,1249129,800,700,1300,40,0,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedGroupVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.group.visible10pct.100000,2779,359922,325800,577800,1699921,15,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayVisibleOnePercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.visible1pct.100000,63861,15659,14000,21000,88088,17,true
+
+GeometryHypothesesPipelinePerformanceTest > unsortedOverlayControl() STANDARD_OUT
+    CHART_PERF,geometry.unsorted.overlay.control.100000,2347,426109,386300,622100,892625,7,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedStackVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.stack.visible10pct.100000,1134,882482,791000,1395500,3319059,12,true
+
+> Task :maps-kt-charts:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,H3ab-candidate,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > logFallbackControl() STANDARD_OUT
+    CHART_PERF,geometry.log.fallback.control.100000,276,3624597,3404600,5150300,8482934,7,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayFullViewport() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.full.100000,545,1837633,1694100,2746600,8481455,15,true
+
+GeometryHypothesesPipelinePerformanceTest > cachedHitControl() STANDARD_OUT
+    CHART_PERF,geometry.cachedhit.sorted.overlay.visible1pct.100000,10196,98078,89500,152400,72,0,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedGroupVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.group.visible10pct.100000,93,10805189,7660600,30845500,17282446,44,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayVisibleOnePercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.visible1pct.100000,521,1920518,1734500,3028000,8481568,24,true
+
+GeometryHypothesesPipelinePerformanceTest > unsortedOverlayControl() STANDARD_OUT
+    CHART_PERF,geometry.unsorted.overlay.control.100000,541,1850653,1678000,2922800,8481567,19,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedStackVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.stack.visible10pct.100000,47,21993136,15868300,44440600,33189146,30,true
+
+> Task :maps-kt-charts:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,H3ab-candidate,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > logFallbackControl() STANDARD_OUT
+    CHART_PERF,geometry.log.fallback.control.100000,272,3685874,3436100,5746500,8482976,8,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayFullViewport() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.full.100000,539,1855865,1728900,2714000,8481455,14,true
+
+GeometryHypothesesPipelinePerformanceTest > cachedHitControl() STANDARD_OUT
+    CHART_PERF,geometry.cachedhit.sorted.overlay.visible1pct.100000,13082,76441,71000,103000,72,0,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedGroupVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.group.visible10pct.100000,95,10542161,7555200,32005200,17282292,42,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayVisibleOnePercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.visible1pct.100000,504,1987287,1747600,3286100,8481568,27,true
+
+GeometryHypothesesPipelinePerformanceTest > unsortedOverlayControl() STANDARD_OUT
+    CHART_PERF,geometry.unsorted.overlay.control.100000,541,1848601,1664800,3032700,8481567,16,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedStackVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.stack.visible10pct.100000,45,22340082,17804000,41809200,33189150,23,true
+
+> Task :maps-kt-charts:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,H4-validated,maps-kt-charts
+
+GeometryHypothesesPipelinePerformanceTest > logFallbackControl() STANDARD_OUT
+    CHART_PERF,geometry.log.fallback.control.100000,266,3765711,3509900,5379000,8482407,8,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayFullViewport() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.full.100000,529,1892028,1734000,2861000,8481712,14,true
+
+GeometryHypothesesPipelinePerformanceTest > cachedHitControl() STANDARD_OUT
+    CHART_PERF,geometry.cachedhit.sorted.overlay.visible1pct.100000,1102752,906,800,1500,40,1,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedGroupVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.group.visible10pct.100000,2151,465066,412800,645800,1699921,12,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedOverlayVisibleOnePercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.overlay.visible1pct.100000,53984,18524,16700,25000,88088,15,true
+
+GeometryHypothesesPipelinePerformanceTest > unsortedOverlayControl() STANDARD_OUT
+    CHART_PERF,geometry.unsorted.overlay.control.100000,2277,439220,397900,684600,892625,6,true
+
+GeometryHypothesesPipelinePerformanceTest > sortedStackVisibleTenPercent() STANDARD_OUT
+    CHART_PERF,geometry.sorted.stack.visible10pct.100000,1166,858442,777900,1319900,3319059,12,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 46s
+10 actionable tasks: 10 executed

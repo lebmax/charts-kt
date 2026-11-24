@@ -1,0 +1,16 @@
+{
+  "startedUtc": "2026-11-21T11:20:37.4080752Z",
+  "module": "maps-kt-charts-core",
+  "pairs": 5,
+  "methods": [
+    "*BoundsImportHypothesesPipelinePerformanceTest.importN*",
+    "*BoundsImportHypothesesPipelinePerformanceTest.smallWindowAppendControls"
+  ],
+  "cases": "bounds\\.import\\.n(0|16|600|4096|100000)|storage\\.small-window\\.rolling\\.w(16|600)\\.b1",
+  "baselineRevision": "H5-validated",
+  "candidateRevision": "Final-candidate",
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "harness": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-experiments\\snapshots\\Wave2CoreHarness",
+  "finishedUtc": "2026-11-21T11:23:20.4711421Z",
+  "exitCode": 0
+}

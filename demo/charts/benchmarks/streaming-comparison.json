@@ -1,0 +1,488 @@
+[
+  {
+    "scenario": "core.resolve.grid",
+    "beforeBytes": {
+      "min": 640,
+      "median": 816,
+      "max": 816
+    },
+    "afterBytes": {
+      "min": 640,
+      "median": 768,
+      "max": 792
+    },
+    "beforeP95Ns": {
+      "min": 200,
+      "median": 200,
+      "max": 400
+    },
+    "afterP95Ns": {
+      "min": 200,
+      "median": 200,
+      "max": 200
+    },
+    "allocationRatio": 0.9411764705882353,
+    "p95Ratio": 1.0,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "core.transaction.multiAppend",
+    "beforeBytes": {
+      "min": 11056,
+      "median": 11056,
+      "max": 11056
+    },
+    "afterBytes": {
+      "min": 11406,
+      "median": 11406,
+      "max": 11406
+    },
+    "beforeP95Ns": {
+      "min": 2700,
+      "median": 2800,
+      "max": 4000
+    },
+    "afterP95Ns": {
+      "min": 3100,
+      "median": 3800,
+      "max": 3900
+    },
+    "allocationRatio": 1.031657018813314,
+    "p95Ratio": 1.3571428571428572,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "core.update.w100000.b1.v1",
+    "beforeBytes": {
+      "min": 401472,
+      "median": 401496,
+      "max": 401504
+    },
+    "afterBytes": {
+      "min": 5396,
+      "median": 5460,
+      "max": 5492
+    },
+    "beforeP95Ns": {
+      "min": 193600,
+      "median": 233600,
+      "max": 253000
+    },
+    "afterP95Ns": {
+      "min": 3700,
+      "median": 5000,
+      "max": 12400
+    },
+    "allocationRatio": 0.013599139219319744,
+    "p95Ratio": 0.021404109589041095,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "core.update.w100000.b1.v3",
+    "beforeBytes": {
+      "min": 402352,
+      "median": 402376,
+      "max": 402384
+    },
+    "afterBytes": {
+      "min": 6276,
+      "median": 6516,
+      "max": 6548
+    },
+    "beforeP95Ns": {
+      "min": 185400,
+      "median": 188800,
+      "max": 266100
+    },
+    "afterP95Ns": {
+      "min": 3900,
+      "median": 4500,
+      "max": 8100
+    },
+    "allocationRatio": 0.016193808775871326,
+    "p95Ratio": 0.023834745762711863,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "core.update.w100000.b100.v1",
+    "beforeBytes": {
+      "min": 405448,
+      "median": 405472,
+      "max": 405480
+    },
+    "afterBytes": {
+      "min": 9777,
+      "median": 9841,
+      "max": 9873
+    },
+    "beforeP95Ns": {
+      "min": 188800,
+      "median": 191600,
+      "max": 238700
+    },
+    "afterP95Ns": {
+      "min": 6600,
+      "median": 7400,
+      "max": 19200
+    },
+    "allocationRatio": 0.024270479835845633,
+    "p95Ratio": 0.038622129436325675,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "core.update.w100000.b100.v3",
+    "beforeBytes": {
+      "min": 406328,
+      "median": 406352,
+      "max": 406360
+    },
+    "afterBytes": {
+      "min": 10657,
+      "median": 10897,
+      "max": 10929
+    },
+    "beforeP95Ns": {
+      "min": 186500,
+      "median": 196300,
+      "max": 213100
+    },
+    "afterP95Ns": {
+      "min": 7500,
+      "median": 9700,
+      "max": 21600
+    },
+    "allocationRatio": 0.026816651573020437,
+    "p95Ratio": 0.049414161996943456,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "core.update.w600.b1.v1",
+    "beforeBytes": {
+      "min": 3824,
+      "median": 3824,
+      "max": 3824
+    },
+    "afterBytes": {
+      "min": 3794,
+      "median": 3858,
+      "max": 3882
+    },
+    "beforeP95Ns": {
+      "min": 1800,
+      "median": 2000,
+      "max": 2200
+    },
+    "afterP95Ns": {
+      "min": 2100,
+      "median": 2200,
+      "max": 2500
+    },
+    "allocationRatio": 1.0088912133891212,
+    "p95Ratio": 1.1,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "core.update.w600.b1.v3",
+    "beforeBytes": {
+      "min": 4704,
+      "median": 4704,
+      "max": 4704
+    },
+    "afterBytes": {
+      "min": 4674,
+      "median": 4914,
+      "max": 4938
+    },
+    "beforeP95Ns": {
+      "min": 2000,
+      "median": 2400,
+      "max": 2500
+    },
+    "afterP95Ns": {
+      "min": 2100,
+      "median": 2800,
+      "max": 3100
+    },
+    "allocationRatio": 1.0446428571428572,
+    "p95Ratio": 1.1666666666666667,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "core.update.w600.b100.v1",
+    "beforeBytes": {
+      "min": 7848,
+      "median": 7872,
+      "max": 7880
+    },
+    "afterBytes": {
+      "min": 8222,
+      "median": 8286,
+      "max": 8318
+    },
+    "beforeP95Ns": {
+      "min": 4300,
+      "median": 4600,
+      "max": 5100
+    },
+    "afterP95Ns": {
+      "min": 3800,
+      "median": 4000,
+      "max": 5900
+    },
+    "allocationRatio": 1.052591463414634,
+    "p95Ratio": 0.8695652173913043,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "core.update.w600.b100.v3",
+    "beforeBytes": {
+      "min": 8728,
+      "median": 8752,
+      "max": 8760
+    },
+    "afterBytes": {
+      "min": 9102,
+      "median": 9342,
+      "max": 9374
+    },
+    "beforeP95Ns": {
+      "min": 3700,
+      "median": 4400,
+      "max": 6200
+    },
+    "afterP95Ns": {
+      "min": 4800,
+      "median": 5500,
+      "max": 5900
+    },
+    "allocationRatio": 1.0674131627056673,
+    "p95Ratio": 1.25,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "storage.append.one-source.no-resolve.steady.rolling.w100000.b1",
+    "beforeBytes": {
+      "min": 400976,
+      "median": 401008,
+      "max": 401040
+    },
+    "afterBytes": {
+      "min": 4908,
+      "median": 4908,
+      "max": 4940
+    },
+    "beforeP95Ns": {
+      "min": 188200,
+      "median": 196700,
+      "max": 319300
+    },
+    "afterP95Ns": {
+      "min": 3600,
+      "median": 4400,
+      "max": 5400
+    },
+    "allocationRatio": 0.012239157323544667,
+    "p95Ratio": 0.022369089984748347,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "storage.append.one-source.no-resolve.steady.rolling.w100000.b100",
+    "beforeBytes": {
+      "min": 401392,
+      "median": 401424,
+      "max": 401456
+    },
+    "afterBytes": {
+      "min": 5729,
+      "median": 5729,
+      "max": 5761
+    },
+    "beforeP95Ns": {
+      "min": 173100,
+      "median": 221100,
+      "max": 285200
+    },
+    "afterP95Ns": {
+      "min": 3300,
+      "median": 4100,
+      "max": 5500
+    },
+    "allocationRatio": 0.014271692773725538,
+    "p95Ratio": 0.01854364540931705,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "storage.append.one-source.no-resolve.steady.rolling.w100000.b2048",
+    "beforeBytes": {
+      "min": 409184,
+      "median": 409216,
+      "max": 409248
+    },
+    "afterBytes": {
+      "min": 21688,
+      "median": 21688,
+      "max": 21720
+    },
+    "beforeP95Ns": {
+      "min": 154800,
+      "median": 169600,
+      "max": 260900
+    },
+    "afterP95Ns": {
+      "min": 10800,
+      "median": 12800,
+      "max": 14700
+    },
+    "allocationRatio": 0.05299890522364717,
+    "p95Ratio": 0.07547169811320754,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "storage.append.one-source.no-resolve.steady.rolling.w600.b1",
+    "beforeBytes": {
+      "min": 3376,
+      "median": 3408,
+      "max": 3440
+    },
+    "afterBytes": {
+      "min": 3354,
+      "median": 3354,
+      "max": 3386
+    },
+    "beforeP95Ns": {
+      "min": 1900,
+      "median": 2000,
+      "max": 3100
+    },
+    "afterP95Ns": {
+      "min": 1900,
+      "median": 2300,
+      "max": 2800
+    },
+    "allocationRatio": 0.9841549295774648,
+    "p95Ratio": 1.15,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "storage.append.one-source.no-resolve.steady.rolling.w600.b100",
+    "beforeBytes": {
+      "min": 3792,
+      "median": 3824,
+      "max": 3856
+    },
+    "afterBytes": {
+      "min": 4174,
+      "median": 4174,
+      "max": 4206
+    },
+    "beforeP95Ns": {
+      "min": 1700,
+      "median": 1900,
+      "max": 2900
+    },
+    "afterP95Ns": {
+      "min": 1700,
+      "median": 1800,
+      "max": 2900
+    },
+    "allocationRatio": 1.0915271966527196,
+    "p95Ratio": 0.9473684210526315,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "storage.append.one-source.no-resolve.steady.rolling.w600.b2048",
+    "beforeBytes": {
+      "min": 11584,
+      "median": 11616,
+      "max": 11648
+    },
+    "afterBytes": {
+      "min": 13656,
+      "median": 13656,
+      "max": 13688
+    },
+    "beforeP95Ns": {
+      "min": 3000,
+      "median": 3600,
+      "max": 4500
+    },
+    "afterP95Ns": {
+      "min": 3300,
+      "median": 3600,
+      "max": 4200
+    },
+    "allocationRatio": 1.1756198347107438,
+    "p95Ratio": 1.0,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "storage.traverse.indexed.n100000",
+    "beforeBytes": {
+      "min": 24,
+      "median": 24,
+      "max": 24
+    },
+    "afterBytes": {
+      "min": 24,
+      "median": 24,
+      "max": 24
+    },
+    "beforeP95Ns": {
+      "min": 48100,
+      "median": 49400,
+      "max": 51400
+    },
+    "afterP95Ns": {
+      "min": 114100,
+      "median": 151500,
+      "max": 183100
+    },
+    "allocationRatio": 1.0,
+    "p95Ratio": 3.0668016194331984,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  },
+  {
+    "scenario": "storage.traverse.indexed.n600",
+    "beforeBytes": {
+      "min": 24,
+      "median": 24,
+      "max": 24
+    },
+    "afterBytes": {
+      "min": 24,
+      "median": 24,
+      "max": 24
+    },
+    "beforeP95Ns": {
+      "min": 300,
+      "median": 300,
+      "max": 700
+    },
+    "afterP95Ns": {
+      "min": 700,
+      "median": 700,
+      "max": 1100
+    },
+    "allocationRatio": 1.0,
+    "p95Ratio": 2.3333333333333335,
+    "beforeStableForks": 5,
+    "afterStableForks": 5
+  }
+]

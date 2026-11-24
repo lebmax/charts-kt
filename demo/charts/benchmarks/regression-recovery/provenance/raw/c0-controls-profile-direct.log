@@ -1,0 +1,6 @@
+[0.316s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.316s][info][jfr,startup] 
+[0.316s][info][jfr,startup] Use jcmd 45276 JFR.dump name=1 to copy recording data to file.
+CHART_PROCESS,45276,17.0.18,1073741824
+CHART_PERF,renderer.decimation.cached.w600.batch1024.p95_batch,106944,9351,8500,12200,3,0,true
+CHART_PERF,renderer.decimation.control.unsorted100k.batch1024.p95_batch,30432,32861,29800,40100,262144,25,true

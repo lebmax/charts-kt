@@ -1,0 +1,72 @@
+[
+  {
+    "taskRun": "1",
+    "pair": "1",
+    "variant": "baseline",
+    "revision": "H1-candidate",
+    "module": "maps-kt-charts"
+  },
+  {
+    "taskRun": "2",
+    "pair": "1",
+    "variant": "candidate",
+    "revision": "H3a-candidate",
+    "module": "maps-kt-charts"
+  },
+  {
+    "taskRun": "3",
+    "pair": "2",
+    "variant": "candidate",
+    "revision": "H3a-candidate",
+    "module": "maps-kt-charts"
+  },
+  {
+    "taskRun": "4",
+    "pair": "2",
+    "variant": "baseline",
+    "revision": "H1-candidate",
+    "module": "maps-kt-charts"
+  },
+  {
+    "taskRun": "5",
+    "pair": "3",
+    "variant": "baseline",
+    "revision": "H1-candidate",
+    "module": "maps-kt-charts"
+  },
+  {
+    "taskRun": "6",
+    "pair": "3",
+    "variant": "candidate",
+    "revision": "H3a-candidate",
+    "module": "maps-kt-charts"
+  },
+  {
+    "taskRun": "7",
+    "pair": "4",
+    "variant": "candidate",
+    "revision": "H3a-candidate",
+    "module": "maps-kt-charts"
+  },
+  {
+    "taskRun": "8",
+    "pair": "4",
+    "variant": "baseline",
+    "revision": "H1-candidate",
+    "module": "maps-kt-charts"
+  },
+  {
+    "taskRun": "9",
+    "pair": "5",
+    "variant": "baseline",
+    "revision": "H1-candidate",
+    "module": "maps-kt-charts"
+  },
+  {
+    "taskRun": "10",
+    "pair": "5",
+    "variant": "candidate",
+    "revision": "H3a-candidate",
+    "module": "maps-kt-charts"
+  }
+]

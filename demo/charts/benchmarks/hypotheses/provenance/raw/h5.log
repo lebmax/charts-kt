@@ -1,0 +1,159 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts-core:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,H4-validated,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,334238,2992,2900,3400,4861,6,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n600,389552,2567,2400,2800,3954,5,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,6628,150889,138000,222100,5509,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,H5-validated,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,261426,3825,3700,4300,4885,4,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n600,485087,2061,1900,2400,3954,6,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,279049,3583,3500,4500,5508,5,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,H5-validated,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,293439,3408,3300,4000,4885,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n600,467547,2138,2000,2400,3978,6,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,283375,3528,3400,3900,5532,5,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,H4-validated,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,334375,2990,2800,3500,4861,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n600,387194,2582,2400,3200,3954,5,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,6540,152905,137800,241600,5509,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,H4-validated,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,327207,3056,2900,3400,4861,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n600,384891,2598,2400,3500,3954,5,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,6739,148413,141600,167600,5509,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,H5-validated,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,278818,3586,3800,4200,4933,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n600,416591,2400,2400,2700,3954,5,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,263826,3790,3500,5000,5508,5,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,H5-validated,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,292191,3422,3300,3800,4885,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n600,470565,2125,2100,2400,3978,6,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,287377,3479,3400,3800,5532,5,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,H4-validated,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,330153,3029,2900,3500,4861,6,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n600,387672,2579,2400,2800,3954,5,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,6655,150272,136600,218100,5509,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,H4-validated,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,331484,3016,2900,3500,4861,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n600,382122,2616,2400,3400,3954,5,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,6640,150617,140000,189700,5509,0,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,H5-validated,maps-kt-charts-core
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendMetadataControl100k() STANDARD_OUT
+    CHART_PERF,bounds.append-metadata.rolling.n100000.b1.control,284662,3513,3500,4600,4885,5,true
+
+BoundsImportHypothesesPipelinePerformanceTest > freshAppendResolveBoundsScenarios() STANDARD_OUT
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n600,462635,2161,2100,2400,3978,6,true
+    CHART_PERF,bounds.append-resolve.implicit-width-bars.rolling.n100000,281263,3555,3400,5800,5532,5,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 22s
+10 actionable tasks: 10 executed

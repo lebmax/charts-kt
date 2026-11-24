@@ -1,0 +1,129 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,88f96d3-minus-H1,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PROCESS,21488,17.0.18,1073741824
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,504,1984393,1779000,3319000,9634488,35,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,88f96d3,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PROCESS,52620,17.0.18,1073741824
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,485,2065347,1848900,3452800,9634260,33,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,88f96d3,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PROCESS,31876,17.0.18,1073741824
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,482,2077060,1867400,3397800,9634235,30,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,88f96d3-minus-H1,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PROCESS,42220,17.0.18,1073741824
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,497,2014058,1807000,3298100,9634508,31,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,88f96d3-minus-H1,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PROCESS,50120,17.0.18,1073741824
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,509,1966988,1751900,3290600,9634183,35,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,88f96d3,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PROCESS,43328,17.0.18,1073741824
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,516,1938219,1736300,3261900,9633871,33,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,88f96d3,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PROCESS,8532,17.0.18,1073741824
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,489,2047192,1851600,3323100,9634511,34,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,88f96d3-minus-H1,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PROCESS,8444,17.0.18,1073741824
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,495,2020945,1801400,3359300,9634505,34,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,88f96d3-minus-H1,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PROCESS,42284,17.0.18,1073741824
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,507,1975357,1776500,3245300,9634490,35,true
+
+> Task :maps-kt-charts-plotly:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,88f96d3,maps-kt-charts-plotly
+
+CoordinateHypothesesPipelinePerformanceTest > independentNumeric100kThreeViews() STANDARD_OUT
+    CHART_PROCESS,49684,17.0.18,1073741824
+    CHART_PERF,pipeline.plotly.append.numericArea.w100000.b100.v3,490,2048097,1832600,3382000,9634513,34,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 46s
+10 actionable tasks: 10 executed

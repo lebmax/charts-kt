@@ -4,7 +4,7 @@ const fs = require('fs/promises');
 const path = require('path');
 process.chdir(path.resolve(__dirname, '../../..'));
 
-const output = path.resolve('demo/charts/build/screenshots/data-separation');
+const output = path.resolve(process.env.CHART_SCREENSHOTS_DIR || 'demo/charts/build/screenshots/data-separation');
 
 async function main() {
   await fs.mkdir(output, { recursive: true });
@@ -19,7 +19,7 @@ async function main() {
     for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       const page = await browser.newPage({ viewport, hasTouch: viewport.width < 500 });
       page.on('pageerror', error => errors.push(error.message));
-      await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+      await page.goto(process.env.CHART_DEMO_URL || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
       await page.waitForTimeout(3500);
       const prefix = viewport.width > 500 ? 'desktop' : 'mobile';
       const canvas = page.locator('canvas').first();

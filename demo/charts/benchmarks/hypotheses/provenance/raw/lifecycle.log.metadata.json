@@ -1,0 +1,15 @@
+{
+  "startedUtc": "2026-11-21T11:41:32.8894824Z",
+  "module": "maps-kt-charts-plotly",
+  "pairs": 5,
+  "methods": [
+    "*LifecycleHypothesesPipelinePerformanceTest.closedBindingsReleaseControllersAndSupersededPayloads"
+  ],
+  "cases": "",
+  "baselineRevision": "f3e933f",
+  "candidateRevision": "H5-lazy-block-gap",
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "harness": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-experiments\\snapshots\\LazyGap",
+  "finishedUtc": "2026-11-21T11:41:47.8226446Z",
+  "exitCode": 1
+}

@@ -1,0 +1,209 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts-core:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,f3e933f,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5717896,used_after_bytes=9213344,delta_bytes=3495448
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5707200,used_after_bytes=9417176,delta_bytes=3709976
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+StreamingStoragePipelinePerformanceTest > primedWidthHeapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,primed_width.current_only,used_before_bytes=5821048,used_after_bytes=9235616,delta_bytes=3414568
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,primed_width.retained_snapshots,used_before_bytes=5671304,used_after_bytes=9449992,delta_bytes=3778688
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,H5-lazy-block-gap,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5662616,used_after_bytes=9149144,delta_bytes=3486528
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5654056,used_after_bytes=9375872,delta_bytes=3721816
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+StreamingStoragePipelinePerformanceTest > primedWidthHeapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,primed_width.current_only,used_before_bytes=5603328,used_after_bytes=9192224,delta_bytes=3588896
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,primed_width.retained_snapshots,used_before_bytes=5628040,used_after_bytes=9429200,delta_bytes=3801160
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,H5-lazy-block-gap,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5655328,used_after_bytes=9164368,delta_bytes=3509040
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5648432,used_after_bytes=9388440,delta_bytes=3740008
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+StreamingStoragePipelinePerformanceTest > primedWidthHeapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,primed_width.current_only,used_before_bytes=5594656,used_after_bytes=9178656,delta_bytes=3584000
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,primed_width.retained_snapshots,used_before_bytes=5613496,used_after_bytes=9490040,delta_bytes=3876544
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,f3e933f,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5699088,used_after_bytes=9194592,delta_bytes=3495504
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5688360,used_after_bytes=9398360,delta_bytes=3710000
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+StreamingStoragePipelinePerformanceTest > primedWidthHeapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,primed_width.current_only,used_before_bytes=5634616,used_after_bytes=9212832,delta_bytes=3578216
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,primed_width.retained_snapshots,used_before_bytes=5660152,used_after_bytes=9432392,delta_bytes=3772240
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,f3e933f,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5698536,used_after_bytes=9192928,delta_bytes=3494392
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5686824,used_after_bytes=9396864,delta_bytes=3710040
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+StreamingStoragePipelinePerformanceTest > primedWidthHeapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,primed_width.current_only,used_before_bytes=5633120,used_after_bytes=9205544,delta_bytes=3572424
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,primed_width.retained_snapshots,used_before_bytes=5652728,used_after_bytes=9429360,delta_bytes=3776632
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,H5-lazy-block-gap,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5689304,used_after_bytes=9194504,delta_bytes=3505200
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5680040,used_after_bytes=9402072,delta_bytes=3722032
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+StreamingStoragePipelinePerformanceTest > primedWidthHeapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,primed_width.current_only,used_before_bytes=5627440,used_after_bytes=9235808,delta_bytes=3608368
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,primed_width.retained_snapshots,used_before_bytes=5651984,used_after_bytes=9460952,delta_bytes=3808968
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,H5-lazy-block-gap,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5711800,used_after_bytes=9187472,delta_bytes=3475672
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5673208,used_after_bytes=9429560,delta_bytes=3756352
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+StreamingStoragePipelinePerformanceTest > primedWidthHeapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,primed_width.current_only,used_before_bytes=5620336,used_after_bytes=9209912,delta_bytes=3589576
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,primed_width.retained_snapshots,used_before_bytes=5646288,used_after_bytes=9432528,delta_bytes=3786240
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,f3e933f,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5640912,used_after_bytes=9146184,delta_bytes=3505272
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5659288,used_after_bytes=9407328,delta_bytes=3748040
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+StreamingStoragePipelinePerformanceTest > primedWidthHeapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,primed_width.current_only,used_before_bytes=5608592,used_after_bytes=9237664,delta_bytes=3629072
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,primed_width.retained_snapshots,used_before_bytes=5627416,used_after_bytes=9442440,delta_bytes=3815024
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,f3e933f,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5699336,used_after_bytes=9193992,delta_bytes=3494656
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5687792,used_after_bytes=9431880,delta_bytes=3744088
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+StreamingStoragePipelinePerformanceTest > primedWidthHeapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,primed_width.current_only,used_before_bytes=5634888,used_after_bytes=9208048,delta_bytes=3573160
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,primed_width.retained_snapshots,used_before_bytes=5653440,used_after_bytes=9465992,delta_bytes=3812552
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+> Task :maps-kt-charts-core:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,H5-lazy-block-gap,maps-kt-charts-core
+
+StreamingStoragePipelinePerformanceTest > heapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,current_only,used_before_bytes=5733736,used_after_bytes=9210696,delta_bytes=3476960
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,retained_snapshots,used_before_bytes=5695520,used_after_bytes=9417008,delta_bytes=3721488
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+StreamingStoragePipelinePerformanceTest > primedWidthHeapRetentionDiagnostic() STANDARD_OUT
+    CHART_STORAGE_HEAP,primed_width.current_only,used_before_bytes=5642416,used_after_bytes=9226376,delta_bytes=3583960
+    CHART_STORAGE_RELEASE,current_only,true
+    CHART_STORAGE_HEAP,primed_width.retained_snapshots,used_before_bytes=5661080,used_after_bytes=9451104,delta_bytes=3790024
+    CHART_STORAGE_RELEASE,retained_snapshots,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 28s
+10 actionable tasks: 10 executed

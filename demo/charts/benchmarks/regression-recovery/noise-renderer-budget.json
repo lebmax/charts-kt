@@ -1,0 +1,180 @@
+[
+  {
+    "scenario": "renderer.decimation.cached.w600.batch1024.p95_batch",
+    "metrics": {
+      "p95Ns": {
+        "noiseAbs": 3900.0,
+        "noiseRel": 0.29323308270676685,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 15100,
+            "after": 15100,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 2,
+            "before": 13300,
+            "after": 17200,
+            "absolute": 3900,
+            "relative": 0.29323308270676685
+          },
+          {
+            "pair": 3,
+            "before": 15400,
+            "after": 17000,
+            "absolute": 1600,
+            "relative": 0.10389610389610393
+          },
+          {
+            "pair": 4,
+            "before": 14300,
+            "after": 15800,
+            "absolute": 1500,
+            "relative": 0.10489510489510478
+          },
+          {
+            "pair": 5,
+            "before": 16600,
+            "after": 15900,
+            "absolute": 700,
+            "relative": 0.04216867469879515
+          }
+        ]
+      },
+      "bytesPerOperation": {
+        "noiseAbs": 1.0,
+        "noiseRel": 1.0,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 2,
+            "after": 2,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 2,
+            "before": 1,
+            "after": 2,
+            "absolute": 1,
+            "relative": 1.0
+          },
+          {
+            "pair": 3,
+            "before": 2,
+            "after": 2,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 4,
+            "before": 2,
+            "after": 2,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 5,
+            "before": 2,
+            "after": 2,
+            "absolute": 0,
+            "relative": 0.0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "renderer.decimation.control.unsorted100k.batch1024.p95_batch",
+    "metrics": {
+      "p95Ns": {
+        "noiseAbs": 22800.0,
+        "noiseRel": 0.39652173913043476,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 57500,
+            "after": 34700,
+            "absolute": 22800,
+            "relative": 0.39652173913043476
+          },
+          {
+            "pair": 2,
+            "before": 46400,
+            "after": 43700,
+            "absolute": 2700,
+            "relative": 0.05818965517241381
+          },
+          {
+            "pair": 3,
+            "before": 40400,
+            "after": 41300,
+            "absolute": 900,
+            "relative": 0.022277227722772297
+          },
+          {
+            "pair": 4,
+            "before": 43400,
+            "after": 39000,
+            "absolute": 4400,
+            "relative": 0.10138248847926268
+          },
+          {
+            "pair": 5,
+            "before": 38900,
+            "after": 54200,
+            "absolute": 15300,
+            "relative": 0.39331619537275064
+          }
+        ]
+      },
+      "bytesPerOperation": {
+        "noiseAbs": 0.0,
+        "noiseRel": 0.0,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 262144,
+            "after": 262144,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 2,
+            "before": 262144,
+            "after": 262144,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 3,
+            "before": 262144,
+            "after": 262144,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 4,
+            "before": 262144,
+            "after": 262144,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 5,
+            "before": 262144,
+            "after": 262144,
+            "absolute": 0,
+            "relative": 0.0
+          }
+        ]
+      }
+    }
+  }
+]

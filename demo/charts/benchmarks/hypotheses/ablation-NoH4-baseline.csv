@@ -1,0 +1,6 @@
+"scenario","run","processId","operations","meanNs","medianNs","p95Ns","bytesPerOperation","gcDelta","warmupStable"
+"pipeline.append.resolve.prepare.paths.n100000.v1","1","26464","911","1098124","1024900","1470200","1213083","3","true"
+"pipeline.append.resolve.prepare.paths.n100000.v1","2","48876","2146","466066","432600","583800","1212839","9","true"
+"pipeline.append.resolve.prepare.paths.n100000.v1","3","40680","2100","476262","438900","626400","1212861","8","true"
+"pipeline.append.resolve.prepare.paths.n100000.v1","4","35908","1901","526136","490700","700800","1212885","7","true"
+"pipeline.append.resolve.prepare.paths.n100000.v1","5","16296","2011","497308","458900","668200","1212843","8","true"

@@ -1,0 +1,269 @@
+{
+  "inputSha256": "29c547d6269912ba3e45ab4fdb7a0f9badf188fc8c2d7bfa2224dc3675e9f37e",
+  "note": "One instrumented JVM, scenario interval (warm-up plus measurement), scenario thread only. Allocation weights are sampled estimates, not object counts or exact B/op. Millisecond timestamp filtering can include boundary samples. Truncated stacks and JFR overhead limit attribution; not a paired timing result.",
+  "scenarios": [
+    {
+      "scenario": "pipeline.plotly.append.timeArea.w100000.b1.v1",
+      "duration": "PT2.0793653S",
+      "allocationSamples": 638,
+      "sampledAllocationWeight": 5431871232,
+      "allocationClasses": [
+        {
+          "name": "[B",
+          "value": 3064815520
+        },
+        {
+          "name": "space/kscience/dataforge/meta/StringValue",
+          "value": 657034320
+        },
+        {
+          "name": "kotlin/time/UnboundLocalDateTime",
+          "value": 607696320
+        },
+        {
+          "name": "[D",
+          "value": 526235808
+        },
+        {
+          "name": "kotlin/time/Instant",
+          "value": 439800040
+        },
+        {
+          "name": "java/lang/String",
+          "value": 71711032
+        },
+        {
+          "name": "[Ljava/lang/Object;",
+          "value": 63254480
+        },
+        {
+          "name": "[J",
+          "value": 800016
+        },
+        {
+          "name": "jdk/internal/org/objectweb/asm/SymbolTable$Entry",
+          "value": 523696
+        }
+      ],
+      "allocationSites": [
+        {
+          "name": "java/lang/Integer.toString",
+          "value": 1026880792
+        },
+        {
+          "name": "java/util/Arrays.copyOf",
+          "value": 912743816
+        },
+        {
+          "name": "space/kscience/dataforge/meta/StringValue.box-impl",
+          "value": 657034320
+        },
+        {
+          "name": "java/lang/AbstractStringBuilder.<init>",
+          "value": 611527416
+        },
+        {
+          "name": "kotlin/time/UnboundLocalDateTime$Companion.fromInstant",
+          "value": 607696320
+        },
+        {
+          "name": "java/util/Arrays.copyOfRange",
+          "value": 551280272
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.setCoordinates",
+          "value": 493647168
+        },
+        {
+          "name": "kotlin/time/Instant$Companion.fromEpochSeconds",
+          "value": 439800040
+        },
+        {
+          "name": "java/lang/StringLatin1.newString",
+          "value": 71711032
+        },
+        {
+          "name": "java/util/ArrayList.<init>",
+          "value": 25637704
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.areaCoordinates",
+          "value": 17942968
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/TimeCoordinateContext.values",
+          "value": 14645672
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.measure",
+          "value": 800016
+        },
+        {
+          "name": "jdk/internal/org/objectweb/asm/SymbolTable.addConstantUtf8",
+          "value": 523696
+        }
+      ],
+      "allocationFirstChartOrDateFrame": [
+        {
+          "name": "kotlin/time/InstantKt.formatIso",
+          "value": 3136004960
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.setCoordinates",
+          "value": 1187535360
+        },
+        {
+          "name": "kotlin/time/UnboundLocalDateTime$Companion.fromInstant",
+          "value": 607696320
+        },
+        {
+          "name": "kotlin/time/Instant$Companion.fromEpochSeconds",
+          "value": 439800040
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/TimeCoordinateContext.values",
+          "value": 23045944
+        },
+        {
+          "name": "<outside captured chart/date frames>",
+          "value": 19045624
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.areaCoordinates",
+          "value": 17942968
+        },
+        {
+          "name": "space/kscience/maps/charts/benchmarks/ChartBenchmark.measure",
+          "value": 800016
+        }
+      ],
+      "executionSamples": 68,
+      "executionTopFrames": [
+        {
+          "name": "java/util/ArrayList.<init>",
+          "value": 22
+        },
+        {
+          "name": "kotlin/time/InstantKt.formatIso",
+          "value": 10
+        },
+        {
+          "name": "kotlin/time/UnboundLocalDateTime$Companion.fromInstant",
+          "value": 6
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/TimeCoordinateContext.values",
+          "value": 5
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.areaCoordinates",
+          "value": 4
+        },
+        {
+          "name": "java/lang/Integer.getChars",
+          "value": 4
+        },
+        {
+          "name": "java/lang/AbstractStringBuilder.ensureCapacityInternal",
+          "value": 3
+        },
+        {
+          "name": "java/lang/AbstractStringBuilder.append",
+          "value": 2
+        },
+        {
+          "name": "java/util/Arrays.copyOf",
+          "value": 2
+        },
+        {
+          "name": "kotlin/time/UnboundLocalDateTime.getNanosecond",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.setCoordinates",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/plotly/models/TraceValues.setDoubles",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartPoint.getY",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ChunkedXyStorage.pointAt",
+          "value": 1
+        },
+        {
+          "name": "java/lang/Integer.stringSize",
+          "value": 1
+        },
+        {
+          "name": "kotlin/time/Instant$Companion.fromEpochSeconds",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartPoint.getX",
+          "value": 1
+        },
+        {
+          "name": "java/lang/AbstractStringBuilder.newCapacity",
+          "value": 1
+        },
+        {
+          "name": "java/util/ArrayList.add",
+          "value": 1
+        }
+      ],
+      "executionFirstChartOrDateFrame": [
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.setCoordinates",
+          "value": 25
+        },
+        {
+          "name": "kotlin/time/InstantKt.formatIso",
+          "value": 15
+        },
+        {
+          "name": "kotlin/time/InstantKt.formatIso$lambda$0$appendTwoDigits",
+          "value": 8
+        },
+        {
+          "name": "kotlin/time/UnboundLocalDateTime$Companion.fromInstant",
+          "value": 6
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/TimeCoordinateContext.values",
+          "value": 5
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.areaCoordinates",
+          "value": 4
+        },
+        {
+          "name": "kotlin/time/UnboundLocalDateTime.getNanosecond",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartPoint.getY",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ChunkedXyStorage.pointAt",
+          "value": 1
+        },
+        {
+          "name": "kotlin/time/Instant$Companion.fromEpochSeconds",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/maps/charts/ChartPoint.getX",
+          "value": 1
+        }
+      ],
+      "executionMetadataAncestors": 24,
+      "executionTruncatedStacks": 0
+    }
+  ]
+}

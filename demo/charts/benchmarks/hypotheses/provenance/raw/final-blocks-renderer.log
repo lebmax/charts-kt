@@ -1,0 +1,279 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :
+    
+    Thank you for enabling Dokka Gradle plugin V2!
+    To learn about migrating read the migration guide https://kotl.in/dokka-gradle-migration
+    
+    We would appreciate your feedback!
+     - Please report any feedback or problems https://kotl.in/dokka-issues
+     - Chat with the community visit #dokka in https://kotlinlang.slack.com/ (To sign up visit https://kotl.in/slack)
+    
+    You can suppress this message by adding
+        org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+    to your project's `gradle.properties` file.
+    
+
+> Configure project :maps-kt-charts
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-charts-plotly
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-compose
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-core
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-features
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geojson
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-geotools
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :maps-kt-scheme
+Signing information is not provided. Skipping artefact signing.
+
+> Configure project :trajectory-kt
+Signing information is not provided. Skipping artefact signing.
+EXPERIMENTAL project trajectory-kt is excluded from API validation
+
+> Task :maps-kt-charts:chartBenchmarkRun1
+CHART_VARIANT,1,1,baseline,f3e933f,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > cached600LongBatchControl() STANDARD_OUT
+    CHART_PROCESS,26876,17.0.18,1073741824
+    CHART_PERF,renderer.decimation.cached.w600.batch1024.p95_batch,87163,11473,10500,18900,4,0,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kLongBatchControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch1024.p95_batch,30726,32547,28600,52900,262144,26,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v3,110,9102123,8428500,13424300,29724661,11,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,314,3185652,2982600,4221700,9911832,10,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v1,15802,63283,55000,114500,76634,3,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v3,5236,191008,160000,315800,222747,4,true
+
+> Task :maps-kt-charts:chartBenchmarkRun2
+CHART_VARIANT,2,1,candidate,88f96d3,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > cached600LongBatchControl() STANDARD_OUT
+    CHART_PROCESS,32512,17.0.18,1073741824
+    CHART_PERF,renderer.decimation.cached.w600.batch1024.p95_batch,85561,11688,10500,18300,4,0,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kLongBatchControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch1024.p95_batch,31449,31798,28500,47000,262144,26,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v3,870,1150400,1046700,1798900,3288001,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2588,386516,344000,654800,1099349,10,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v1,19434,51457,42500,102300,19890,1,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v3,6588,151793,129700,233200,52307,1,true
+
+> Task :maps-kt-charts:chartBenchmarkRun3
+CHART_VARIANT,3,2,candidate,88f96d3,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > cached600LongBatchControl() STANDARD_OUT
+    CHART_PROCESS,30400,17.0.18,1073741824
+    CHART_PERF,renderer.decimation.cached.w600.batch1024.p95_batch,88291,11327,10300,17600,4,0,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kLongBatchControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch1024.p95_batch,32895,30400,27300,43700,262144,27,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v3,920,1087663,994300,1544900,3287960,10,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2698,370694,335600,552700,1099344,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v1,20275,49323,42000,90800,19858,1,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v3,7135,140167,129900,182500,52275,1,true
+
+> Task :maps-kt-charts:chartBenchmarkRun4
+CHART_VARIANT,4,2,baseline,f3e933f,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > cached600LongBatchControl() STANDARD_OUT
+    CHART_PROCESS,21400,17.0.18,1073741824
+    CHART_PERF,renderer.decimation.cached.w600.batch1024.p95_batch,90230,11083,10200,13100,4,0,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kLongBatchControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch1024.p95_batch,32026,31224,27600,50300,262144,26,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v3,112,8957185,8382200,11903100,29724660,11,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,334,2994415,2787200,4550300,9911829,11,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v1,16223,61643,53700,109500,84218,5,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v3,5466,182965,159600,260000,245435,4,true
+
+> Task :maps-kt-charts:chartBenchmarkRun5
+CHART_VARIANT,5,3,baseline,f3e933f,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > cached600LongBatchControl() STANDARD_OUT
+    CHART_PROCESS,20512,17.0.18,1073741824
+    CHART_PERF,renderer.decimation.cached.w600.batch1024.p95_batch,87062,11487,10600,15200,4,0,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kLongBatchControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch1024.p95_batch,31484,31762,27800,46900,262144,26,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v3,106,9462376,8805200,12519100,29724663,10,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,328,3051993,2856500,4554000,9911831,10,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v1,15562,64259,55500,114500,76690,4,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v3,5535,180680,157900,260100,222803,4,true
+
+> Task :maps-kt-charts:chartBenchmarkRun6
+CHART_VARIANT,6,3,candidate,88f96d3,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > cached600LongBatchControl() STANDARD_OUT
+    CHART_PROCESS,42436,17.0.18,1073741824
+    CHART_PERF,renderer.decimation.cached.w600.batch1024.p95_batch,88045,11358,10300,16900,4,0,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kLongBatchControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch1024.p95_batch,30965,32294,28400,49900,262144,26,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v3,831,1203920,1104100,1784000,3288125,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2549,392470,353300,667400,1099365,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v1,19886,50286,42900,93200,19834,1,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v3,6602,151484,131700,212000,52251,1,true
+
+> Task :maps-kt-charts:chartBenchmarkRun7
+CHART_VARIANT,7,4,candidate,88f96d3,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > cached600LongBatchControl() STANDARD_OUT
+    CHART_PROCESS,47032,17.0.18,1073741824
+    CHART_PERF,renderer.decimation.cached.w600.batch1024.p95_batch,84819,11790,10500,14500,4,0,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kLongBatchControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch1024.p95_batch,30440,32851,29600,38600,262144,25,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v3,829,1207365,1104600,2026900,3288157,8,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2554,391589,346400,673300,1099347,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v1,20437,48934,42000,91700,19866,1,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v3,6619,151083,134400,202000,52283,1,true
+
+> Task :maps-kt-charts:chartBenchmarkRun8
+CHART_VARIANT,8,4,baseline,f3e933f,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > cached600LongBatchControl() STANDARD_OUT
+    CHART_PROCESS,29292,17.0.18,1073741824
+    CHART_PERF,renderer.decimation.cached.w600.batch1024.p95_batch,80847,12369,11500,13600,4,0,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kLongBatchControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch1024.p95_batch,27025,37003,34800,42200,262144,23,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v3,95,10535985,9741300,13921000,29724672,10,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,330,3035076,2832900,4570300,9911830,11,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v1,15943,62726,56200,103700,84218,4,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v3,4490,222744,165400,444200,245435,3,true
+
+> Task :maps-kt-charts:chartBenchmarkRun9
+CHART_VARIANT,9,5,baseline,f3e933f,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > cached600LongBatchControl() STANDARD_OUT
+    CHART_PROCESS,30076,17.0.18,1073741824
+    CHART_PERF,renderer.decimation.cached.w600.batch1024.p95_batch,94197,10616,9900,11500,3,0,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kLongBatchControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch1024.p95_batch,30974,32285,29100,46900,262144,26,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v3,108,9274859,8876100,11564100,29724662,11,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,325,3078006,2812600,4241400,9911832,11,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v1,15772,63404,55300,105800,76666,4,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v3,5656,177713,157200,236700,222779,4,true
+
+> Task :maps-kt-charts:chartBenchmarkRun10
+CHART_VARIANT,10,5,candidate,88f96d3,maps-kt-charts
+
+DecimationHypothesesPipelinePerformanceTest > cached600LongBatchControl() STANDARD_OUT
+    CHART_PROCESS,42760,17.0.18,1073741824
+    CHART_PERF,renderer.decimation.cached.w600.batch1024.p95_batch,84454,11841,10500,19000,4,0,true
+
+DecimationHypothesesPipelinePerformanceTest > unsorted100kLongBatchControl() STANDARD_OUT
+    CHART_PERF,renderer.decimation.control.unsorted100k.batch1024.p95_batch,30661,32615,29200,52700,262144,26,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v3,782,1279577,1171500,1941100,3288141,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars100000OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n100000.v1,2443,409366,366300,693500,1099372,9,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600OneView() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v1,20943,47750,41800,85500,19866,2,true
+
+GeometryHypothesesPipelinePerformanceTest > appendResolvePrepareAndDrawLineAreaAndBars600ThreeViews() STANDARD_OUT
+    CHART_PERF,pipeline.append.resolve.prepare.paths.n600.v3,6594,151673,133900,201800,52283,1,true
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/maps-kt/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 20s
+10 actionable tasks: 10 executed

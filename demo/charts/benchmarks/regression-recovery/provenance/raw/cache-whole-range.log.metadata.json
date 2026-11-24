@@ -1,0 +1,15 @@
+{
+  "startedUtc": "2026-11-21T14:36:37.5149988Z",
+  "module": "maps-kt-charts",
+  "pairs": 5,
+  "methods": [
+    "*RegressionControlsPipelinePerformanceTest*"
+  ],
+  "cases": "regression[.]cache[.](sorted[.]n600[.]reuse[.]batch8192|inversion[.]n100000[.]fresh[.]batch8192|sorted[.]n600[.]fresh[.]batch1024|inversion[.]n600[.]fresh[.]batch1024)[.]p95_batch",
+  "baselineRevision": "d569e08-sorted-stack",
+  "candidateRevision": "0b4c058-whole-range",
+  "javaExecutable": "C:\\Users\\Axiom\\.gradle\\jdks\\bellsoft-17-amd64-windows.2\\bin\\java.exe",
+  "harness": "C:\\Users\\Axiom\\OpenideProjects\\maps-kt\\build\\chart-regression\\snapshots\\ControlsHarness",
+  "finishedUtc": "2026-11-21T14:38:17.2603436Z",
+  "exitCode": 0
+}

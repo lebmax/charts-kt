@@ -1,0 +1,6 @@
+"scenario","run","operations","meanNs","medianNs","p95Ns","bytesPerOperation","gcDelta","warmupStable"
+"traversal.iterator.n100000","1","19734","50678","47000","77000","69","0","true"
+"traversal.iterator.n100000","2","17088","58521","55300","68000","72","0","true"
+"traversal.iterator.n100000","3","18977","52696","50000","58800","70","0","true"
+"traversal.iterator.n100000","4","18983","52678","50400","58400","70","0","true"
+"traversal.iterator.n100000","5","18461","54170","50700","67600","70","0","true"

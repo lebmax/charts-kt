@@ -1,0 +1,62 @@
+[
+  {
+    "scenario": "current_only",
+    "beforeDeltaBytes": {
+      "min": 3344984,
+      "median": 3379664,
+      "max": 3408144
+    },
+    "afterDeltaBytes": {
+      "min": 3357672,
+      "median": 3360424,
+      "max": 3442360
+    },
+    "deltaRatio": 0.9943071263888955,
+    "note": "Used-heap delta after requested GC; not an exact object-graph size or native-memory measurement."
+  },
+  {
+    "scenario": "primed_width.current_only",
+    "beforeDeltaBytes": {
+      "min": 3701184,
+      "median": 3714104,
+      "max": 3730712
+    },
+    "afterDeltaBytes": {
+      "min": 3584000,
+      "median": 3589040,
+      "max": 3589296
+    },
+    "deltaRatio": 0.9663272757036421,
+    "note": "Used-heap delta after requested GC; not an exact object-graph size or native-memory measurement."
+  },
+  {
+    "scenario": "primed_width.retained_snapshots",
+    "beforeDeltaBytes": {
+      "min": 29237080,
+      "median": 29239200,
+      "max": 30000856
+    },
+    "afterDeltaBytes": {
+      "min": 3794824,
+      "median": 3820136,
+      "max": 3843400
+    },
+    "deltaRatio": 0.13065118060685654,
+    "note": "Used-heap delta after requested GC; not an exact object-graph size or native-memory measurement."
+  },
+  {
+    "scenario": "retained_snapshots",
+    "beforeDeltaBytes": {
+      "min": 29543400,
+      "median": 29547104,
+      "max": 29555200
+    },
+    "afterDeltaBytes": {
+      "min": 3751016,
+      "median": 3751448,
+      "max": 3772896
+    },
+    "deltaRatio": 0.12696499799100447,
+    "note": "Used-heap delta after requested GC; not an exact object-graph size or native-memory measurement."
+  }
+]

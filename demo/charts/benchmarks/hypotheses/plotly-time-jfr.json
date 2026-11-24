@@ -1,0 +1,173 @@
+{
+  "inputSha256": "980473cf5a3a491be1a7785fe62a965925940a0f752c0d45d7c5559342763353",
+  "note": "One instrumented JVM, scenario interval (warm-up plus measurement), scenario thread only. Allocation weights are sampled estimates, not object counts or exact B/op. Millisecond timestamp filtering can include boundary samples. Truncated stacks and JFR overhead limit attribution; not a paired timing result.",
+  "scenarios": [
+    {
+      "scenario": "pipeline.plotly.append.timeArea.w100000.b1.v1",
+      "duration": "PT2.1408676S",
+      "allocationSamples": 681,
+      "sampledAllocationWeight": 4346104640,
+      "allocationClasses": [
+        {
+          "name": "[B",
+          "value": 1660294864
+        },
+        {
+          "name": "java/lang/String",
+          "value": 769084072
+        },
+        {
+          "name": "space/kscience/dataforge/meta/StringValue",
+          "value": 663102632
+        },
+        {
+          "name": "kotlin/time/Instant",
+          "value": 612460832
+        },
+        {
+          "name": "[Ljava/lang/Object;",
+          "value": 461122680
+        },
+        {
+          "name": "kotlin/time/UnboundLocalDateTime",
+          "value": 130423584
+        },
+        {
+          "name": "[D",
+          "value": 43770072
+        },
+        {
+          "name": "java/lang/StringBuilder",
+          "value": 5845904
+        }
+      ],
+      "allocationSites": [
+        {
+          "name": "java/util/Arrays.copyOf",
+          "value": 936123472
+        },
+        {
+          "name": "java/lang/StringLatin1.newString",
+          "value": 769084072
+        },
+        {
+          "name": "space/kscience/dataforge/meta/StringValue.box-impl",
+          "value": 663102632
+        },
+        {
+          "name": "kotlin/time/Instant$Companion.fromEpochSeconds",
+          "value": 612460832
+        },
+        {
+          "name": "java/lang/Integer.toString",
+          "value": 531633536
+        },
+        {
+          "name": "java/util/Arrays.copyOfRange",
+          "value": 518092632
+        },
+        {
+          "name": "kotlin/time/UnboundLocalDateTime$Companion.fromInstant",
+          "value": 130423584
+        },
+        {
+          "name": "java/lang/AbstractStringBuilder.<init>",
+          "value": 124149016
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.areaCoordinates",
+          "value": 30569696
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.setCoordinates",
+          "value": 13200376
+        },
+        {
+          "name": "java/util/ArrayList.<init>",
+          "value": 11418888
+        },
+        {
+          "name": "kotlin/time/InstantKt.formatIso",
+          "value": 5845904
+        }
+      ],
+      "allocationFirstChartOrDateFrame": [
+        {
+          "name": "kotlin/time/InstantKt.formatIso",
+          "value": 2435224840
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.setCoordinates",
+          "value": 687721896
+        },
+        {
+          "name": "kotlin/time/Instant$Companion.fromEpochSeconds",
+          "value": 612460832
+        },
+        {
+          "name": "<outside captured chart/date frames>",
+          "value": 449703792
+        },
+        {
+          "name": "kotlin/time/UnboundLocalDateTime$Companion.fromInstant",
+          "value": 130423584
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.areaCoordinates",
+          "value": 30569696
+        }
+      ],
+      "executionSamples": 85,
+      "executionTopFrames": [
+        {
+          "name": "java/lang/Integer.getChars",
+          "value": 25
+        },
+        {
+          "name": "java/util/Arrays.copyOf",
+          "value": 23
+        },
+        {
+          "name": "space/kscience/maps/charts/plotly/PlotlyAdapterKt.setCoordinates",
+          "value": 8
+        },
+        {
+          "name": "kotlin/time/UnboundLocalDateTime$Companion.fromInstant",
+          "value": 7
+        },
+        {
+          "name": "kotlin/time/InstantKt.formatIso",
+          "value": 6
+        },
+        {
+          "name": "java/lang/AbstractStringBuilder.append",
+          "value": 5
+        },
+        {
+          "name": "space/kscience/maps/charts/ChunkedXyStorage.pointAt",
+          "value": 4
+        },
+        {
+          "name": "java/lang/AbstractStringBuilder.<init>",
+          "value": 3
+        },
+        {
+          "name": "kotlinx/coroutines/DispatchedTask.<init>",
+          "value": 1
+        },
+        {
+          "name": "space/kscience/dataforge/meta/MetaProvider.getValue",
+          "value": 1
+        },
+        {
+          "name": "kotlin/time/InstantKt.access$formatIso",
+          "value": 1
+        },
+        {
+          "name": "java/lang/invoke/InvokerBytecodeGenerator.isStaticallyInvocable",
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

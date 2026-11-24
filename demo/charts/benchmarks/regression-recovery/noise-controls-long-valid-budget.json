@@ -1,0 +1,358 @@
+[
+  {
+    "scenario": "regression.cache.inversion.n100000.fresh.batch8192.p95_batch",
+    "metrics": {
+      "p95Ns": {
+        "noiseAbs": 62300.0,
+        "noiseRel": 0.18073687264287785,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 273500,
+            "after": 251900,
+            "absolute": 21600,
+            "relative": 0.07897623400365628
+          },
+          {
+            "pair": 2,
+            "before": 350800,
+            "after": 360600,
+            "absolute": 9800,
+            "relative": 0.02793614595210947
+          },
+          {
+            "pair": 3,
+            "before": 344700,
+            "after": 282400,
+            "absolute": 62300,
+            "relative": 0.18073687264287785
+          },
+          {
+            "pair": 4,
+            "before": 366000,
+            "after": 333000,
+            "absolute": 33000,
+            "relative": 0.0901639344262295
+          },
+          {
+            "pair": 5,
+            "before": 366300,
+            "after": 353400,
+            "absolute": 12900,
+            "relative": 0.03521703521703523
+          }
+        ]
+      },
+      "bytesPerOperation": {
+        "noiseAbs": 0.0,
+        "noiseRel": 0.0,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 1835008,
+            "after": 1835008,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 2,
+            "before": 1835008,
+            "after": 1835008,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 3,
+            "before": 1835008,
+            "after": 1835008,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 4,
+            "before": 1835008,
+            "after": 1835008,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 5,
+            "before": 1835008,
+            "after": 1835008,
+            "absolute": 0,
+            "relative": 0.0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "regression.cache.inversion.n600.fresh.batch1024.p95_batch",
+    "metrics": {
+      "p95Ns": {
+        "noiseAbs": 4400.0,
+        "noiseRel": 0.11684782608695654,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 30500,
+            "after": 27900,
+            "absolute": 2600,
+            "relative": 0.08524590163934431
+          },
+          {
+            "pair": 2,
+            "before": 36800,
+            "after": 41100,
+            "absolute": 4300,
+            "relative": 0.11684782608695654
+          },
+          {
+            "pair": 3,
+            "before": 42800,
+            "after": 38400,
+            "absolute": 4400,
+            "relative": 0.10280373831775702
+          },
+          {
+            "pair": 4,
+            "before": 34100,
+            "after": 32200,
+            "absolute": 1900,
+            "relative": 0.055718475073313734
+          },
+          {
+            "pair": 5,
+            "before": 38800,
+            "after": 38300,
+            "absolute": 500,
+            "relative": 0.012886597938144284
+          }
+        ]
+      },
+      "bytesPerOperation": {
+        "noiseAbs": 0.0,
+        "noiseRel": 0.0,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 229376,
+            "after": 229376,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 2,
+            "before": 229376,
+            "after": 229376,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 3,
+            "before": 229376,
+            "after": 229376,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 4,
+            "before": 229376,
+            "after": 229376,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 5,
+            "before": 229376,
+            "after": 229376,
+            "absolute": 0,
+            "relative": 0.0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "regression.cache.sorted.n600.fresh.batch1024.p95_batch",
+    "metrics": {
+      "p95Ns": {
+        "noiseAbs": 10300.0,
+        "noiseRel": 0.2219827586206896,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 31200,
+            "after": 35400,
+            "absolute": 4200,
+            "relative": 0.13461538461538458
+          },
+          {
+            "pair": 2,
+            "before": 46400,
+            "after": 36100,
+            "absolute": 10300,
+            "relative": 0.2219827586206896
+          },
+          {
+            "pair": 3,
+            "before": 34600,
+            "after": 42200,
+            "absolute": 7600,
+            "relative": 0.21965317919075145
+          },
+          {
+            "pair": 4,
+            "before": 44400,
+            "after": 35800,
+            "absolute": 8600,
+            "relative": 0.1936936936936937
+          },
+          {
+            "pair": 5,
+            "before": 36000,
+            "after": 35900,
+            "absolute": 100,
+            "relative": 0.002777777777777768
+          }
+        ]
+      },
+      "bytesPerOperation": {
+        "noiseAbs": 1.0,
+        "noiseRel": 4.359482965288208E-06,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 229385,
+            "after": 229385,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 2,
+            "before": 229386,
+            "after": 229385,
+            "absolute": 1,
+            "relative": 4.359463960268428E-06
+          },
+          {
+            "pair": 3,
+            "before": 229385,
+            "after": 229386,
+            "absolute": 1,
+            "relative": 4.359482965288208E-06
+          },
+          {
+            "pair": 4,
+            "before": 229386,
+            "after": 229385,
+            "absolute": 1,
+            "relative": 4.359463960268428E-06
+          },
+          {
+            "pair": 5,
+            "before": 229385,
+            "after": 229385,
+            "absolute": 0,
+            "relative": 0.0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "regression.cache.sorted.n600.reuse.batch8192.p95_batch",
+    "metrics": {
+      "p95Ns": {
+        "noiseAbs": 83100.0,
+        "noiseRel": 0.5592193808882908,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 148600,
+            "after": 231700,
+            "absolute": 83100,
+            "relative": 0.5592193808882908
+          },
+          {
+            "pair": 2,
+            "before": 195100,
+            "after": 252000,
+            "absolute": 56900,
+            "relative": 0.2916453100973859
+          },
+          {
+            "pair": 3,
+            "before": 212800,
+            "after": 193600,
+            "absolute": 19200,
+            "relative": 0.09022556390977443
+          },
+          {
+            "pair": 4,
+            "before": 191800,
+            "after": 213700,
+            "absolute": 21900,
+            "relative": 0.11418143899895727
+          },
+          {
+            "pair": 5,
+            "before": 185900,
+            "after": 197500,
+            "absolute": 11600,
+            "relative": 0.0623991393222163
+          }
+        ]
+      },
+      "bytesPerOperation": {
+        "noiseAbs": 0.0,
+        "noiseRel": 0.0,
+        "undefinedRelativePairs": 0,
+        "pairs": [
+          {
+            "pair": 1,
+            "before": 393216,
+            "after": 393216,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 2,
+            "before": 393216,
+            "after": 393216,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 3,
+            "before": 393216,
+            "after": 393216,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 4,
+            "before": 393216,
+            "after": 393216,
+            "absolute": 0,
+            "relative": 0.0
+          },
+          {
+            "pair": 5,
+            "before": 393216,
+            "after": 393216,
+            "absolute": 0,
+            "relative": 0.0
+          }
+        ]
+      }
+    }
+  }
+]
