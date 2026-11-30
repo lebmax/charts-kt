@@ -1,0 +1,670 @@
+Сравнение моделей библиотек графиков
+Дата: 2026-11-30
+Этап: 2 из research/PLAN.txt. Обзор документации и исходников, не испытание.
+
+1. Как читать результат
+
+Сравниваются восемь кандидатов по C01-C08 из PLAN.txt. Это развернутая
+матрица: один критерий в каждой карточке соответствует одной ее ячейке.
+supported относится только к явно написанному свойству, не ко всем вопросам
+критерия. partial означает сочетание доступных механизмов и ограничений.
+unsupported применимо к названному контракту, unknown означает недостаток
+сведений. Отсутствие найденного API не доказывает невозможность расширения.
+
+Основания: D = documentation, S = source-inspection. Ни одна новая запись
+не имеет основания reproduced или measured. P примерно от 0 до 1 является
+экспертной уверенностью в узком выводе по указанным источникам, не частотой
+успеха, оценкой удобства или статистикой производительности.
+
+Исходные наблюдения пользователя: неудобная работа с данными Kandy,
+ориентация на DataFrame/notebook, смешение данных и оформления в Plotly.
+Они задают вопросы, но не служат результатами проверки. Удобство,
+корректность жизненного цикла, p95 и удержание памяти пока неизвестны.
+
+Версии ниже выбраны для проверяемого среза, не объявлены новейшими.
+Ссылки blob/<SHA> закрепляют прочитанный код. Это не доказательство
+побайтового соответствия опубликованным артефактам: его нужно проверить
+при подготовке исполняемых окружений. Сборки кандидатов здесь не запускались.
+Документация latest/stable, где она приведена, служит навигацией; детали
+конкретной версии выводятся из закрепленного кода или версионных docs.
+
+2. Карточки матрицы C01-C08
+
+2.1. Kandy
+
+Срез: v0.8.3, 056449ff91ff5c49e18cef73fc226040dcd0369b.
+Catalog: Kotlin 2.2.21, DataFrame 1.0.0-Beta4, Lets-Plot Kotlin API 4.11.2,
+renderer artifacts 4.7.3 [K09]. Runtime не запускался; engine отдельно не изучен.
+Версии важны: другой кандидат Lets-Plot ниже использует более новый engine.
+
+C01 [partial/D+S, P~0.99]. В mappings можно передать списки без создания
+пользователем DataFrame. Однако plot(Map) вызывает toDataFrame(), builder
+работает с DataFrame, а kandy-api экспортирует эту зависимость. IR содержит
+TableData. Прямой record-aware List<Measurement>/primitive-array binding
+не установлен. Нельзя отождествлять отсутствие DataFrame во внешнем примере
+с отсутствием обязательной табличной модели внутри. [K01,K02,K03,K04]
+
+C02 [supported/S, P~0.99]. IR различает datasets, layers, mappings,
+settings и scales; слой выбирает datasetIndex. Разделение данных и описания
+частично уже есть, но это datasets внутри Plot, не самостоятельный live
+source с собственным жизненным циклом и версиями. [K03]
+
+C03 [partial/S, P~0.97]. IR допускает несколько datasets. Builder может
+создать новый набор при несовместимом размере первого mapping слоя.
+Это не гарантия композиции двух независимых owners с совпадающими именами
+и одинаковой длиной; сохранение source identity и исходных bindings S03
+пока unknown. Не утверждается, что данные всегда должны быть одним набором. [K03,K05]
+
+C04 [partial/S, P~0.95]. plotGrid принимает несколько статических Plot.
+Это композиция отдельных описаний, но распространение одного обновления
+на них и независимая selection не установлены; S02 не запускался. [K06]
+
+C05 [unknown/S, P~0.90]. В просмотренной поверхности IR/builders не
+установлен first-class append/replace/rolling/snapshot/lifecycle контракт.
+Это не доказательство невозможности пользовательского rebuild или другого
+адаптера. Воспроизведение должно отделить их от штатного streaming API. [K02,K03,K05]
+
+C06 [partial/D+S, P~0.99]. kandy-api использует Kotlin/JVM plugin.
+README перечисляет notebook, Swing и экспорт, adapters Lets-Plot/ECharts.
+По документации notebook не единственный host; практическая пригодность
+вне него и Multiplatform targets Kandy не подтверждены. Нельзя приписывать
+wrapper все targets движка. [K04,K07]
+
+C07 [partial/S, P~0.96]. Публичный Geom и модули adapters дают точки
+расширения; внешний custom geom/stat и поддержка обоими adapters не
+проверены. Статические списки слоев не означают закрытую sealed-модель,
+но полноценная расширяемость S06 пока unknown. [K07,K08]
+
+C08 [partial/S, P~0.99]. Виден путь Map -> DataFrame -> Plot/IR, а не
+доказанный zero-copy adapter произвольного хранилища. Конкретные копии
+зависимого DataFrame и стоимость rebuild/export не измерены; выводы
+«медленно» или «нельзя сделать динамику» из этого не следуют. [K02,K03]
+
+2.2. Lets-Plot Kotlin
+
+Срез frontend: v4.15.0, bca5966da62d3324ae6b0f4a1f1956e958463a9c.
+Engine 4.11.0 указан в gradle.properties; tag engine соответствует commit
+98f2704ee7b202f25590d68cf3ded40ca2836843. Его алгоритмы отдельно не изучены.
+JVM/JS/Wasm/browser окружения не созданы; toolchain из описания targets
+не выводится. Frontend и engine рассматриваются как разные уровни.
+
+C01 [partial/S, P~0.99]. ggplot принимает Map колонок; SeriesStandardizing
+принимает List/Iterable/Sequence/Array/primitive arrays. List может остаться
+прежним, Iterable материализуется, Array получает list view, значения могут
+нормализоваться. Привязка полей domain records требует явного извлечения;
+обязательного Kotlin DataFrame в этом входе нет. [L01,L02]
+
+C02 [supported/S, P~0.98]. Plot отдельно содержит data, mapping, features;
+toSpec собирает declarative spec с данными. Это разделение частей статической
+модели, не отдельный shared live-source контракт. [L03,L04]
+
+C03 [partial/S, P~0.99]. geomPoint принимает собственные data/mapping,
+и converter сохраняет их на уровне слоя: общее имя колонки не требует
+объединения независимых таблиц. Однако исходники статического spec не
+доказывают live composition с идентичностью owners и bindings S03. [L04,L05]
+
+C04 [partial/S, P~0.97]. gggrid компонуется из Figure с настройками sharing
+X/Y. Это независимые specs; общий mutable источник, локальная selection
+и распространение обновлений без rebuild пока unknown. [L06]
+
+C05 [unknown/S, P~0.90]. Просмотренный frontend show() передает spec
+во frontend context. First-class append/replace/rolling/versioned source
+и lifecycle в этом проходе не установлены; не исключаются пользовательский
+rebuild и возможности других поверхностей движка. [L03]
+
+C06 [partial/D+S, P~0.99]. plot-api объявляет JVM, browser JS и WasmJS;
+usage описывает JVM/Swing и JS. Это существенный multiplatform-кандидат,
+а не библиотека только notebook. Совместимость фактических артефактов,
+интерактивность и работа без notebook требуют отдельных запусков. [L07,L08]
+
+C07 [unknown/S, P~0.90]. Просмотрены стандартные geom-конструкторы.
+Внешний протокол новой геометрии/renderer в проверенных источниках не
+установлен. Нельзя считать отсутствие найденной регистрации доказательством
+невозможности расширить engine; S06 остается открытым. [L05]
+
+C08 [partial/S, P~0.98]. Стандартизация иногда сохраняет список, иногда
+создает новый; spec serialization/engine являются следующими границами.
+Наличие sampling options не доказывает incremental update или bounded
+memory. Сравнение затрат с Kandy требует учитывать разные версии engine. [L02,L04,L07]
+
+2.3. Plotly-kt / VisionForge и модель Plotly
+
+Срез: VisionForge v0.5.0, f7338ad9b80f0522b2d0eae15a6ea917b0ac0341.
+Plotly.js 2.35.3 указан в build.gradle.kts этого среза; его commit:
+0c13c691e257045d7903c62d9c234a6cdbc0be53. Kotlin API и JS-движок не
+считать одним уровнем. Runtime/DOM/server окружения в этом этапе не запускались.
+toolsVersion исходного среза: 0.17.1-kotlin-2.1.20, не toolchain charts-kt.
+
+C01 [partial/S, P~0.99]. TraceValues принимает DoubleArray, IntArray,
+Array и Iterable без DataFrame, но преобразует вход в Value-модель trace.
+numbers/strings материализуют значения, getter doubles делает copyOf.
+Владение DoubleArray внутри зависимого DoubleArrayValue здесь не установлено:
+по одному setter нельзя обещать ни defensive copy, ни zero-copy. [P02]
+
+C02 [partial/S, P~0.99]. Plot содержит traces и отдельный layout; trace
+содержит x/y/z вместе с marker, visibility и другими свойствами. Модель
+создается без DOM, но не является backend-neutral описанием привязки
+к независимому источнику данных: она следует схеме Plotly. [P01,P03]
+
+C03 [partial/S, P~0.96]. Можно добавить независимо созданные Trace в Plot;
+координаты не нужно предварительно объединять в один DataFrame. Однако
+traces являются самими моделями данных и оформления, а не ссылками на
+независимые версионированные sources. Общее пространство осей и адресация
+trace в Plot требуют согласования; контракт S03 целиком неизвестен. [P01]
+
+C04 [partial/S, P~0.96]. Новые Plot/Trace позволяют разное оформление,
+но повторное использование того же mutable Trace разделяет и его свойства.
+Связь отдельных Trace с одним внешним источником и раздельное состояние
+выделения должен организовать дополнительный слой. S02 не запускался.
+Наличие events само по себе не обеспечивает независимость views. [P01,P03,P04]
+
+C05 [partial/S, P~0.98]. Есть mutable properties и события VisionForge.
+JS-host переводит их в restyle/relayout; appendXY отдельно присваивает x/y.
+В Plotly.js есть extendTraces с maxPoints, но это не доказательство такого
+же batch/atomic API в Kotlin wrapper. Корректность добавления новых traces,
+20 циклов закрытия и immutable snapshots не подтверждены. [P04,P05,P08]
+
+C06 [partial/S, P~0.98]. Модель располагается в commonMain; сборка
+декларирует fullStack/native, wasm закомментирован. JVM может сформировать
+HTML, JS-host вызывает Plotly.js. Это разные hosts одного web-движка,
+а не независимый нативный renderer; готовность конкретной платформы требует
+сборки. README содержит старую compatibility note, поэтому toolchain из
+нее не выводится. Экспорт Orca требует внешнего приложения. [P04,P06,P07]
+
+C07 [partial/S, P~0.98]. Trace открыт, MutableMetaProvider позволяет
+добавить не охваченные типизированным API атрибуты. Это расширяет доступ
+к Plotly, но новая геометрия ограничена возможностями JS-движка; Kotlin
+extension сам по себе не добавляет новый renderer. [P03,P08]
+
+C08 [partial/S, P~0.98]. Видны преобразования Iterable -> Value и
+Meta -> JS dynamic, appendXY читает/создает последовательности. Даже
+extendTraces движка выделяет новые массивы/concat; это не in-place
+streaming-буфер по контракту. Сравнительные allocation/p95 неизвестны.
+Число сериализаций на одно пользовательское обновление требует пробы. [P02,P04,P05,P08]
+
+2.4. Vega
+
+Срез: v6.3.0, b72409b4cab26a6e5db11ce21851043ef389f761.
+vega-view/dataflow 6.1.1, scenegraph/transforms 5.2.0, parser 7.1.1;
+проверены package.json этого commit. Node/browser/vega-embed не запускались.
+D ниже опирается на документацию в том же commit, не latest сайта.
+
+C01 [partial/D+S, P~0.99]. Есть несколько именованных наборов JS-записей,
+входные values и производные datasets. DataFrame не обязателен, но tuples
+являются внутренним контрактом. ingest добавляет входному объекту Symbol ID
+без копии; getter View возвращает живой результат. Это не immutable snapshot
+и не произвольное внешнее хранилище. [V01,V02,V03]
+
+C02 [supported/D, P~0.98]. Спецификация различает data, transforms,
+marks/encodings, scales и signals; исполняется как dataflow. Декларативная
+грамматика и инкрементальные обновления здесь сочетаются, а не исключают
+друг друга. Весь каталог transforms не исследован. [V01,V04,V05]
+
+C03 [partial/D, P~0.97]. Group содержит свое координатное пространство
+и вложенные data/scales/signals. Это средство локальной композиции, но
+не гарантия объединения независимо составленных спецификаций с сохранением
+всех имен и привязок. Контракт S03 пока unknown. [V04]
+
+C04 [partial/D, P~0.94]. У View свой runtime и signals. Общий внешний
+source, независимое выделение и отмена подписок двух View не воспроизводились;
+соединение разных runtime требует отдельного решения host. Вложенные группы
+и независимые top-level View не считать одним механизмом. [V04,V05]
+
+C05 [partial/D+S, P~0.99]. Есть замена data, changeset insert/remove/modify,
+runAsync и finalize. Для добавления/удаления в одном pulse используется
+change; перед следующим изменением требуется дождаться runAsync. Immutable
+snapshots и транзакция нескольких View не установлены. Rolling-сценарий
+нужно составить из изменений и проверить. [V02,V05]
+
+C06 [partial/D, P~0.98]. View выбирает Canvas/SVG/отсутствие renderer;
+описаны browser и headless пути. Это варианты в JS-экосистеме, не готовый
+Kotlin/Native/Android host. Ни один путь не запускался. [V05]
+
+C07 [supported/D, P~0.97]. Есть регистрации transforms, scales,
+projections, data formats и expression functions; для пользовательских
+атрибутов может понадобиться расширение схемы. Это контракт расширения
+исполнения, а не готовый типизированный Kotlin DSL. [V06]
+
+C08 [partial/S, P~0.99]. ingest мутирует исходный объект при присвоении
+ID; derive/rederive копирует поля поверхностно. Изменения передаются pulse
+в dataflow. Цена transforms/renderer неизвестна: инкрементальный механизм
+не равен zero-copy и не доказывает меньший p95. [V02,V03]
+
+2.5. Bokeh
+
+Срез Python/BokehJS: 3.10.1, 8599caac1058a6316c31d362294d5cd6e366f380.
+Python/browser/NumPy/server окружения не созданы. B01-B03 - версионные docs
+3.10.1. Это архитектурный пример, не кандидат на прямую зависимость core.
+
+C01 [partial/D+S, P~0.99]. ColumnDataSource принимает dict колонок
+с lists/arrays, DataFrame необязателен. Но колоннарный source является
+границей выбранного пути: отсутствие pandas не означает свободу любого
+представления. Конструктор обещает только shallow copy словаря, не
+независимость вложенных последовательностей. [B01,B04]
+
+C02 [supported/S, P~0.99]. GlyphRenderer отдельно ссылается на data_source,
+glyph и CDSView. Данные, отображаемый примитив и фильтр различаются явно,
+в отличие от объединения координат и стиля внутри trace. [B06]
+
+C03 [partial/D+S, P~0.97]. Разные renderers могут иметь разные sources;
+одинаковые имена колонок не требуют общего словаря. Ranges/axes задаются
+отдельно. Перенос уже созданного renderer между hosts без перепривязки
+и все правила коллизий S03 не подтверждены. [B02,B06]
+
+C04 [partial/D+S, P~0.99]. CDSView фильтрует без изменения source,
+но Selection принадлежит DataSource: общий source разделяет selection.
+Независимое выделение не следует автоматически из разных views.
+Для Line/Patch фильтрованные CDSView имеют ограничение связной топологии;
+нельзя распространять пример scatter на все геометрии. [B01,B04,B06]
+
+C05 [partial/D+S, P~0.98]. Есть замена .data, stream с rollover и patch.
+stream проверяет набор и длины колонок перед обновлением. Это не immutable
+snapshot API и не транзакция нескольких sources; завершение подписок
+Python/server/browser в S05 пока unknown. [B01,B05]
+
+C06 [partial/D+S, P~0.98]. Python models связаны с BokehJS models/views;
+прослежен JS renderer/update path. Standalone HTML и server host не равны
+нативному desktop renderer. Встраивание и завершение host не запускались. [B03,B07]
+
+C07 [partial/D, P~0.96]. Можно добавить Python model и соответствующий
+JS model/view; часть extension API отмечена нестабильной. Полный dispatch
+и загрузка расширения по коду не проверены. [B03]
+
+C08 [partial/S, P~0.99]. Есть shallow copy карты на вводе;
+change/streaming/patching обновляют renderer data, selected запускает render.
+patch может передавать изменившиеся индексы. Это гранулярность уведомлений,
+не доказательство стоимости и отсутствия копий при передаче в JS/GPU. [B04,B07]
+
+2.6. Makie
+
+Срез: v0.24.17, 78b3b06ef4002a0ea016a3a0a2ba8980f99e72c8.
+В Project.toml этого commit: GLMakie 0.13.17, CairoMakie 0.15.17,
+WGLMakie 0.13.17. Это версии пакетов, не установленное окружение.
+Julia/GPU/browser не запускались. Stable docs M01-M03 не закреплены за tag;
+механизмы ComputeGraph проверены отдельно в коде выбранной версии.
+
+C01 [partial/D+S, P~0.97]. Plot принимает аргументы, регистрируемые
+во входах ComputeGraph; docs recipes/conversions допускают предметные типы.
+Единого DataFrame на этой границе нет, но тип plot определяет преобразования.
+Владение конкретными массивами и сохранение прежних состояний unknown. [M02,M03,M04]
+
+C02 [partial/D+S, P~0.98]. Есть Figure/Axis/Scene/Plot, аргументы
+и атрибуты связаны вычислительным графом. Объектная и реактивная модели
+сочетаются; отдельный reusable source/description для многих hosts
+не установлен в просмотренном пути. [M01,M04]
+
+C03 [partial/D+S, P~0.96]. Figure/Scene компонуются, linkaxes связывает
+выбранные оси. Это не тот же контракт, что независимые chart parts:
+коллизии sources и перенос готового Plot без смены parent в просмотренных
+источниках unknown. [M01,M07]
+
+C04 [partial/D+S, P~0.95]. Есть связывание осей и реактивных значений.
+Локальное versus общее выделение не следует из linkaxes; общий контракт
+selection между views здесь unknown. [M02,M07]
+
+C05 [partial/S, P~0.99]. update! одного ComputeGraph устанавливает
+несколько входов под lock и уведомляет после цикла. Неизвестный ключ может
+вызвать ошибку после предыдущих присваиваний: это не all-or-nothing
+транзакция. Rolling/source lifecycle и атомарность нескольких Plot
+не подтверждены. [M06]
+
+C06 [partial/D, P~0.96]. Docs отделяют Scene/Plot от backend Screen;
+в срезе есть GL/Cairo/WGL пакеты. Это пример нескольких renderer, не
+доказательство паритета интерактивности и не multiplatform Kotlin host.
+Конкретный backend path не трассировался и не запускался. [M01,M08]
+
+C07 [partial/D, P~0.96]. Recipes/package extensions задают conversions
+и plot-типы. Требования к recipe для S06 и поддержка каждого backend
+не проверены. Julia dispatch не переносится механически на Kotlin. [M03]
+
+C08 [partial/S, P~0.99]. Изменение входов инвалидирует зависимые edges.
+get_observable! по умолчанию экспортирует deepcopy и сравнивает значения,
+с возможностью отключить safeguard. Это одна граница копирования,
+не утверждение о копировании всех входных массивов. p95 неизвестен. [M05,M06]
+
+2.7. HoloViews
+
+Срез: v1.23.2, fd01f4d42975939427b9d521bcd2122f8e9aa1b6.
+Registry содержит Bokeh, Matplotlib, Plotly; их версии, Python/NumPy/host
+окружение не зафиксированы и не запускались. H01/H02 - неприкрепленные
+user guides; data interfaces, clone и streaming проверены в исходниках среза.
+
+C01 [partial/S, P~0.99]. Dataset - общий интерфейс разных форматов,
+не обязательно один физический DataFrame. Interface.initialize выбирает
+реализацию по данным/datatype. Представление может сохраниться или пройти
+conversion; владение нужно проверять для выбранного интерфейса, не слова
+Dataset вообще. [H03,H04]
+
+C02 [partial/D+S, P~0.97]. Elements задают измерения и визуальный объект;
+Dataset хранит interface/pipeline. Это сильнее, чем голые точки, но задает
+семантические ограничения. Backend-независимость всех bindings/transforms
+в этом проходе не установлена. [H01,H03]
+
+C03 [partial/D, P~0.96]. Overlay и Layout компонуют разные Elements.
+Правила совпадающих имен, linked ranges и сохранение привязок в точности
+S03 unknown: наличие оператора композиции их не доказывает. [H01]
+
+C04 [partial/D+S, P~0.96]. Есть linked selections/selection streams;
+это явный механизм, не эффект любого общего source. Независимость при
+clone требует проверить link и конкретный backend. [H02,H05,H06]
+
+C05 [partial/S, P~0.99]. Pipe передает произвольное значение callback.
+Buffer накапливает последние length строк, но принимает только заявленные
+формы: pandas, 2D NumPy либо dict NumPy-колонок. Свобода Dataset не означает
+такую же свободу streaming API. Транзакции разных owners и S05 unknown. [H07]
+
+C06 [partial/S, P~0.99]. Backend загружается отдельно, registry перечисляет
+Bokeh/Matplotlib/Plotly. Это не доказательство одинаковых events, native
+mobile или динамики всех hosts. Исполняемые сочетания версий не проверены. [H08]
+
+C07 [partial/S, P~0.97]. Interface регистрирует сторонние data interfaces;
+hv.extension загружает extensions, в том числе backend. Загрузка сама по
+себе не доказывает внешний протокол любой геометрии. Полный путь custom
+Element + backend Plot здесь unknown. [H04,H08]
+
+C08 [partial/S, P~0.99]. clone(shared_data=True) может использовать прежние
+данные и отдельно наследовать links. Buffer использует concat и обрезку,
+не обещает immutable блочное хранение. Стоимость зависит от interface,
+операции/backend и не измерена. [H05,H07]
+
+2.8. charts-kt: текущий прототип
+
+Срез production-кода: c27d1fda88101b6e6548eabcb5540b1274625037.
+Версия проекта: 0.4.0-dev-8-standalone; toolsVersion=0.19.2-kotlin-2.2.20.
+Plotly adapter зависит от plotly-kt-core 0.5.0. Это локальный repository
+без remote, поэтому источники ниже указаны как Git revision + путь/строки.
+Историческая migration/completion-validation.json от 2026-11-24 не является
+новым запуском S01-S06. Наличие существующего теста учитывается как S, не R.
+
+C01 [partial/S, P~0.99]. Есть XyData/GridData и factories для domain
+Iterable, двух DoubleArray и сетки. DataFrame не нужен, но factories
+материализуют внутренние точки/матрицу; ChartDataStore копирует внешние
+реализации в OwnedXyData/OwnedGridData. DatasetKey и конструкторы snapshots
+не публичны: интерфейс чтения еще не дает стороннему хранилищу свободно
+публиковать собственный snapshot без прохождения этих границ. [T01,T02,T03]
+
+C02 [supported/S, P~0.99]. ChartSpec/ChartLayer хранят описание и
+DatasetKey, данные принадлежат ChartDataSource. ResolvedChart фиксирует
+контекст чтения, ChartController управляет представлением. Описание
+не требует Compose host, но привязано к ключам конкретных владельцев. [T03,T04,T05]
+
+C03 [supported/S, P~0.99]. composeCharts создает scoped ID слоев,
+копирует метаданные, сохраняет исходные dataset keys и payload. Композит
+хранит ссылки на leaf snapshots, не импортирует datasets. Оси и bar mode
+выбираются явно; нет автоматического приведения единиц и общей транзакции
+нескольких владельцев. Это вывод о границе композиции, не всем pipeline. [T03,T06,T07]
+
+C04 [partial/S, P~0.98]. Разные ChartController над общим source дают
+разные specs/visibility; разные ChartState содержат viewport/selection.
+Если передать двум views один controller, visibility будет общей; один
+ChartState также явно разделяет взаимодействия. Универсальная модель
+связанного выделения между разными слоями пока не установлена. [T05,T08,T09]
+
+C05 [partial/S, P~0.98]. Store делает replace/append/rolling и CAS
+транзакции внутри одного source; старые owned snapshots не изменяются
+путем append. bindPoints/bindBatches живут в переданном scope. Controller
+отдает cold flow; composite использует combine, не межисточниковую
+транзакцию. Завершение UI collection не обязано останавливать app-owned
+ingestion job; S05 требует отдельного запуска. [T01,T02,T05,T07,T08,T15]
+
+C06 [partial/S, P~0.99]. Core не зависит от Compose, targets JVM/JS/Wasm;
+Compose renderer targets JVM/Wasm, Plotly adapter JVM/JS. Наличие обоих
+путей не доказывает одинаковую интерактивность. Android/iOS targets и
+встроенный Plotly web-host в этом проекте не установлены. [T10,T11]
+
+C07 [partial/S, P~0.99]. Можно адаптировать domain-данные и написать
+пользовательскую функцию подготовки XY/Grid. Но ChartLayer/XYChartLayer
+sealed, store распознает только XY/Grid, общедоступного протокола новой
+геометрии или transform graph нет. Новая разновидность слоя требует
+изменений core и renderer, а не только внешнего extension. [T01,T02,T04]
+
+C08 [partial/S, P~0.98]. Store копирует таблицу entries при транзакции;
+owned payload может разделяться. Есть блочное хранилище и кеш индексов
+decimation. Plotly adapter различает style/data, но при изменении координат
+создает массивы и ISO-строки для времени. Все это механизмы, не новый
+результат производительности. small numeric/style-only p95 остаются
+отдельной незакрытой квалификацией. [T01,T02,T12,T13,T14,T15]
+
+3. Карта подходов и выводы первого прохода
+
+Описание визуализации:
+- Kandy/Lets-Plot: слои, mappings, scales и табличные datasets/spec.
+- Plotly-kt: типизированная mutable модель traces/layout конкретного движка.
+- Vega: декларативные marks/encodings и исполняемый dataflow.
+- Bokeh: отдельные source, glyph, renderer и фильтрованное view.
+- Makie: Scene/Plot, аргументы/recipes и ComputeGraph.
+- HoloViews: семантические Elements, data interfaces, Overlay/Layout и streams.
+- charts-kt: typed keys/source snapshots, layer spec, controller и renderer.
+
+Это пересекающиеся оси, не восемь взаимоисключающих теорий. Грамматика
+описания не определяет единственный способ хранения и не запрещает динамику:
+Vega является контрпримером такому упрощению (P~0.98, [V01,V05]).
+Нет оснований выводить требование ровно одного DataFrame из любого
+декларативного подхода: Kandy IR допускает несколько datasets, Lets-Plot
+per-layer data, Vega named datasets (P~0.99, [K03,L04,V01]). Это не полное
+теоретическое исследование Wilkinson/ggplot2 и не доказательство отсутствия
+семантических ограничений у каждой грамматики. Полный текст книги не изучен.
+
+Отдельные результаты, не решение о новом API:
+- «Внешний DataFrame не обязателен» слабее, чем независимость физического
+  представления. Это видно у Kandy, Bokeh и нашего store (P~0.99,
+  [K02,B04,T01,T02]). У HoloViews один Dataset API может обслуживать разные
+  физические интерфейсы; общая абстракция не обязана быть одним контейнером
+  (P~0.99, [H03,H04]).
+- Разделение source и renderer не гарантирует локальное состояние view:
+  Bokeh хранит selection в source, а charts-kt делит visibility при общем
+  controller. Границу состояния надо задавать явно (P~0.99, [B04,T05,T09]).
+- Reactive/Observable/Flow не доказывают immutable snapshots, транзакции
+  или backpressure. Нужны отдельные контракты: у Makie batch update не
+  all-or-nothing, у нас атомарность ограничена одним owner (P~0.99, [M06,T02,T07]).
+- Compose может быть одним frontend/renderer, но исследование пока не
+  установило, что runtime должен владеть данными или определять весь core.
+  Выбор между двумя прототипами из PLAN.txt остается открытым.
+
+Практические гипотезы для прототипов, не production-изменения:
+H1. Read/accessor + ownership/version contract может отделить chart data
+    от обязательной материализации; нужна проверка на списке записей,
+    двух массивах и сетке, а не замена всех входов одним новым Dataset.
+H2. Bindings/visual description должны переиспользоваться отдельно от host;
+    композиция должна сохранять owners/keys, а локальные view state быть явными.
+H3. Batch publication и lifecycle нужны независимо от синтаксиса Compose;
+    источником динамики владеет приложение либо явно определенная scope.
+Вероятность практической пригодности H1-H3 пока неизвестна: эти гипотезы
+не стали результатами воспроизведения или обещаниями zero-copy.
+
+4. Отбор для воспроизведения
+
+Пять кандидатов: Kandy, Plotly-kt, charts-kt, Lets-Plot Kotlin и Makie.
+Первые три обязательны по протоколу. Lets-Plot добавлен, чтобы отдельно
+проверить прямой Kotlin frontend и его объявленные multiplatform targets,
+не приписывая ему ограничения Kandy. Makie добавлен как контрастная
+object/recipe/compute-graph модель с несколькими backend, без DataFrame
+на входной границе. Это отбор покрываемых вопросов, не рейтинг качества.
+
+Vega остается источником incremental dataflow; Bokeh - source/view/selection;
+HoloViews - data interfaces и семантической композиции. Они покрыты обзором,
+но не включены в первый набор запусков, чтобы не расширять его сверх пяти.
+Если сценарий обнаружит незакрытый вопрос этих моделей, состав можно
+пересмотреть явно, а не незаметно добавлять бесконечный список библиотек.
+
+Kandy использует Lets-Plot API 4.11.2 / artifacts 4.7.3, прямой кандидат -
+API 4.15.0 / engine 4.11.0. Разницу поведения нельзя целиком приписывать
+DSL. Для изолированного сравнения frontend нужен дополнительный version-
+aligned контроль либо вывод с явной оговоркой о разных движках.
+Результаты разных языков/renderer не объединяются в performance-рейтинг.
+
+5. Что еще неизвестно и следующий шаг
+
+Все S01-S06 из PLAN.txt еще не выполнялись в сравнительном окружении.
+Особенно открыты: владение входами по всему пути; одинаковые имена/ID;
+локальное выделение; invalid update и промежуточные состояния; host lifecycle;
+custom histogram/grid и headless export; реальная цена rebuild/обновлений.
+Не установлено, что charts-kt удобнее Kandy или нужен новый DSL.
+
+Далее создать изолированные research/examples/ для пяти выбранных кандидатов.
+Сначала зафиксировать resolved artifacts/checksums, runtime и renderer/host
+версии; для Kotlin-примеров не менять toolchain production-проекта.
+Затем S01-S04, отдельно S05-S06; сохранять команды и ожидаемые результаты,
+количество пользовательских адаптеров и названные границы копирования.
+Начинать с трех Kotlin-ориентированных исходных кандидатов; Lets-Plot и Makie
+добавлять как контрпримеры подходов. Blocked/unknown не заменяются успехом.
+Только после этого сравнивать два Compose-прототипа; p95-квалификация позже.
+
+6. Источники
+
+K01. Списки в mappings и Map-вход, закрепленная документация.
+https://github.com/Kotlin/kandy/blob/056449ff91ff5c49e18cef73fc226040dcd0369b/docs/topics/guides/Quick-Start-Guide.md#L93-L153
+K02. Plot creation: Map -> DataFrame -> builder.
+https://github.com/Kotlin/kandy/blob/056449ff91ff5c49e18cef73fc226040dcd0369b/kandy-api/src/main/kotlin/org/jetbrains/kotlinx/kandy/dsl/plotCreation.kt#L22-L61
+K03. IR datasets/layers/mappings/settings.
+https://github.com/Kotlin/kandy/blob/056449ff91ff5c49e18cef73fc226040dcd0369b/kandy-api/src/main/kotlin/org/jetbrains/kotlinx/kandy/ir/Plot.kt#L27-L46
+K04. API dependencies и Kotlin/JVM, не проверка host.
+https://github.com/Kotlin/kandy/blob/056449ff91ff5c49e18cef73fc226040dcd0369b/kandy-api/build.gradle.kts#L1-L11
+K05. Выбор dataset builder по размеру mapping.
+https://github.com/Kotlin/kandy/blob/056449ff91ff5c49e18cef73fc226040dcd0369b/kandy-api/src/main/kotlin/org/jetbrains/kotlinx/kandy/dsl/internal/LayerBuilderImpl.kt#L16-L64
+K06. Статическая композиция Plot.
+https://github.com/Kotlin/kandy/blob/056449ff91ff5c49e18cef73fc226040dcd0369b/kandy-lets-plot/src/main/kotlin/org/jetbrains/kotlinx/kandy/letsplot/multiplot/plotGrid.kt#L10-L40
+K07. Заявленные hosts/modules, не воспроизведение.
+https://github.com/Kotlin/kandy/blob/056449ff91ff5c49e18cef73fc226040dcd0369b/README.md#L17-L95
+K08. Открытый Geom interface.
+https://github.com/Kotlin/kandy/blob/056449ff91ff5c49e18cef73fc226040dcd0369b/kandy-api/src/main/kotlin/org/jetbrains/kotlinx/kandy/ir/geom/Geom.kt#L9-L20
+K09. Версии frontend и renderer artifacts.
+https://github.com/Kotlin/kandy/blob/056449ff91ff5c49e18cef73fc226040dcd0369b/gradle/libs.versions.toml#L1-L36
+
+L01. Map-вход frontend.
+https://github.com/JetBrains/lets-plot-kotlin/blob/bca5966da62d3324ae6b0f4a1f1956e958463a9c/plot-api/src/commonMain/kotlin/org/jetbrains/letsPlot/ggplot.kt#L11-L20
+L02. Стандартизация и сохранение/материализация входов.
+https://github.com/JetBrains/lets-plot-kotlin/blob/bca5966da62d3324ae6b0f4a1f1956e958463a9c/plot-api/src/commonMain/kotlin/org/jetbrains/letsPlot/intern/standardizing/SeriesStandardizing.kt#L9-L87
+L03. Plot data/mapping/features, show передает spec.
+https://github.com/JetBrains/lets-plot-kotlin/blob/bca5966da62d3324ae6b0f4a1f1956e958463a9c/plot-api/src/commonMain/kotlin/org/jetbrains/letsPlot/intern/Core.kt#L22-L55
+L04. Plot/Layer -> spec, включая данные слоя.
+https://github.com/JetBrains/lets-plot-kotlin/blob/bca5966da62d3324ae6b0f4a1f1956e958463a9c/plot-api/src/commonMain/kotlin/org/jetbrains/letsPlot/intern/ToSpecConverters.kt#L55-L77
+https://github.com/JetBrains/lets-plot-kotlin/blob/bca5966da62d3324ae6b0f4a1f1956e958463a9c/plot-api/src/commonMain/kotlin/org/jetbrains/letsPlot/intern/ToSpecConverters.kt#L114-L130
+L05. Собственные data/mapping у geomPoint.
+https://github.com/JetBrains/lets-plot-kotlin/blob/bca5966da62d3324ae6b0f4a1f1956e958463a9c/plot-api/src/commonMain/kotlin/org/jetbrains/letsPlot/geom/geom_point.kt#L37-L51
+L06. Grid и sharing scales.
+https://github.com/JetBrains/lets-plot-kotlin/blob/bca5966da62d3324ae6b0f4a1f1956e958463a9c/plot-api/src/commonMain/kotlin/org/jetbrains/letsPlot/gggrid.kt#L16-L78
+L07. Targets/dependencies и версия engine; не результат сборки.
+https://github.com/JetBrains/lets-plot-kotlin/blob/bca5966da62d3324ae6b0f4a1f1956e958463a9c/plot-api/build.gradle.kts#L25-L69
+https://github.com/JetBrains/lets-plot-kotlin/blob/bca5966da62d3324ae6b0f4a1f1956e958463a9c/gradle.properties#L46-L48
+L08. Version-pinned usage, не доказательство исполнения.
+https://github.com/JetBrains/lets-plot-kotlin/blob/bca5966da62d3324ae6b0f4a1f1956e958463a9c/USAGE_JVM_JS.md#L40-L77
+
+P01. Plot: список traces, layout и добавление.
+https://github.com/SciProgCentre/visionforge/blob/f7338ad9b80f0522b2d0eae15a6ea917b0ac0341/plotly-kt/plotly-kt-core/src/commonMain/kotlin/space/kscience/plotly/Plot.kt#L23-L75
+P02. TraceValues: входы, getters/setters и преобразования.
+https://github.com/SciProgCentre/visionforge/blob/f7338ad9b80f0522b2d0eae15a6ea917b0ac0341/plotly-kt/plotly-kt-core/src/commonMain/kotlin/space/kscience/plotly/models/TraceValues.kt#L9-L54
+P03. Trace: mutable model, координаты и видимость/marker.
+https://github.com/SciProgCentre/visionforge/blob/f7338ad9b80f0522b2d0eae15a6ea917b0ac0341/plotly-kt/plotly-kt-core/src/commonMain/kotlin/space/kscience/plotly/models/Trace.kt#L727-L887
+P04. JS-host: конвертация и подписки.
+https://github.com/SciProgCentre/visionforge/blob/f7338ad9b80f0522b2d0eae15a6ea917b0ac0341/plotly-kt/plotly-kt-core/src/jsMain/kotlin/space/kscience/plotly/PlotlyElement.kt#L26-L86
+P05. appendXY не является batch-транзакцией координат.
+https://github.com/SciProgCentre/visionforge/blob/f7338ad9b80f0522b2d0eae15a6ea917b0ac0341/plotly-kt/plotly-kt-core/src/commonMain/kotlin/space/kscience/plotly/models/fillTrace.kt#L7-L25
+P06. Сборка/версия движка, не проверка готовности платформ.
+https://github.com/SciProgCentre/visionforge/blob/f7338ad9b80f0522b2d0eae15a6ea917b0ac0341/plotly-kt/plotly-kt-core/build.gradle.kts#L7-L31
+https://github.com/SciProgCentre/visionforge/blob/f7338ad9b80f0522b2d0eae15a6ea917b0ac0341/gradle.properties#L11-L11
+P07. JVM HTML/Orca export, не нативный renderer.
+https://github.com/SciProgCentre/visionforge/blob/f7338ad9b80f0522b2d0eae15a6ea917b0ac0341/plotly-kt/plotly-kt-core/src/jvmMain/kotlin/space/kscience/plotly/fileExport.kt#L20-L36
+https://github.com/SciProgCentre/visionforge/blob/f7338ad9b80f0522b2d0eae15a6ea917b0ac0341/plotly-kt/plotly-kt-core/src/jvmMain/kotlin/space/kscience/plotly/fileExport.kt#L118-L147
+P08. Plotly.js: extendTraces и diff/react; не Kotlin wrapper API.
+https://github.com/plotly/plotly.js/blob/0c13c691e257045d7903c62d9c234a6cdbc0be53/src/plot_api/plot_api.js#L890-L943
+https://github.com/plotly/plotly.js/blob/0c13c691e257045d7903c62d9c234a6cdbc0be53/src/plot_api/plot_api.js#L2677-L2690
+Навигация, не закрепленная версия:
+https://plotly.com/javascript/plotlyjs-function-reference/
+
+V01. Data specification в документации среза.
+https://github.com/vega/vega/blob/b72409b4cab26a6e5db11ce21851043ef389f761/docs/docs/data.md#L7-L41
+V02. View data/change/insert/remove.
+https://github.com/vega/vega/blob/b72409b4cab26a6e5db11ce21851043ef389f761/packages/vega-view/src/data.js#L12-L32
+V03. ID ingest и shallow derive, не deep copy.
+https://github.com/vega/vega/blob/b72409b4cab26a6e5db11ce21851043ef389f761/packages/vega-dataflow/src/Tuple.js#L35-L81
+V04. Scope группы.
+https://github.com/vega/vega/blob/b72409b4cab26a6e5db11ce21851043ef389f761/docs/docs/marks/group.md#L7-L7
+V05. View construction/finalize, renderer и updates.
+https://github.com/vega/vega/blob/b72409b4cab26a6e5db11ce21851043ef389f761/docs/docs/api/view.md#L19-L82
+https://github.com/vega/vega/blob/b72409b4cab26a6e5db11ce21851043ef389f761/docs/docs/api/view.md#L117-L123
+https://github.com/vega/vega/blob/b72409b4cab26a6e5db11ce21851043ef389f761/docs/docs/api/view.md#L433-L514
+V06. Extensibility, документация среза.
+https://github.com/vega/vega/blob/b72409b4cab26a6e5db11ce21851043ef389f761/docs/docs/api/extensibility.md#L19-L146
+Версии пакетов: packages/vega-view/package.json,
+packages/vega-dataflow/package.json, packages/vega-scenegraph/package.json,
+packages/vega-transforms/package.json, packages/vega-parser/package.json
+в том же commit:
+https://github.com/vega/vega/tree/b72409b4cab26a6e5db11ce21851043ef389f761/packages
+
+B01. ColumnDataSource/CDSView, stream/patch, версия 3.10.1.
+https://docs.bokeh.org/en/3.10.1/docs/user_guide/basic/data.html
+B02. Ranges/axes, версия 3.10.1.
+https://docs.bokeh.org/en/3.10.1/docs/user_guide/basic/axes.html
+B03. Python/JS extensions, версия 3.10.1.
+https://docs.bokeh.org/en/3.10.1/docs/user_guide/advanced/extensions.html
+B04. Selection и shallow-copy контракт ColumnDataSource.
+https://github.com/bokeh/bokeh/blob/8599caac1058a6316c31d362294d5cd6e366f380/src/bokeh/models/sources.py#L98-L224
+B05. Stream, rollover и проверки.
+https://github.com/bokeh/bokeh/blob/8599caac1058a6316c31d362294d5cd6e366f380/src/bokeh/models/sources.py#L465-L624
+B06. Source/glyph/view, ограничения связной топологии.
+https://github.com/bokeh/bokeh/blob/8599caac1058a6316c31d362294d5cd6e366f380/src/bokeh/models/renderers/glyph_renderer.py#L105-L123
+B07. BokehJS реакции на события и update_data.
+https://github.com/bokeh/bokeh/blob/8599caac1058a6316c31d362294d5cd6e366f380/bokehjs/src/lib/models/renderers/glyph_renderer.ts#L179-L259
+
+M01. Неприкрепленная архитектурная документация.
+https://docs.makie.org/stable/explanations/architecture
+M02. Неприкрепленные docs обновлений/observables.
+https://docs.makie.org/stable/explanations/observables
+M03. Неприкрепленные docs recipes/extensions.
+https://docs.makie.org/stable/explanations/recipes
+M04. Аргументы plot регистрируются во входах графа.
+https://github.com/MakieOrg/Makie.jl/blob/78b3b06ef4002a0ea016a3a0a2ba8980f99e72c8/Makie/src/compute-plots.jl#L385-L425
+M05. Observable export по умолчанию deepcopy, не все входы.
+https://github.com/MakieOrg/Makie.jl/blob/78b3b06ef4002a0ea016a3a0a2ba8980f99e72c8/ComputePipeline/src/ComputePipeline.jl#L254-L292
+https://github.com/MakieOrg/Makie.jl/blob/78b3b06ef4002a0ea016a3a0a2ba8980f99e72c8/ComputePipeline/src/ComputePipeline.jl#L339-L354
+M06. Invalidation и update нескольких входов, без rollback.
+https://github.com/MakieOrg/Makie.jl/blob/78b3b06ef4002a0ea016a3a0a2ba8980f99e72c8/ComputePipeline/src/ComputePipeline.jl#L412-L550
+M07. Связывание осей, не общий selection contract.
+https://github.com/MakieOrg/Makie.jl/blob/78b3b06ef4002a0ea016a3a0a2ba8980f99e72c8/Makie/src/makielayout/blocks/axis.jl#L951-L1051
+M08. Backend packages и версии в срезе.
+https://github.com/MakieOrg/Makie.jl/blob/78b3b06ef4002a0ea016a3a0a2ba8980f99e72c8/GLMakie/Project.toml#L1-L5
+https://github.com/MakieOrg/Makie.jl/blob/78b3b06ef4002a0ea016a3a0a2ba8980f99e72c8/CairoMakie/Project.toml#L1-L5
+https://github.com/MakieOrg/Makie.jl/blob/78b3b06ef4002a0ea016a3a0a2ba8980f99e72c8/WGLMakie/Project.toml#L1-L5
+
+H01. Неприкрепленный обзор Elements/Overlay/Layout.
+https://holoviews.org/user_guide/Composing_Elements.html
+H02. Неприкрепленный обзор linked selections.
+https://holoviews.org/user_guide/Linked_Brushing.html
+H03. Dataset выбирает data interface и сохраняет pipeline.
+https://github.com/holoviz/holoviews/blob/fd01f4d42975939427b9d521bcd2122f8e9aa1b6/holoviews/core/data/__init__.py#L268-L371
+H04. Регистрация/выбор data interfaces.
+https://github.com/holoviz/holoviews/blob/fd01f4d42975939427b9d521bcd2122f8e9aa1b6/holoviews/core/data/interface.py#L134-L171
+https://github.com/holoviz/holoviews/blob/fd01f4d42975939427b9d521bcd2122f8e9aa1b6/holoviews/core/data/interface.py#L211-L250
+H05. clone и shared_data/link.
+https://github.com/holoviz/holoviews/blob/fd01f4d42975939427b9d521bcd2122f8e9aa1b6/holoviews/core/dimension.py#L635-L686
+H06. Selection stream.
+https://github.com/holoviz/holoviews/blob/fd01f4d42975939427b9d521bcd2122f8e9aa1b6/holoviews/streams.py#L1880-L1910
+H07. Pipe/Buffer, формы входа и concat/slice.
+https://github.com/holoviz/holoviews/blob/fd01f4d42975939427b9d521bcd2122f8e9aa1b6/holoviews/streams.py#L573-L741
+H08. Backend registry, не гарантия паритета hosts.
+https://github.com/holoviz/holoviews/blob/fd01f4d42975939427b9d521bcd2122f8e9aa1b6/holoviews/util/__init__.py#L688-L718
+
+Локальные T-источники: все пути относительно корня charts-kt, revision
+c27d1fda88101b6e6548eabcb5540b1274625037. Сокращения каталогов:
+core = maps-kt-charts-core/src/commonMain/kotlin/space/kscience/maps/charts/
+ui = maps-kt-charts/src/commonMain/kotlin/space/kscience/maps/charts/
+adapter = maps-kt-charts-plotly/src/commonMain/kotlin/space/kscience/maps/charts/plotly/
+T01. core/ChartData.kt:3-30,32-103,133-186.
+T02. core/ChartDataStore.kt:12-69,77-115,128-137,151-192.
+T03. core/ChartDataSnapshot.kt:5-29,41-73.
+T04. core/ChartLayers.kt:69-129; core/ChartResolution.kt:29-51.
+T05. core/ChartController.kt:9-37.
+T06. core/ChartComposition.kt:20-92,94-100.
+T07. core/CompositeChartDataSource.kt:15-46,50-93.
+T08. ui/ChartView.kt:42-85,104-129.
+T09. ui/ChartState.kt:21-51.
+T10. maps-kt-charts-core/build.gradle.kts:1-20;
+     maps-kt-charts/build.gradle.kts:1-33;
+     maps-kt-charts-plotly/build.gradle.kts:1-19.
+T11. gradle/libs.versions.toml:1-7; gradle.properties:1-7;
+     build.gradle.kts:10-12.
+T12. ui/ChartGeometry.kt:361-392.
+T13. adapter/PlotlyAdapter.kt:64-95,188-234,515-542,562-588.
+T14. migration/completion-validation.json:189-206 (исторические ограничения).
+T15. core/ChunkedXyStorage.kt:137-185.
