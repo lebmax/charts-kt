@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="research.LetsPlotProbeTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-30T11:17:05.525Z" hostname="LAPTOP-08I1FCDD" time="0.509">
+  <properties/>
+  <testcase name="svgExportWritesHeadlessFileThroughPublicJvmApi" classname="research.LetsPlotProbeTest" time="0.442"/>
+  <testcase name="s03LayerOwnedDataComposeWithoutRewritingOriginalBindings" classname="research.LetsPlotProbeTest" time="0.008"/>
+  <testcase name="s04DoubleColumnMutationIsVisibleThroughThePreviouslyCreatedSpec" classname="research.LetsPlotProbeTest" time="0.001"/>
+  <testcase name="s06UserBinningTransformsCountsIntoRectBars" classname="research.LetsPlotProbeTest" time="0.006"/>
+  <testcase name="s02SeparatelyBuiltViewsKeepTheirOwnScalesAndStyles" classname="research.LetsPlotProbeTest" time="0.004"/>
+  <testcase name="s01PrimitiveArraysAndProjectedRecordsReachLineSpec" classname="research.LetsPlotProbeTest" time="0.004"/>
+  <testcase name="s04MutableInputUsesCallerRebuildAndRollingProjection" classname="research.LetsPlotProbeTest" time="0.038"/>
+  <testcase name="s06GridTileSpecPreservesNullAndSamplePositions" classname="research.LetsPlotProbeTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

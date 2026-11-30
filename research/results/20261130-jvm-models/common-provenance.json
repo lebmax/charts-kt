@@ -1,0 +1,44 @@
+{
+    "gradle": "9.2.0",
+    "buildJava": "21.0.12.1+1-LTS",
+    "testJava": "17.0.18+10-LTS",
+    "testJavaVendor": "BellSoft Liberica",
+    "artifacts": [
+        {
+            "component": "junit:junit:4.13.2",
+            "file": "junit-4.13.2.jar",
+            "bytes": 384581,
+            "sha256": "8e495b634469d64fb8acfa3495a065cbacc8a0fff55ce1e31007be4c16dc57d3"
+        },
+        {
+            "component": "org.hamcrest:hamcrest-core:1.3",
+            "file": "hamcrest-core-1.3.jar",
+            "bytes": 45024,
+            "sha256": "66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9"
+        },
+        {
+            "component": "org.jetbrains.kotlin:kotlin-stdlib:2.2.20",
+            "file": "kotlin-stdlib-2.2.20.jar",
+            "bytes": 1761444,
+            "sha256": "8836ccffd3585fadda9901244b20d42901d2f3cd581058d8434e2ffabcf3a3e7"
+        },
+        {
+            "component": "org.jetbrains.kotlin:kotlin-test-junit:2.2.20",
+            "file": "kotlin-test-junit-2.2.20.jar",
+            "bytes": 5081,
+            "sha256": "6842753b11a1544198f4a14b0f8820728327939b859c23c50b5fd4179c693900"
+        },
+        {
+            "component": "org.jetbrains.kotlin:kotlin-test:2.2.20",
+            "file": "kotlin-test-2.2.20.jar",
+            "bytes": 102394,
+            "sha256": "0054c51c672512a918440703e35ea946a8e7a210872f2196dbd6b9f2959198b0"
+        },
+        {
+            "component": "org.jetbrains:annotations:13.0",
+            "file": "annotations-13.0.jar",
+            "bytes": 17536,
+            "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+        }
+    ]
+}

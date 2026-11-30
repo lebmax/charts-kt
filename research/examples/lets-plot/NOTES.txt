@@ -1,0 +1,52 @@
+Lets-Plot Kotlin JVM probe
+
+Scope
+-----
+Frontend: org.jetbrains.lets-plot:lets-plot-kotlin-jvm:4.15.0.
+The comparison pins its Kotlin frontend source to
+bca5966da62d3324ae6b0f4a1f1956e958463a9c and engine 4.11.0. This project has
+an isolated Gradle classpath and adds only the shared Measurement fixtures as
+test sources. It does not depend on Kandy or modify charts-kt production code.
+
+Public model exercised
+----------------------
+The tests call ggplot(Map), geomLine, geomPoint, geomTile, geomRect,
+scaleXContinuous, scaleYContinuous, Plot.toSpec(), and the JVM ggsave() SVG
+export. The public input is a map of named columns, not a list of domain
+records. S01 therefore projects Measurement fields into columns in caller
+code and compares that with primitive-array columns. The resulting spec has
+list-valued columns, with Int/Long values converted to Doubles. This probe
+does not claim zero-copy or a stable ownership
+boundary for arrays, lists, serialization, rendering, or export.
+
+Plots carry static data, mappings, and features; toSpec() materializes their
+current plot/layer description. Separate Plot values can have different scale
+limits and geometry styles. A layer can carry its own data and mappings, so
+same-named columns can remain local to separate layers. These APIs do not by
+themselves establish a shared live source, source identity, record identity,
+stable layer IDs, independent selection, or propagation between views.
+
+S04 deliberately performs projection and rebuild in caller code over a
+mutable list. The 32 batches and 2048-row rolling window are not a native
+append/replace/streaming API. A separate test changes an external
+MutableList<Double>: both a previously obtained spec and a newly translated
+spec expose the changed value. This input path does not isolate snapshots.
+
+S06 uses geomTile with x/y sample positions and nullable z values. Tile
+positions are centers; cell width/boundary policy is not supplied by this
+probe and remains renderer behavior. Histogram counts use the shared explicit
+left-closed/right-open bin rule (last bin includes its right edge); caller
+code maps edges and counts to geomRect bars. This does not test Lets-Plot's
+statistical histogram transform or a custom geometry extension protocol.
+
+ggsave() writes SVG without opening an interactive window. The test checks
+only that the generated file contains SVG markup; it does not establish
+browser interactivity, HTML embedding, raster export, or renderer parity.
+S05 UI lifecycle and subscription cleanup are not implemented or claimed.
+
+Verification status
+-------------------
+The eight JVM tests passed locally, including a retained 1024-point SVG.
+The export host needs an SLF4J API/provider at runtime; slf4j-simple 2.0.17
+is supplied explicitly. Exact resolved artifacts and fresh results are
+recorded by the common runner. These checks do not qualify a UI host.

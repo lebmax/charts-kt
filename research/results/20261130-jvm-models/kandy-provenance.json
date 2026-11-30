@@ -1,0 +1,404 @@
+{
+    "gradle": "9.2.0",
+    "buildJava": "21.0.12.1+1-LTS",
+    "testJava": "17.0.18+10-LTS",
+    "testJavaVendor": "BellSoft Liberica",
+    "artifacts": [
+        {
+            "component": "ch.randelshofer:fastdoubleparser:2.0.1",
+            "file": "fastdoubleparser-2.0.1.jar",
+            "bytes": 195941,
+            "sha256": "4242e2335299026524d331355a6cd75abdc38c8fed4402f25b5c7ce9d7668cc1"
+        },
+        {
+            "component": "com.fasterxml.jackson.core:jackson-annotations:2.18.3",
+            "file": "jackson-annotations-2.18.3.jar",
+            "bytes": 78502,
+            "sha256": "8aa5740d80b5a5025508b41bbadbaa1fb3772267c628b2e30681a4f45f8b8931"
+        },
+        {
+            "component": "com.fasterxml.jackson.core:jackson-core:2.18.3",
+            "file": "jackson-core-2.18.3.jar",
+            "bytes": 598026,
+            "sha256": "056bc4d3e5e53ce821450fa97b3f9e0f8dde125cf6da6884353bb1f09582e1d9"
+        },
+        {
+            "component": "com.fasterxml.jackson.core:jackson-databind:2.18.3",
+            "file": "jackson-databind-2.18.3.jar",
+            "bytes": 1659155,
+            "sha256": "510bdda75a7a6186c5bf33b851239488a1450906ae5757121f2e1cc48a7e108f"
+        },
+        {
+            "component": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.3",
+            "file": "jackson-datatype-jsr310-2.18.3.jar",
+            "bytes": 133035,
+            "sha256": "2e1df2feb93683d379969ceaf78b76a0ac115c67d04671958fddf4eed6e6401d"
+        },
+        {
+            "component": "com.github.virtuald:curvesapi:1.08",
+            "file": "curvesapi-1.08.jar",
+            "bytes": 117159,
+            "sha256": "ad95b08b8bbf9d7d17e5e00814898fa23324f32bc5b62f1a37801e6a56ce0079"
+        },
+        {
+            "component": "com.google.flatbuffers:flatbuffers-java:25.2.10",
+            "file": "flatbuffers-java-25.2.10.jar",
+            "bytes": 110881,
+            "sha256": "587bd6c31cda747587493a113bec8602d3a0b0ca579b2b1b838ef71b19e6525d"
+        },
+        {
+            "component": "com.squareup:kotlinpoet-jvm:2.2.0",
+            "file": "kotlinpoet-jvm-2.2.0.jar",
+            "bytes": 357262,
+            "sha256": "87ba83576e2bbda929e2d4d83035eaf7984b9adc0798837b8e8d1eb4953a17da"
+        },
+        {
+            "component": "com.zaxxer:SparseBitSet:1.3",
+            "file": "SparseBitSet-1.3.jar",
+            "bytes": 25843,
+            "sha256": "f76b85adb0c00721ae267b7cfde4da7f71d3121cc2160c9fc00c0c89f8c53c8a"
+        },
+        {
+            "component": "commons-codec:commons-codec:1.19.0",
+            "file": "commons-codec-1.19.0.jar",
+            "bytes": 374716,
+            "sha256": "5c3881e4f556855e9c532927ee0c9dfde94cc66760d5805c031a59887070af5f"
+        },
+        {
+            "component": "commons-io:commons-io:2.20.0",
+            "file": "commons-io-2.20.0.jar",
+            "bytes": 563971,
+            "sha256": "df90bba0fe3cb586b7f164e78fe8f8f4da3f2dd5c27fa645f888100ccc25dd72"
+        },
+        {
+            "component": "io.deephaven:deephaven-csv:0.18.0",
+            "file": "deephaven-csv-0.18.0.jar",
+            "bytes": 152194,
+            "sha256": "90123277eeba96925364dbe377e1752e3ccaccfd0956b2cadbec733f50ab8525"
+        },
+        {
+            "component": "io.github.microutils:kotlin-logging-jvm:2.1.23",
+            "file": "kotlin-logging-jvm-2.1.23.jar",
+            "bytes": 43729,
+            "sha256": "e00e75d6b5cc3d24bed2c9542cc65a080435986fe6ecc569da72a4fb6dfd91c8"
+        },
+        {
+            "component": "io.github.oshai:kotlin-logging-jvm:7.0.13",
+            "file": "kotlin-logging-jvm-7.0.13.jar",
+            "bytes": 109019,
+            "sha256": "c373f7f4c9efc85c4f70f11519f2a1b7878bc0ed75a325364d034af3fa21f776"
+        },
+        {
+            "component": "junit:junit:4.13.2",
+            "file": "junit-4.13.2.jar",
+            "bytes": 384581,
+            "sha256": "8e495b634469d64fb8acfa3495a065cbacc8a0fff55ce1e31007be4c16dc57d3"
+        },
+        {
+            "component": "org.apache.arrow:arrow-c-data:18.3.0",
+            "file": "arrow-c-data-18.3.0.jar",
+            "bytes": 126492,
+            "sha256": "cffe1680b305cb4e622b154b1cb48e972ef705ce3bd2d0926d5b3e41c013af48"
+        },
+        {
+            "component": "org.apache.arrow:arrow-dataset:18.3.0",
+            "file": "arrow-dataset-18.3.0.jar",
+            "bytes": 77823926,
+            "sha256": "91d8e7b4828c68a2c90dbc366bd2f25e239edaba62515e015cb59af3a48197cf"
+        },
+        {
+            "component": "org.apache.arrow:arrow-format:18.3.0",
+            "file": "arrow-format-18.3.0.jar",
+            "bytes": 121521,
+            "sha256": "728297d7757d192053ce071cc59e76c8a03ff4f5e430177fa97e96b29dd2de1b"
+        },
+        {
+            "component": "org.apache.arrow:arrow-memory-core:18.3.0",
+            "file": "arrow-memory-core-18.3.0.jar",
+            "bytes": 117430,
+            "sha256": "32ed0719bf2ba42becc3a88c95722851cf1bb88b37d06c95654a1152bed6ef2e"
+        },
+        {
+            "component": "org.apache.arrow:arrow-memory-unsafe:18.3.0",
+            "file": "arrow-memory-unsafe-18.3.0.jar",
+            "bytes": 10261,
+            "sha256": "e9652f322d7be306c400ea0d775b3114a11b48d2afe23e8b8566f13c469d5483"
+        },
+        {
+            "component": "org.apache.arrow:arrow-vector:18.3.0",
+            "file": "arrow-vector-18.3.0.jar",
+            "bytes": 2238051,
+            "sha256": "b37eda92daccaffc12abf5ed425db1d0bdb3edea150a6ca856f1cf4292442299"
+        },
+        {
+            "component": "org.apache.commons:commons-collections4:4.5.0",
+            "file": "commons-collections4-4.5.0.jar",
+            "bytes": 898652,
+            "sha256": "00f93263c267be201b8ae521b44a7137271b16688435340bf629db1bac0a5845"
+        },
+        {
+            "component": "org.apache.commons:commons-compress:1.28.0",
+            "file": "commons-compress-1.28.0.jar",
+            "bytes": 1117221,
+            "sha256": "e1522945218456f3649a39bc4afd70ce4bd466221519dba7d378f2141a4642ca"
+        },
+        {
+            "component": "org.apache.commons:commons-csv:1.14.1",
+            "file": "commons-csv-1.14.1.jar",
+            "bytes": 60964,
+            "sha256": "32be0e1e76673092f5d12cb790bd2acb6c2ab04c4ea6efc69ea5ee17911c24fe"
+        },
+        {
+            "component": "org.apache.commons:commons-lang3:3.18.0",
+            "file": "commons-lang3-3.18.0.jar",
+            "bytes": 702952,
+            "sha256": "4eeeae8d20c078abb64b015ec158add383ac581571cddc45c68f0c9ae0230720"
+        },
+        {
+            "component": "org.apache.commons:commons-math3:3.6.1",
+            "file": "commons-math3-3.6.1.jar",
+            "bytes": 2213560,
+            "sha256": "1e56d7b058d28b65abd256b8458e3885b674c1d588fa43cd7d1cbb9c7ef2b308"
+        },
+        {
+            "component": "org.apache.logging.log4j:log4j-api:2.24.3",
+            "file": "log4j-api-2.24.3.jar",
+            "bytes": 348513,
+            "sha256": "5b4a0a0cd0e751ded431c162442bdbdd53328d1f8bb2bae5fc1bbeee0f66d80f"
+        },
+        {
+            "component": "org.apache.poi:poi-ooxml-lite:5.5.0",
+            "file": "poi-ooxml-lite-5.5.0.jar",
+            "bytes": 5994930,
+            "sha256": "716ff57c99ecfd41fe3dc45ac2ad641edb4c8bf2137a5915cdfde5a99671a735"
+        },
+        {
+            "component": "org.apache.poi:poi-ooxml:5.5.0",
+            "file": "poi-ooxml-5.5.0.jar",
+            "bytes": 2050799,
+            "sha256": "3869ec034ae99b93a6e089103572011fa22b1c342a2b6d7e7a448c4d65eaea27"
+        },
+        {
+            "component": "org.apache.poi:poi:5.5.0",
+            "file": "poi-5.5.0.jar",
+            "bytes": 3004941,
+            "sha256": "0fdcafc2b7d6a1079735887b8ca46d7cff9be59c7af90d412de99270314d4e1f"
+        },
+        {
+            "component": "org.apache.xmlbeans:xmlbeans:5.3.0",
+            "file": "xmlbeans-5.3.0.jar",
+            "bytes": 2211661,
+            "sha256": "6cc69da3b4d35b83c5e477cd4daba204e44109833e34af2b9a8a2c8788289917"
+        },
+        {
+            "component": "org.hamcrest:hamcrest-core:1.3",
+            "file": "hamcrest-core-1.3.jar",
+            "bytes": 45024,
+            "sha256": "66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9"
+        },
+        {
+            "component": "org.jetbrains.kotlin:kotlin-reflect:2.2.21",
+            "file": "kotlin-reflect-2.2.21.jar",
+            "bytes": 3349363,
+            "sha256": "44380abf37d245ce5c0f294f43512d1c39a59642bfa463922c74e96877cf49f8"
+        },
+        {
+            "component": "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0",
+            "file": "kotlin-stdlib-jdk7-1.8.0.jar",
+            "bytes": 963,
+            "sha256": "4c889d1d9803f5f2eb6c1592a6b7e62369ac7660c9eee15aba16fec059163666"
+        },
+        {
+            "component": "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0",
+            "file": "kotlin-stdlib-jdk8-1.8.0.jar",
+            "bytes": 968,
+            "sha256": "05b62804441b0c9a1920b6b7d5cf7329a4e24b6258478e32b1f046ca01900946"
+        },
+        {
+            "component": "org.jetbrains.kotlin:kotlin-stdlib:2.2.21",
+            "file": "kotlin-stdlib-2.2.21.jar",
+            "bytes": 1761445,
+            "sha256": "6558a3d233da56a20934b32159f9db5f86ed5816ef098f78a2c223dc6abb79dd"
+        },
+        {
+            "component": "org.jetbrains.kotlin:kotlin-test-junit:2.2.20",
+            "file": "kotlin-test-junit-2.2.20.jar",
+            "bytes": 5081,
+            "sha256": "6842753b11a1544198f4a14b0f8820728327939b859c23c50b5fd4179c693900"
+        },
+        {
+            "component": "org.jetbrains.kotlin:kotlin-test:2.2.20",
+            "file": "kotlin-test-2.2.20.jar",
+            "bytes": 102394,
+            "sha256": "0054c51c672512a918440703e35ea946a8e7a210872f2196dbd6b9f2959198b0"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:dataframe-arrow:1.0.0-Beta4",
+            "file": "dataframe-arrow-1.0.0-Beta4.jar",
+            "bytes": 85227,
+            "sha256": "f512957c94722b115c348c6397fa31d4fbd418f1e855f8a7f960381443aa9d8d"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:dataframe-core:1.0.0-Beta4",
+            "file": "dataframe-core-1.0.0-Beta4.jar",
+            "bytes": 3632597,
+            "sha256": "a023c80549658b6dd0bb0bcd4c9ab80a281dd8aec0379a14b67694c4b7a17733"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:dataframe-csv:1.0.0-Beta4",
+            "file": "dataframe-csv-1.0.0-Beta4.jar",
+            "bytes": 106797,
+            "sha256": "2cb2c493fe48437d053c4d42fe9f50d9d376e8f45a6ff18d5d13cb4ceda0727a"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:dataframe-excel:1.0.0-Beta4",
+            "file": "dataframe-excel-1.0.0-Beta4.jar",
+            "bytes": 27135,
+            "sha256": "242c7720f825ef8ea0775611e639b7765450f74f66ed1c2bb11aca782ae9ccc0"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:dataframe-jdbc:1.0.0-Beta4",
+            "file": "dataframe-jdbc-1.0.0-Beta4.jar",
+            "bytes": 86067,
+            "sha256": "8616c5d1fa653ee90c7d58ed12d596925f477950246d5ac159e9e18014a1a41f"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:dataframe-json:1.0.0-Beta4",
+            "file": "dataframe-json-1.0.0-Beta4.jar",
+            "bytes": 62625,
+            "sha256": "d4fa33b20f1baa078299aeb418a538500d6328341aa3d6b0d7c82adf3780561e"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:dataframe:1.0.0-Beta4",
+            "file": "dataframe-1.0.0-Beta4.jar",
+            "bytes": 261,
+            "sha256": "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:kandy-api:0.8.3",
+            "file": "kandy-api-0.8.3.jar",
+            "bytes": 137032,
+            "sha256": "9d395b8803418faf8a56ad7987f746b934d851bd06a4ccc38333b43937b0fd90"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:kandy-lets-plot:0.8.3",
+            "file": "kandy-lets-plot-0.8.3.jar",
+            "bytes": 720353,
+            "sha256": "356a34bcae42d4c68f927af987f860b67ded007abeb4e378a6f5b5fdd47d55b8"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:kandy-util:0.8.3",
+            "file": "kandy-util-0.8.3.jar",
+            "bytes": 5251,
+            "sha256": "842437428f6c5ea84f8f26aa5260d2ffdcab6bd12aa3e03f9fb6cd12094ebc51"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
+            "file": "kotlinx-coroutines-core-jvm-1.8.0.jar",
+            "bytes": 1548360,
+            "sha256": "9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.7.1-0.6.x-compat",
+            "file": "kotlinx-datetime-jvm-0.7.1-0.6.x-compat.jar",
+            "bytes": 725229,
+            "sha256": "cf9cdf7b3074044657a1a80bc1bb5280b58545a967ac7fe42b1aa3cf93305714"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:kotlinx-html-jvm:0.11.0",
+            "file": "kotlinx-html-jvm-0.11.0.jar",
+            "bytes": 885986,
+            "sha256": "e276fd903e32532ff63744713a3d1025e7a50f0f78ac46fbe5910e1596fd1c3d"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.9.0",
+            "file": "kotlinx-serialization-core-jvm-1.9.0.jar",
+            "bytes": 399128,
+            "sha256": "1f0afa172110e45a7231ef1b44ae8fd84c1ebaff96f3fc3ad68ef8c48120b59c"
+        },
+        {
+            "component": "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.9.0",
+            "file": "kotlinx-serialization-json-jvm-1.9.0.jar",
+            "bytes": 278414,
+            "sha256": "d94cc34cae39246a1af74fda63f9c4812ce12216ef641d5fa3bbbb539a6922d8"
+        },
+        {
+            "component": "org.jetbrains.lets-plot:canvas-jvm:4.7.3",
+            "file": "canvas-jvm-4.7.3.jar",
+            "bytes": 132447,
+            "sha256": "f88d7df5504bcf0ee9b7021f432d656dc66f18816503e2e129b3dc5114decb51"
+        },
+        {
+            "component": "org.jetbrains.lets-plot:commons-jvm:4.7.3",
+            "file": "commons-jvm-4.7.3.jar",
+            "bytes": 924068,
+            "sha256": "3486c08e28b0dd317ebac283994916724790d252b61c9b86143ba0a4744d9806"
+        },
+        {
+            "component": "org.jetbrains.lets-plot:datamodel-jvm:4.7.3",
+            "file": "datamodel-jvm-4.7.3.jar",
+            "bytes": 362793,
+            "sha256": "36263d9788fee2299ba426b6a8d8e069152f63f7ebb2e4955c54ec7d08c99805"
+        },
+        {
+            "component": "org.jetbrains.lets-plot:lets-plot-common:4.7.3",
+            "file": "lets-plot-common-4.7.3.jar",
+            "bytes": 996,
+            "sha256": "f5cdc2a24c6f74f712e29a0b441bf4885a7dd4f08950e54a0d2337b077932a42"
+        },
+        {
+            "component": "org.jetbrains.lets-plot:lets-plot-image-export:4.7.3",
+            "file": "lets-plot-image-export-4.7.3.jar",
+            "bytes": 11227,
+            "sha256": "641e7925113e9e27f06cd021b7423e5b0b498a6608c6f7eaa02e7308dabd8fc7"
+        },
+        {
+            "component": "org.jetbrains.lets-plot:lets-plot-kotlin-jvm:4.11.2",
+            "file": "plot-api-jvm-4.11.2.jar",
+            "bytes": 1525466,
+            "sha256": "864ab6019d1925324566218e53c43aec94646076ae81ae785244c17176efa22d"
+        },
+        {
+            "component": "org.jetbrains.lets-plot:platf-awt:4.7.3",
+            "file": "platf-awt-4.7.3.jar",
+            "bytes": 182088,
+            "sha256": "9a55a7d8ead7df9a54ce8984972ab6283d967e0bc7e518912a429b46bde9c43c"
+        },
+        {
+            "component": "org.jetbrains.lets-plot:plot-base-jvm:4.7.3",
+            "file": "plot-base-jvm-4.7.3.jar",
+            "bytes": 2039714,
+            "sha256": "7b3349f470f7d1fb403713dd02b9781ababf5ca58e952c8d429770043b3a6406"
+        },
+        {
+            "component": "org.jetbrains.lets-plot:plot-builder-jvm:4.7.3",
+            "file": "plot-builder-jvm-4.7.3.jar",
+            "bytes": 1471910,
+            "sha256": "a1e9881ad88d637cbc154e4db00fbdbbcb0e6a87084ba482c4d7093bb53b0578"
+        },
+        {
+            "component": "org.jetbrains.lets-plot:plot-raster-jvm:4.7.3",
+            "file": "plot-raster-jvm-4.7.3.jar",
+            "bytes": 312334,
+            "sha256": "7d95d947aa3041793d2135a92eef00305af20cd89073c8352152df4e8a3347f5"
+        },
+        {
+            "component": "org.jetbrains.lets-plot:plot-stem-jvm:4.7.3",
+            "file": "plot-stem-jvm-4.7.3.jar",
+            "bytes": 1482543,
+            "sha256": "f306db9ff823911d5aceede744ed5ac458f8f6f7c90da48c7a3165175757f218"
+        },
+        {
+            "component": "org.jetbrains:annotations:23.0.0",
+            "file": "annotations-23.0.0.jar",
+            "bytes": 29371,
+            "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+        },
+        {
+            "component": "org.slf4j:slf4j-api:2.0.17",
+            "file": "slf4j-api-2.0.17.jar",
+            "bytes": 69908,
+            "sha256": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832"
+        }
+    ]
+}

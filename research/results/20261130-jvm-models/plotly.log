@@ -1,0 +1,42 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :compileKotlin NO-SOURCE
+> Task :compileJava NO-SOURCE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :jar
+> Task :compileTestKotlin
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+
+> Task :test
+
+PlotlyProbeTest > s03_plotCompositionRetainsMutableTraceObjects PASSED
+
+PlotlyProbeTest > s02_externalOwnerNeedsExplicitAssignmentsToBothViews PASSED
+
+PlotlyProbeTest > s03_reusingATraceAlsoSharesItsPresentation PASSED
+
+PlotlyProbeTest > s06_gridAndUserPreparedHistogramExportToHtml PASSED
+
+PlotlyProbeTest > s01_recordsAndPrimitiveArraysProduceTheSameCoordinates PASSED
+
+PlotlyProbeTest > s04_userRollingReplacesCoordinatesAndOnlySerializedSnapshotsAreRetained PASSED
+
+PlotlyProbeTest > s04_numberInputsAreMaterializedAndArrayGettersReturnCopies PASSED
+
+> Task :researchProvenance
+
+[Incubating] Problems report is available at: file:///C:/Users/Axiom/OpenideProjects/charts-kt/research/examples/plotly/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 16s
+4 actionable tasks: 4 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.0/userguide/configuration_cache_enabling.html

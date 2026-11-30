@@ -1,0 +1,183 @@
+Воспроизведение API графиков: JVM-модели и экспорт
+Дата: 2026-11-30
+Ветка: feature/chart-api-research
+
+1. Границы результата
+
+Это первая исполняемая часть шага 3 из research/PLAN.txt, а не завершение
+исследования. Проверены публичные модели и headless-экспорт вне notebook.
+Compose UI, интерактивные hosts, selection, native lifecycle и варианты
+Compose API из шага 4 пока не квалифицированы. Production-код не менялся.
+PLAN.txt и COMPARISON.txt сохраняют результаты предыдущих этапов.
+
+Наблюдение пользователя: библиотека не должна требовать единственного
+представления данных; данные и оформление должны быть разделены. Это цель
+сравнения, а не предположение о превосходстве charts-kt. Проверки ниже
+показывают конкретные пути API, но не исчерпывают возможности кандидатов.
+
+2. Окружение и воспроизведение
+
+Windows; Gradle wrapper 9.2.0; Kotlin Gradle plugin примеров 2.2.20.
+Gradle запускался на Java 21.0.12.1+1-LTS, тесты всех пяти JVM-проектов —
+на Java 17.0.18+10-LTS (launcher metadata: BellSoft Liberica).
+Java 21 требуется включенному build charts-kt; менять его toolchain не нужно.
+
+Из корня charts-kt в PowerShell 7:
+
+  .\research\examples\run-probes.ps1 `
+    -RunId '<новое-уникальное-имя>' `
+    -Jdk17 'C:\Program Files\Axiom\jdk-17.0.18-full' `
+    -BuildJavaHome 'C:\Program Files\Microsoft\jdk-21.0.12.101-hotspot'
+
+Скрипт последовательно запускает test и researchProvenance в изолированных
+проектах. Для одного проекта можно передать -Candidates charts-kt.
+Выход 0 означает успех всех выбранных проверок, 1 — ошибку, 2 — наличие
+blocked/unknown. Makie без Julia дает blocked, а не успешную проверку.
+Повторное имя прогона, пустой список кандидатов и дубликаты отклоняются.
+Старые результаты не перезаписываются; build/test/export каталоги отдельны
+для каждого RunId. Нужен доступ к Maven repositories и CDN для HTML.
+
+Канонический прогон: research/results/20261130-jvm-models/run.json.
+В нем записаны команды, имена тестов, SHA-256 исходников, harness и экспортов.
+results/.gitattributes сохраняет исходные байты артефактов, включая окончания
+строк и пробелы генераторов; проверки whitespace исходного кода не меняются.
+Файлы *-provenance.json фиксируют реальные JAR, размеры и SHA-256, Gradle,
+build/test Java. sourceHead=317a4ab — HEAD до фиксации всех probes; точное
+состояние тогда еще незафиксированных исходников определяется их SHA-256.
+
+Результат: common — 5 тестов, charts-kt — 7, Plotly-kt — 7, Kandy — 8,
+Lets-Plot — 8. Все 35 прошли, skipped/failed нет. Makie — blocked: Julia
+не обнаружена в PATH; исполняемый Makie probe еще не реализован. Наличие
+Julia само по себе не изменит этот статус на passed.
+
+Версии реально разрешенных runtime-зависимостей:
+- charts-kt: локальный composite build; Plotly-kt core JVM 0.5.0;
+  Kotlin stdlib 2.2.20.
+- Plotly-kt: core JVM 0.5.0; Kotlin stdlib 2.2.20. SHA-256 этого JAR совпал
+  с используемым адаптером charts-kt.
+- Kandy: kandy-lets-plot 0.8.3; Lets-Plot Kotlin 4.11.2; engine 4.7.3;
+  DataFrame core 1.0.0-Beta4; Kotlin stdlib 2.2.21.
+- Lets-Plot напрямую: Kotlin frontend 4.15.0; Swing/Batik engine 4.11.0;
+  Kotlin stdlib 2.3.20; SLF4J Simple 2.0.17 для экспортирующего host.
+
+Успешная компиляция этих примеров не устанавливает общую совместимость
+всех версий Kotlin/платформ. Разные stdlib и engine учитывать отдельно.
+
+3. Статусы одинаковых сценариев
+
+Основание записей — reproduced. partial означает, что воспроизведена
+указанная часть сценария, а не выполнен весь S01-S06 из протокола.
+
+Кандидат   S01      S02      S03      S04      S05      S06
+charts-kt  partial  partial  partial  partial  partial  partial
+Plotly-kt  partial  partial  partial  partial  unknown  partial
+Kandy      partial  partial  partial  partial  unknown  partial
+Lets-Plot  partial  partial  partial  partial  unknown  partial
+Makie      blocked  blocked  blocked  blocked  blocked  blocked
+
+S01. Общие fixtures: 1024 Measurement с формулой value=(id mod 17)-8.
+charts-kt принимает records/selectors и DoubleArray через xyData; их
+координаты совпали. Собственный immutable payload сохранен store по identity;
+внешняя реализация XyData материализована, ее последующая мутация не меняет
+опубликованный snapshot. Это разные границы владения, не zero-copy pipeline.
+Plotly требует пользовательской проекции в x/y; проверены numbers и doubles.
+Lets-Plot принимает named columns из проекции и primitive arrays. В Kandy
+проверен plot(Map), в том числе с явным DoubleArray.toList() у вызывающего
+кода; это не native array API. Прямой адаптер records в Kandy не исследован.
+
+S02. Два контроллера charts-kt разделяют источник, но не ChartSpec: смена
+цвета/visibility первого не изменила второй, один append доставлен второму
+без перепривязки. Проверены заданные axis ranges, не реальный UI viewport.
+В Plotly два traces требуют двух явных присваиваний координат: изменение
+внешнего списка само не обновляет ни один trace. В Kandy и Lets-Plot проверены
+независимые статические geoms/styles; в Lets-Plot также axis limits.
+Selection и полная интерактивная независимость views пока неизвестны.
+
+S03. В charts-kt два владельца с одинаковыми локальными samples/signal
+компонуются без копии DatasetSnapshot/payload на границе композиции.
+Append A не меняет snapshot B; удаление и возврат A сохраняют исходные
+привязки и детерминированные layer IDs. Это не проверка памяти renderer,
+не сквозной zero-copy и не транзакция между источниками.
+Plotly может повторно использовать те же mutable traces, включая x Value;
+при этом совместно используется и presentation: visibility одного trace
+меняется во всех Plot, где он размещен. Lets-Plot позволяет повторно
+добавлять уже созданные layers с локальными одноименными колонками.
+Kandy withData(Map) сохраняет два equal-sized набора с одинаковыми именами
+колонок и разными dataset indexes. Последние два результата — статическая
+композиция, а не проверка независимых live owners и обратимой композиции UI.
+
+S04. Везде выполнены 32 пакета по 100 записей с rolling window 2048,
+проверены оставшиеся координаты 2176..4223 и replacement 10000..10511.
+В charts-kt предыдущие опубликованные snapshots остались неизменными;
+sample ID=100 после eviction не найден; replacement меняет generation.
+Автоматические sample IDs xyData не являются domain ID Measurement после
+replacement; интеграция с реальным выделением здесь не проверена.
+В Plotly rolling/replacement выполняет пользователь присваиванием координат;
+старое состояние сохранено отдельной JSON-строкой, не immutable Plot.
+numbers setter материализует вход, а doubles getter возвращает новые массивы.
+Kandy и Lets-Plot пересоздаются пользовательским кодом после каждого пакета.
+При отдельной мутации MutableList<Double> ранее созданный Kandy Plot через
+публичный перевод в spec видит новое значение. В Lets-Plot его видит даже
+ранее полученный spec. Это наблюдение конкретного input path, не обещание
+или нарушение неизвестного общего snapshot-контракта этих библиотек.
+
+S05. Только у charts-kt проверены 20 циклов двух Flow-коллекторов контроллеров:
+отмена первого не мешает второму, отмена обоих завершает view-подписки,
+app-owned bindBatches продолжает прием; его явная отмена завершает подписку
+на вход. Это не Compose host lifecycle, не проверка окон и не доказательство
+отсутствия утечек памяти. У остальных этот сценарий пока unknown.
+
+S06. Проверены nullable grid 3x2 и пользовательская гистограмма [3,4,2].
+Статистический transform везде выполняет Fixtures.histogramCounts(),
+а не библиотека: границы [-1,1,3,4], последний интервал включает правый край.
+charts-kt для разных ширин использует три одноточечных dataset/bar layer;
+Plotly — один Bar с widthList; Kandy — bars с колонкой ширин; Lets-Plot —
+geomRect с явными xmin/xmax. Модельное представление не равно одинаковой
+геометрии на экране: grid positions и null проверены, а правила центров,
+границ и размеров tiles требуют отдельного сопоставления renderer.
+Новая геометрия и extension protocol пока не проверялись.
+
+4. Экспорт и браузер
+
+charts-kt экспортирован через Plotly adapter, не Compose renderer.
+Он и прямой Plotly создали полные HTML-страницы grid/histogram с CDN engine
+Plotly.js 2.35.3. Kandy создал SVG и HTML iframe/srcdoc fragment с Lets-Plot
+4.7.3, а прямой Lets-Plot — SVG 640x360; обе SVG содержат линию из 1024 точек.
+SVG проверены по файлу/markup, не на визуальный паритет. Kandy HTML в браузере
+не запускался; наличие фрагмента не означает готовый application host.
+
+Для проверки четырех Plotly HTML нужен Node.js с playwright и sharp,
+установленный Chrome или CHROME_BIN. NODE_PATH может указывать на bundled
+node_modules среды. Отдельная команда из корня:
+
+  node research/examples/verify-exports.cjs research/results/<RunId>
+
+Результат сохранен в results/20261130-jvm-models/browser/: browser.json
+и 8 PNG. Chrome 158.0.8127.88, Playwright 1.62.1; размеры viewport —
+1280x800 и 390x844 CSS pixels. Узкий viewport — не тест Android/iOS.
+Проверены SHA-256 входных HTML и загруженного engine, version, runtime traces,
+матрица/null, три столбца, отсутствие pageerror и непустые изображения.
+Горизонтального переполнения в этих восьми случаях не обнаружено.
+Ручной просмотр desktop heatmap charts-kt обнаружил пересечение подписи
+легенды grid с цветовой шкалой. Автотест не проверяет отсутствие наложений;
+этот визуальный дефект не исправлялся в исследовательском этапе.
+
+5. Выводы и следующий шаг
+
+Практический вывод (P ≈ 0.98, экспертная оценка по выполненным проверкам):
+«несколько наборов данных» и «независимые владельцы данных и presentation»
+нужно оценивать раздельно. withData и layer-owned columns решают часть
+статической композиции; переиспользование Plotly trace разделяет также стиль.
+Нельзя выводить из этого невозможность внешнего адаптера у этих библиотек.
+
+Рекомендация (P ≈ 0.95): сохранить текущую модель charts-kt до проверки
+настоящих hosts и двух Compose API, не выбирать победителя по этому набору
+тестов. Следующая часть шага 3: взаимодействия S02/S03, selection/eviction,
+UI lifecycle S05, геометрия и расширение S06; Makie — после доступности Julia.
+Затем шаг 4: JVM desktop и Wasm для двух вариантов Compose API с общей
+моделью данных и renderer. Android/iOS требуют отдельных проверок.
+
+Производительность не измерялась: результаты не доказывают преимущества
+по allocations, удержанию памяти или p95. Оставшиеся performance-ограничения
+старых веток не считаются устраненными. Новый full build production-модулей,
+ABI и публикация здесь не запускались; это не изменение production API.

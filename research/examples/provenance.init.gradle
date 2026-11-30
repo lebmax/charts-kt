@@ -1,0 +1,47 @@
+import groovy.json.JsonOutput
+import java.security.MessageDigest
+
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    def configuration = project.configurations.findByName('testRuntimeClasspath')
+    if (configuration == null) return
+
+    def runId = project.providers.gradleProperty('researchRunId').orNull
+    if (runId != null) {
+        if (!(runId ==~ /[A-Za-z0-9][A-Za-z0-9._-]{0,95}/)) throw new GradleException('Invalid research run ID')
+        project.layout.buildDirectory.set(project.layout.projectDirectory.dir("build/research-runs/$runId"))
+    }
+
+    project.tasks.withType(org.gradle.api.tasks.testing.Test).configureEach {
+        outputs.upToDateWhen { false }
+        if (runId != null) {
+            workingDir = project.layout.buildDirectory.dir('workspace').get().asFile
+            doFirst { workingDir.mkdirs() }
+        }
+    }
+
+    project.tasks.register('researchProvenance') {
+        doLast {
+            def artifacts = configuration.incoming.artifacts.artifacts.collect { artifact ->
+                def digest = MessageDigest.getInstance('SHA-256')
+                artifact.file.withInputStream { input ->
+                    byte[] buffer = new byte[65536]
+                    int count
+                    while ((count = input.read(buffer)) > 0) digest.update(buffer, 0, count)
+                }
+                [component: artifact.id.componentIdentifier.displayName,
+                 file: artifact.file.name, bytes: artifact.file.length(),
+                 sha256: digest.digest().encodeHex().toString()]
+            }.sort { it.component + '/' + it.file }
+            def launcher = project.tasks.named('test').get().javaLauncher.get().metadata
+            def result = [gradle: gradle.gradleVersion,
+                          buildJava: System.getProperty('java.runtime.version'),
+                          testJava: launcher.javaRuntimeVersion,
+                          testJavaVendor: launcher.vendor.toString(),
+                          artifacts: artifacts]
+            def output = project.layout.buildDirectory.file('research/provenance.json').get().asFile
+            output.parentFile.mkdirs()
+            output.setText(JsonOutput.prettyPrint(JsonOutput.toJson(result)) + '\n', 'UTF-8')
+        }
+    }
+}
