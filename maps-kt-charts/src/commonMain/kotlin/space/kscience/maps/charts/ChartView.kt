@@ -94,7 +94,7 @@ public fun ChartView(
     onLayerVisibilityChange: ((layerId: String, visible: Boolean) -> Unit)? = null,
 ) {
     val chart = (resolution as? ChartResolution.Valid)?.chart ?: run {
-        LaunchedEffect(resolution) { state.update(resolution) }
+        LaunchedEffect(state, resolution) { state.update(resolution) }
         Box(modifier) { BasicText((resolution as ChartResolution.Invalid).errors.joinToString("\n") { it.message }) }
         return
     }
@@ -110,9 +110,9 @@ public fun ChartView(
     onLayerVisibilityChange: ((layerId: String, visible: Boolean) -> Unit)? = null,
 ) {
     val spec = chart.spec
-    LaunchedEffect(chart) { state.update(ChartResolution.Valid(chart)) }
+    LaunchedEffect(state, chart) { state.update(ChartResolution.Valid(chart)) }
     val effectiveBounds = chart.effectiveBounds()
-    LaunchedEffect(chart.snapshot.sourceIdentity, chart.dataRevision, spec, config.autoRange) {
+    LaunchedEffect(state, chart.snapshot.sourceIdentity, chart.dataRevision, spec, config.autoRange) {
         state.applyAutoRange(spec, effectiveBounds, config.autoRange)
     }
     val viewport = state.viewport?.takeIf(chart::containsViewport) ?: effectiveBounds

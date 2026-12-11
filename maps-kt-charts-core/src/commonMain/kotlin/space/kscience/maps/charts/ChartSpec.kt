@@ -40,7 +40,10 @@ private class FrozenColorScale(colorScale: List<ChartColorStop>) : AbstractList<
     private val stops: Array<ChartColorStop> = colorScale.toTypedArray()
 
     override val size: Int get() = stops.size
-    override fun get(index: Int): ChartColorStop = stops[index]
+    override fun get(index: Int): ChartColorStop {
+        if (index < 0 || index >= size) throw IndexOutOfBoundsException("Index $index, size $size")
+        return stops[index]
+    }
 }
 
 private fun freezeLayer(layer: ChartLayer): ChartLayer = when (layer) {

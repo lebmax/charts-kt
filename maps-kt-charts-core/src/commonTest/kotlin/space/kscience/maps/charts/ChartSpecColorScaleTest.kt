@@ -3,9 +3,28 @@ package space.kscience.maps.charts
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
+import kotlin.test.assertFailsWith
 import kotlin.test.assertSame
 
 class ChartSpecColorScaleTest {
+    private fun publishedPalette(): List<ChartColorStop> {
+        val key = ChartDataStore().addGrid("grid", gridData(listOf(1.0), listOf(2.0), listOf(listOf(3.0))))
+        val spec = chart { heatmap("heatmap", key) }
+        return (spec.requireLayer("heatmap") as HeatmapChartLayer).style.colorScale
+    }
+
+    @Test
+    fun publishedPaletteRejectsNegativeIndex() {
+        val palette = publishedPalette()
+        assertFailsWith<IndexOutOfBoundsException> { palette[-1] }
+    }
+
+    @Test
+    fun publishedPaletteRejectsIndexAtSize() {
+        val palette = publishedPalette()
+        assertFailsWith<IndexOutOfBoundsException> { palette[palette.size] }
+    }
+
     @Test
     fun chartSpecFreezesHeatmapColorScaleAtBoundary() {
         val store = ChartDataStore()
