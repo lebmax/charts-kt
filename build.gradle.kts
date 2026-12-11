@@ -22,9 +22,17 @@ allprojects {
     }
 }
 
+configure(listOf(project(":maps-kt-charts-core"), project(":maps-kt-charts-plotly"))) {
+    tasks.withType<Zip>().matching { it.name.endsWith("ResourceArchive") }.configureEach {
+        // Metadata advertises this artifact even with no resources. Keep the Zip task runnable
+        // with a Gradle input that is not a copy source and cannot appear in the archive.
+        inputs.file(project.buildFile).withPropertyName("resourcePublication")
+            .withPathSensitivity(PathSensitivity.NONE).skipWhenEmpty()
+    }
+}
+
 ksciencePublish {
-    // Preserve source provenance until a standalone remote is configured.
-    pom("https://github.com/SciProgCentre/maps-kt") {
+    pom("https://github.com/lebmax/charts-kt") {
         useApache2Licence()
         useSPCTeam()
     }

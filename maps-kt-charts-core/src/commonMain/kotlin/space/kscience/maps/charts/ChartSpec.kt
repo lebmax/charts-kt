@@ -36,6 +36,23 @@ public data class ChartTheme(
     }
 }
 
+private class FrozenColorScale(colorScale: List<ChartColorStop>) : AbstractList<ChartColorStop>() {
+    private val stops: Array<ChartColorStop> = colorScale.toTypedArray()
+
+    override val size: Int get() = stops.size
+    override fun get(index: Int): ChartColorStop = stops[index]
+}
+
+private fun freezeLayer(layer: ChartLayer): ChartLayer = when (layer) {
+    is HeatmapChartLayer -> if (layer.style.colorScale is FrozenColorScale) {
+        layer
+    } else {
+        layer.copy(style = layer.style.copy(colorScale = FrozenColorScale(layer.style.colorScale)))
+    }
+
+    else -> layer
+}
+
 /** Presentation only. A specification resolves against an independent data snapshot. */
 public class ChartSpec(
     layers: List<ChartLayer>,
@@ -46,7 +63,11 @@ public class ChartSpec(
     public val legend: ChartLegend = ChartLegend(),
     public val barMode: BarMode = BarMode.Group,
 ) {
-    private val layerArray: Array<ChartLayer> = layers.toTypedArray()
+    private val layerArray: Array<ChartLayer> = layers.toTypedArray().also { layerSnapshot ->
+        for (index in layerSnapshot.indices) {
+            layerSnapshot[index] = freezeLayer(layerSnapshot[index])
+        }
+    }
     public val layers: List<ChartLayer> = object : AbstractList<ChartLayer>() {
         override val size: Int get() = layerArray.size
         override fun get(index: Int): ChartLayer = layerArray[index]

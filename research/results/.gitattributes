@@ -1,4 +1,0 @@
-# Preserve captured evidence bytes, including generated whitespace.
-* -text -whitespace
-*.log -diff
-*.html -diff

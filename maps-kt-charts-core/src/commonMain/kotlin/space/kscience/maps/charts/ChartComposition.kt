@@ -96,7 +96,7 @@ private fun ChartLayer.inComposition(id: String, name: String): ChartLayer = whe
     is ScatterChartLayer -> copy(id = id, name = name)
     is AreaChartLayer -> copy(id = id, name = name)
     is BarChartLayer -> copy(id = id, name = name)
-    is HeatmapChartLayer -> copy(id = id, name = name, style = style.copy(colorScale = compositionList(style.colorScale)))
+    is HeatmapChartLayer -> copy(id = id, name = name)
 }
 
 private fun composedLayerId(scopes: List<String>, localId: String): String = buildString {

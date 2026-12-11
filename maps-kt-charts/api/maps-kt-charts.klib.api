@@ -1,0 +1,186 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <space.kscience:maps-kt-charts>
+sealed interface space.kscience.maps.charts/ChartAutoRange { // space.kscience.maps.charts/ChartAutoRange|null[0]
+    final class FollowLatest : space.kscience.maps.charts/ChartAutoRange { // space.kscience.maps.charts/ChartAutoRange.FollowLatest|null[0]
+        constructor <init>(kotlin/Double) // space.kscience.maps.charts/ChartAutoRange.FollowLatest.<init>|<init>(kotlin.Double){}[0]
+
+        final val window // space.kscience.maps.charts/ChartAutoRange.FollowLatest.window|{}window[0]
+            final fun <get-window>(): kotlin/Double // space.kscience.maps.charts/ChartAutoRange.FollowLatest.window.<get-window>|<get-window>(){}[0]
+
+        final fun component1(): kotlin/Double // space.kscience.maps.charts/ChartAutoRange.FollowLatest.component1|component1(){}[0]
+        final fun copy(kotlin/Double = ...): space.kscience.maps.charts/ChartAutoRange.FollowLatest // space.kscience.maps.charts/ChartAutoRange.FollowLatest.copy|copy(kotlin.Double){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // space.kscience.maps.charts/ChartAutoRange.FollowLatest.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // space.kscience.maps.charts/ChartAutoRange.FollowLatest.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // space.kscience.maps.charts/ChartAutoRange.FollowLatest.toString|toString(){}[0]
+    }
+
+    final object Always : space.kscience.maps.charts/ChartAutoRange { // space.kscience.maps.charts/ChartAutoRange.Always|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // space.kscience.maps.charts/ChartAutoRange.Always.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // space.kscience.maps.charts/ChartAutoRange.Always.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // space.kscience.maps.charts/ChartAutoRange.Always.toString|toString(){}[0]
+    }
+
+    final object Initial : space.kscience.maps.charts/ChartAutoRange { // space.kscience.maps.charts/ChartAutoRange.Initial|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // space.kscience.maps.charts/ChartAutoRange.Initial.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // space.kscience.maps.charts/ChartAutoRange.Initial.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // space.kscience.maps.charts/ChartAutoRange.Initial.toString|toString(){}[0]
+    }
+
+    final object None : space.kscience.maps.charts/ChartAutoRange { // space.kscience.maps.charts/ChartAutoRange.None|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // space.kscience.maps.charts/ChartAutoRange.None.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // space.kscience.maps.charts/ChartAutoRange.None.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // space.kscience.maps.charts/ChartAutoRange.None.toString|toString(){}[0]
+    }
+}
+
+sealed interface space.kscience.maps.charts/ChartHit { // space.kscience.maps.charts/ChartHit|null[0]
+    abstract val layerId // space.kscience.maps.charts/ChartHit.layerId|{}layerId[0]
+        abstract fun <get-layerId>(): kotlin/String // space.kscience.maps.charts/ChartHit.layerId.<get-layerId>|<get-layerId>(){}[0]
+
+    final class Bar : space.kscience.maps.charts/ChartHit { // space.kscience.maps.charts/ChartHit.Bar|null[0]
+        constructor <init>(kotlin/String, space.kscience.maps.charts/DatasetKey<space.kscience.maps.charts/XyData>, kotlin/Long, kotlin/Long) // space.kscience.maps.charts/ChartHit.Bar.<init>|<init>(kotlin.String;space.kscience.maps.charts.DatasetKey<space.kscience.maps.charts.XyData>;kotlin.Long;kotlin.Long){}[0]
+
+        final val data // space.kscience.maps.charts/ChartHit.Bar.data|{}data[0]
+            final fun <get-data>(): space.kscience.maps.charts/DatasetKey<space.kscience.maps.charts/XyData> // space.kscience.maps.charts/ChartHit.Bar.data.<get-data>|<get-data>(){}[0]
+        final val generation // space.kscience.maps.charts/ChartHit.Bar.generation|{}generation[0]
+            final fun <get-generation>(): kotlin/Long // space.kscience.maps.charts/ChartHit.Bar.generation.<get-generation>|<get-generation>(){}[0]
+        final val layerId // space.kscience.maps.charts/ChartHit.Bar.layerId|{}layerId[0]
+            final fun <get-layerId>(): kotlin/String // space.kscience.maps.charts/ChartHit.Bar.layerId.<get-layerId>|<get-layerId>(){}[0]
+        final val sampleId // space.kscience.maps.charts/ChartHit.Bar.sampleId|{}sampleId[0]
+            final fun <get-sampleId>(): kotlin/Long // space.kscience.maps.charts/ChartHit.Bar.sampleId.<get-sampleId>|<get-sampleId>(){}[0]
+
+        final fun component1(): kotlin/String // space.kscience.maps.charts/ChartHit.Bar.component1|component1(){}[0]
+        final fun component2(): space.kscience.maps.charts/DatasetKey<space.kscience.maps.charts/XyData> // space.kscience.maps.charts/ChartHit.Bar.component2|component2(){}[0]
+        final fun component3(): kotlin/Long // space.kscience.maps.charts/ChartHit.Bar.component3|component3(){}[0]
+        final fun component4(): kotlin/Long // space.kscience.maps.charts/ChartHit.Bar.component4|component4(){}[0]
+        final fun copy(kotlin/String = ..., space.kscience.maps.charts/DatasetKey<space.kscience.maps.charts/XyData> = ..., kotlin/Long = ..., kotlin/Long = ...): space.kscience.maps.charts/ChartHit.Bar // space.kscience.maps.charts/ChartHit.Bar.copy|copy(kotlin.String;space.kscience.maps.charts.DatasetKey<space.kscience.maps.charts.XyData>;kotlin.Long;kotlin.Long){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // space.kscience.maps.charts/ChartHit.Bar.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // space.kscience.maps.charts/ChartHit.Bar.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // space.kscience.maps.charts/ChartHit.Bar.toString|toString(){}[0]
+    }
+
+    final class Cell : space.kscience.maps.charts/ChartHit { // space.kscience.maps.charts/ChartHit.Cell|null[0]
+        constructor <init>(kotlin/String, space.kscience.maps.charts/DatasetKey<space.kscience.maps.charts/GridData>, kotlin/Long, kotlin/Int, kotlin/Int) // space.kscience.maps.charts/ChartHit.Cell.<init>|<init>(kotlin.String;space.kscience.maps.charts.DatasetKey<space.kscience.maps.charts.GridData>;kotlin.Long;kotlin.Int;kotlin.Int){}[0]
+
+        final val column // space.kscience.maps.charts/ChartHit.Cell.column|{}column[0]
+            final fun <get-column>(): kotlin/Int // space.kscience.maps.charts/ChartHit.Cell.column.<get-column>|<get-column>(){}[0]
+        final val data // space.kscience.maps.charts/ChartHit.Cell.data|{}data[0]
+            final fun <get-data>(): space.kscience.maps.charts/DatasetKey<space.kscience.maps.charts/GridData> // space.kscience.maps.charts/ChartHit.Cell.data.<get-data>|<get-data>(){}[0]
+        final val generation // space.kscience.maps.charts/ChartHit.Cell.generation|{}generation[0]
+            final fun <get-generation>(): kotlin/Long // space.kscience.maps.charts/ChartHit.Cell.generation.<get-generation>|<get-generation>(){}[0]
+        final val layerId // space.kscience.maps.charts/ChartHit.Cell.layerId|{}layerId[0]
+            final fun <get-layerId>(): kotlin/String // space.kscience.maps.charts/ChartHit.Cell.layerId.<get-layerId>|<get-layerId>(){}[0]
+        final val row // space.kscience.maps.charts/ChartHit.Cell.row|{}row[0]
+            final fun <get-row>(): kotlin/Int // space.kscience.maps.charts/ChartHit.Cell.row.<get-row>|<get-row>(){}[0]
+
+        final fun component1(): kotlin/String // space.kscience.maps.charts/ChartHit.Cell.component1|component1(){}[0]
+        final fun component2(): space.kscience.maps.charts/DatasetKey<space.kscience.maps.charts/GridData> // space.kscience.maps.charts/ChartHit.Cell.component2|component2(){}[0]
+        final fun component3(): kotlin/Long // space.kscience.maps.charts/ChartHit.Cell.component3|component3(){}[0]
+        final fun component4(): kotlin/Int // space.kscience.maps.charts/ChartHit.Cell.component4|component4(){}[0]
+        final fun component5(): kotlin/Int // space.kscience.maps.charts/ChartHit.Cell.component5|component5(){}[0]
+        final fun copy(kotlin/String = ..., space.kscience.maps.charts/DatasetKey<space.kscience.maps.charts/GridData> = ..., kotlin/Long = ..., kotlin/Int = ..., kotlin/Int = ...): space.kscience.maps.charts/ChartHit.Cell // space.kscience.maps.charts/ChartHit.Cell.copy|copy(kotlin.String;space.kscience.maps.charts.DatasetKey<space.kscience.maps.charts.GridData>;kotlin.Long;kotlin.Int;kotlin.Int){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // space.kscience.maps.charts/ChartHit.Cell.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // space.kscience.maps.charts/ChartHit.Cell.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // space.kscience.maps.charts/ChartHit.Cell.toString|toString(){}[0]
+    }
+
+    final class Point : space.kscience.maps.charts/ChartHit { // space.kscience.maps.charts/ChartHit.Point|null[0]
+        constructor <init>(kotlin/String, space.kscience.maps.charts/DatasetKey<space.kscience.maps.charts/XyData>, kotlin/Long, kotlin/Long) // space.kscience.maps.charts/ChartHit.Point.<init>|<init>(kotlin.String;space.kscience.maps.charts.DatasetKey<space.kscience.maps.charts.XyData>;kotlin.Long;kotlin.Long){}[0]
+
+        final val data // space.kscience.maps.charts/ChartHit.Point.data|{}data[0]
+            final fun <get-data>(): space.kscience.maps.charts/DatasetKey<space.kscience.maps.charts/XyData> // space.kscience.maps.charts/ChartHit.Point.data.<get-data>|<get-data>(){}[0]
+        final val generation // space.kscience.maps.charts/ChartHit.Point.generation|{}generation[0]
+            final fun <get-generation>(): kotlin/Long // space.kscience.maps.charts/ChartHit.Point.generation.<get-generation>|<get-generation>(){}[0]
+        final val layerId // space.kscience.maps.charts/ChartHit.Point.layerId|{}layerId[0]
+            final fun <get-layerId>(): kotlin/String // space.kscience.maps.charts/ChartHit.Point.layerId.<get-layerId>|<get-layerId>(){}[0]
+        final val sampleId // space.kscience.maps.charts/ChartHit.Point.sampleId|{}sampleId[0]
+            final fun <get-sampleId>(): kotlin/Long // space.kscience.maps.charts/ChartHit.Point.sampleId.<get-sampleId>|<get-sampleId>(){}[0]
+
+        final fun component1(): kotlin/String // space.kscience.maps.charts/ChartHit.Point.component1|component1(){}[0]
+        final fun component2(): space.kscience.maps.charts/DatasetKey<space.kscience.maps.charts/XyData> // space.kscience.maps.charts/ChartHit.Point.component2|component2(){}[0]
+        final fun component3(): kotlin/Long // space.kscience.maps.charts/ChartHit.Point.component3|component3(){}[0]
+        final fun component4(): kotlin/Long // space.kscience.maps.charts/ChartHit.Point.component4|component4(){}[0]
+        final fun copy(kotlin/String = ..., space.kscience.maps.charts/DatasetKey<space.kscience.maps.charts/XyData> = ..., kotlin/Long = ..., kotlin/Long = ...): space.kscience.maps.charts/ChartHit.Point // space.kscience.maps.charts/ChartHit.Point.copy|copy(kotlin.String;space.kscience.maps.charts.DatasetKey<space.kscience.maps.charts.XyData>;kotlin.Long;kotlin.Long){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // space.kscience.maps.charts/ChartHit.Point.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // space.kscience.maps.charts/ChartHit.Point.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // space.kscience.maps.charts/ChartHit.Point.toString|toString(){}[0]
+    }
+}
+
+final class space.kscience.maps.charts/ChartState { // space.kscience.maps.charts/ChartState|null[0]
+    final var hovered // space.kscience.maps.charts/ChartState.hovered|{}hovered[0]
+        final fun <get-hovered>(): space.kscience.maps.charts/ChartHit? // space.kscience.maps.charts/ChartState.hovered.<get-hovered>|<get-hovered>(){}[0]
+    final var selection // space.kscience.maps.charts/ChartState.selection|{}selection[0]
+        final fun <get-selection>(): kotlin.collections/Set<space.kscience.maps.charts/ChartHit> // space.kscience.maps.charts/ChartState.selection.<get-selection>|<get-selection>(){}[0]
+    final var validationErrors // space.kscience.maps.charts/ChartState.validationErrors|{}validationErrors[0]
+        final fun <get-validationErrors>(): kotlin.collections/List<space.kscience.maps.charts/ChartDiagnostic> // space.kscience.maps.charts/ChartState.validationErrors.<get-validationErrors>|<get-validationErrors>(){}[0]
+    final var viewport // space.kscience.maps.charts/ChartState.viewport|{}viewport[0]
+        final fun <get-viewport>(): space.kscience.maps.charts/ChartBounds? // space.kscience.maps.charts/ChartState.viewport.<get-viewport>|<get-viewport>(){}[0]
+
+    final fun clearSelection() // space.kscience.maps.charts/ChartState.clearSelection|clearSelection(){}[0]
+    final fun resetView() // space.kscience.maps.charts/ChartState.resetView|resetView(){}[0]
+}
+
+final class space.kscience.maps.charts/ChartViewConfig { // space.kscience.maps.charts/ChartViewConfig|null[0]
+    constructor <init>(space.kscience.maps.charts/ChartAutoRange = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., space.kscience.maps.charts/ChartLength = ..., kotlin/Function3<space.kscience.maps.charts/ResolvedChart, space.kscience.maps.charts/ChartBounds, space.kscience.maps.charts/ChartHit, kotlin/String> = ...) // space.kscience.maps.charts/ChartViewConfig.<init>|<init>(space.kscience.maps.charts.ChartAutoRange;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;space.kscience.maps.charts.ChartLength;kotlin.Function3<space.kscience.maps.charts.ResolvedChart,space.kscience.maps.charts.ChartBounds,space.kscience.maps.charts.ChartHit,kotlin.String>){}[0]
+
+    final val autoRange // space.kscience.maps.charts/ChartViewConfig.autoRange|{}autoRange[0]
+        final fun <get-autoRange>(): space.kscience.maps.charts/ChartAutoRange // space.kscience.maps.charts/ChartViewConfig.autoRange.<get-autoRange>|<get-autoRange>(){}[0]
+    final val decimationEnabled // space.kscience.maps.charts/ChartViewConfig.decimationEnabled|{}decimationEnabled[0]
+        final fun <get-decimationEnabled>(): kotlin/Boolean // space.kscience.maps.charts/ChartViewConfig.decimationEnabled.<get-decimationEnabled>|<get-decimationEnabled>(){}[0]
+    final val hoverDistance // space.kscience.maps.charts/ChartViewConfig.hoverDistance|{}hoverDistance[0]
+        final fun <get-hoverDistance>(): space.kscience.maps.charts/ChartLength // space.kscience.maps.charts/ChartViewConfig.hoverDistance.<get-hoverDistance>|<get-hoverDistance>(){}[0]
+    final val panEnabled // space.kscience.maps.charts/ChartViewConfig.panEnabled|{}panEnabled[0]
+        final fun <get-panEnabled>(): kotlin/Boolean // space.kscience.maps.charts/ChartViewConfig.panEnabled.<get-panEnabled>|<get-panEnabled>(){}[0]
+    final val selectionEnabled // space.kscience.maps.charts/ChartViewConfig.selectionEnabled|{}selectionEnabled[0]
+        final fun <get-selectionEnabled>(): kotlin/Boolean // space.kscience.maps.charts/ChartViewConfig.selectionEnabled.<get-selectionEnabled>|<get-selectionEnabled>(){}[0]
+    final val tooltip // space.kscience.maps.charts/ChartViewConfig.tooltip|{}tooltip[0]
+        final fun <get-tooltip>(): kotlin/Function3<space.kscience.maps.charts/ResolvedChart, space.kscience.maps.charts/ChartBounds, space.kscience.maps.charts/ChartHit, kotlin/String> // space.kscience.maps.charts/ChartViewConfig.tooltip.<get-tooltip>|<get-tooltip>(){}[0]
+    final val zoomEnabled // space.kscience.maps.charts/ChartViewConfig.zoomEnabled|{}zoomEnabled[0]
+        final fun <get-zoomEnabled>(): kotlin/Boolean // space.kscience.maps.charts/ChartViewConfig.zoomEnabled.<get-zoomEnabled>|<get-zoomEnabled>(){}[0]
+
+    final fun component1(): space.kscience.maps.charts/ChartAutoRange // space.kscience.maps.charts/ChartViewConfig.component1|component1(){}[0]
+    final fun component2(): kotlin/Boolean // space.kscience.maps.charts/ChartViewConfig.component2|component2(){}[0]
+    final fun component3(): kotlin/Boolean // space.kscience.maps.charts/ChartViewConfig.component3|component3(){}[0]
+    final fun component4(): kotlin/Boolean // space.kscience.maps.charts/ChartViewConfig.component4|component4(){}[0]
+    final fun component5(): kotlin/Boolean // space.kscience.maps.charts/ChartViewConfig.component5|component5(){}[0]
+    final fun component6(): space.kscience.maps.charts/ChartLength // space.kscience.maps.charts/ChartViewConfig.component6|component6(){}[0]
+    final fun component7(): kotlin/Function3<space.kscience.maps.charts/ResolvedChart, space.kscience.maps.charts/ChartBounds, space.kscience.maps.charts/ChartHit, kotlin/String> // space.kscience.maps.charts/ChartViewConfig.component7|component7(){}[0]
+    final fun copy(space.kscience.maps.charts/ChartAutoRange = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., space.kscience.maps.charts/ChartLength = ..., kotlin/Function3<space.kscience.maps.charts/ResolvedChart, space.kscience.maps.charts/ChartBounds, space.kscience.maps.charts/ChartHit, kotlin/String> = ...): space.kscience.maps.charts/ChartViewConfig // space.kscience.maps.charts/ChartViewConfig.copy|copy(space.kscience.maps.charts.ChartAutoRange;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;space.kscience.maps.charts.ChartLength;kotlin.Function3<space.kscience.maps.charts.ResolvedChart,space.kscience.maps.charts.ChartBounds,space.kscience.maps.charts.ChartHit,kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // space.kscience.maps.charts/ChartViewConfig.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // space.kscience.maps.charts/ChartViewConfig.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // space.kscience.maps.charts/ChartViewConfig.toString|toString(){}[0]
+}
+
+final val space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_Always$stableprop // space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_Always$stableprop|#static{}space_kscience_maps_charts_ChartAutoRange_Always$stableprop[0]
+final val space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_FollowLatest$stableprop // space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_FollowLatest$stableprop|#static{}space_kscience_maps_charts_ChartAutoRange_FollowLatest$stableprop[0]
+final val space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_Initial$stableprop // space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_Initial$stableprop|#static{}space_kscience_maps_charts_ChartAutoRange_Initial$stableprop[0]
+final val space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_None$stableprop // space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_None$stableprop|#static{}space_kscience_maps_charts_ChartAutoRange_None$stableprop[0]
+final val space.kscience.maps.charts/space_kscience_maps_charts_ChartHit_Bar$stableprop // space.kscience.maps.charts/space_kscience_maps_charts_ChartHit_Bar$stableprop|#static{}space_kscience_maps_charts_ChartHit_Bar$stableprop[0]
+final val space.kscience.maps.charts/space_kscience_maps_charts_ChartHit_Cell$stableprop // space.kscience.maps.charts/space_kscience_maps_charts_ChartHit_Cell$stableprop|#static{}space_kscience_maps_charts_ChartHit_Cell$stableprop[0]
+final val space.kscience.maps.charts/space_kscience_maps_charts_ChartHit_Point$stableprop // space.kscience.maps.charts/space_kscience_maps_charts_ChartHit_Point$stableprop|#static{}space_kscience_maps_charts_ChartHit_Point$stableprop[0]
+final val space.kscience.maps.charts/space_kscience_maps_charts_ChartState$stableprop // space.kscience.maps.charts/space_kscience_maps_charts_ChartState$stableprop|#static{}space_kscience_maps_charts_ChartState$stableprop[0]
+final val space.kscience.maps.charts/space_kscience_maps_charts_ChartViewConfig$stableprop // space.kscience.maps.charts/space_kscience_maps_charts_ChartViewConfig$stableprop|#static{}space_kscience_maps_charts_ChartViewConfig$stableprop[0]
+
+final fun space.kscience.maps.charts/ChartView(space.kscience.maps.charts/ChartController, androidx.compose.ui/Modifier?, space.kscience.maps.charts/ChartState?, space.kscience.maps.charts/ChartViewConfig?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // space.kscience.maps.charts/ChartView|ChartView(space.kscience.maps.charts.ChartController;androidx.compose.ui.Modifier?;space.kscience.maps.charts.ChartState?;space.kscience.maps.charts.ChartViewConfig?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun space.kscience.maps.charts/ChartView(space.kscience.maps.charts/ChartResolution, androidx.compose.ui/Modifier?, space.kscience.maps.charts/ChartState?, space.kscience.maps.charts/ChartViewConfig?, kotlin/Function2<kotlin/String, kotlin/Boolean, kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // space.kscience.maps.charts/ChartView|ChartView(space.kscience.maps.charts.ChartResolution;androidx.compose.ui.Modifier?;space.kscience.maps.charts.ChartState?;space.kscience.maps.charts.ChartViewConfig?;kotlin.Function2<kotlin.String,kotlin.Boolean,kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun space.kscience.maps.charts/ChartView(space.kscience.maps.charts/ChartSpec, space.kscience.maps.charts/ChartDataSnapshot, androidx.compose.ui/Modifier?, space.kscience.maps.charts/ChartState?, space.kscience.maps.charts/ChartViewConfig?, kotlin/Function2<kotlin/String, kotlin/Boolean, kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // space.kscience.maps.charts/ChartView|ChartView(space.kscience.maps.charts.ChartSpec;space.kscience.maps.charts.ChartDataSnapshot;androidx.compose.ui.Modifier?;space.kscience.maps.charts.ChartState?;space.kscience.maps.charts.ChartViewConfig?;kotlin.Function2<kotlin.String,kotlin.Boolean,kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun space.kscience.maps.charts/ChartView(space.kscience.maps.charts/ChartStore, androidx.compose.ui/Modifier?, space.kscience.maps.charts/ChartState?, space.kscience.maps.charts/ChartViewConfig?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // space.kscience.maps.charts/ChartView|ChartView(space.kscience.maps.charts.ChartStore;androidx.compose.ui.Modifier?;space.kscience.maps.charts.ChartState?;space.kscience.maps.charts.ChartViewConfig?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun space.kscience.maps.charts/ChartView(space.kscience.maps.charts/ResolvedChart, androidx.compose.ui/Modifier?, space.kscience.maps.charts/ChartState?, space.kscience.maps.charts/ChartViewConfig?, kotlin/Function2<kotlin/String, kotlin/Boolean, kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // space.kscience.maps.charts/ChartView|ChartView(space.kscience.maps.charts.ResolvedChart;androidx.compose.ui.Modifier?;space.kscience.maps.charts.ChartState?;space.kscience.maps.charts.ChartViewConfig?;kotlin.Function2<kotlin.String,kotlin.Boolean,kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun space.kscience.maps.charts/defaultChartTooltip(space.kscience.maps.charts/ResolvedChart, space.kscience.maps.charts/ChartBounds, space.kscience.maps.charts/ChartHit): kotlin/String // space.kscience.maps.charts/defaultChartTooltip|defaultChartTooltip(space.kscience.maps.charts.ResolvedChart;space.kscience.maps.charts.ChartBounds;space.kscience.maps.charts.ChartHit){}[0]
+final fun space.kscience.maps.charts/rememberChartState(space.kscience.maps.charts/ChartBounds?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): space.kscience.maps.charts/ChartState // space.kscience.maps.charts/rememberChartState|rememberChartState(space.kscience.maps.charts.ChartBounds?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_Always$stableprop_getter(): kotlin/Int // space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_Always$stableprop_getter|space_kscience_maps_charts_ChartAutoRange_Always$stableprop_getter(){}[0]
+final fun space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_FollowLatest$stableprop_getter(): kotlin/Int // space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_FollowLatest$stableprop_getter|space_kscience_maps_charts_ChartAutoRange_FollowLatest$stableprop_getter(){}[0]
+final fun space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_Initial$stableprop_getter(): kotlin/Int // space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_Initial$stableprop_getter|space_kscience_maps_charts_ChartAutoRange_Initial$stableprop_getter(){}[0]
+final fun space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_None$stableprop_getter(): kotlin/Int // space.kscience.maps.charts/space_kscience_maps_charts_ChartAutoRange_None$stableprop_getter|space_kscience_maps_charts_ChartAutoRange_None$stableprop_getter(){}[0]
+final fun space.kscience.maps.charts/space_kscience_maps_charts_ChartHit_Bar$stableprop_getter(): kotlin/Int // space.kscience.maps.charts/space_kscience_maps_charts_ChartHit_Bar$stableprop_getter|space_kscience_maps_charts_ChartHit_Bar$stableprop_getter(){}[0]
+final fun space.kscience.maps.charts/space_kscience_maps_charts_ChartHit_Cell$stableprop_getter(): kotlin/Int // space.kscience.maps.charts/space_kscience_maps_charts_ChartHit_Cell$stableprop_getter|space_kscience_maps_charts_ChartHit_Cell$stableprop_getter(){}[0]
+final fun space.kscience.maps.charts/space_kscience_maps_charts_ChartHit_Point$stableprop_getter(): kotlin/Int // space.kscience.maps.charts/space_kscience_maps_charts_ChartHit_Point$stableprop_getter|space_kscience_maps_charts_ChartHit_Point$stableprop_getter(){}[0]
+final fun space.kscience.maps.charts/space_kscience_maps_charts_ChartState$stableprop_getter(): kotlin/Int // space.kscience.maps.charts/space_kscience_maps_charts_ChartState$stableprop_getter|space_kscience_maps_charts_ChartState$stableprop_getter(){}[0]
+final fun space.kscience.maps.charts/space_kscience_maps_charts_ChartViewConfig$stableprop_getter(): kotlin/Int // space.kscience.maps.charts/space_kscience_maps_charts_ChartViewConfig$stableprop_getter|space_kscience_maps_charts_ChartViewConfig$stableprop_getter(){}[0]

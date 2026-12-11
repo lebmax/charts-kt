@@ -46,6 +46,7 @@ plugins {
 include(
     ":maps-kt-charts-core",
     ":maps-kt-charts",
+    ":maps-kt-charts-compose-facade",
     ":maps-kt-charts-plotly",
     ":demo:charts",
 )

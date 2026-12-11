@@ -1,0 +1,9 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <space.kscience:maps-kt-charts-compose-facade>
+final fun space.kscience.maps.charts/ChartView(space.kscience.maps.charts/ChartSpec, space.kscience.maps.charts/ChartDataSource, androidx.compose.ui/Modifier?, space.kscience.maps.charts/ChartState?, space.kscience.maps.charts/ChartViewConfig?, kotlin/Function2<kotlin/String, kotlin/Boolean, kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // space.kscience.maps.charts/ChartView|ChartView(space.kscience.maps.charts.ChartSpec;space.kscience.maps.charts.ChartDataSource;androidx.compose.ui.Modifier?;space.kscience.maps.charts.ChartState?;space.kscience.maps.charts.ChartViewConfig?;kotlin.Function2<kotlin.String,kotlin.Boolean,kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]

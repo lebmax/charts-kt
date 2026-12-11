@@ -8,3 +8,5 @@ mapCache/
 
 gradle/js/yarn.lock
 gradle/wasm/yarn.lock
+/research/**
+/migration/**

@@ -1,0 +1,4 @@
+public final class space/kscience/maps/charts/LiveChartViewKt {
+	public static final fun ChartView (Lspace/kscience/maps/charts/ChartSpec;Lspace/kscience/maps/charts/ChartDataSource;Landroidx/compose/ui/Modifier;Lspace/kscience/maps/charts/ChartState;Lspace/kscience/maps/charts/ChartViewConfig;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+

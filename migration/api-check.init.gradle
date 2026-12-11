@@ -1,4 +1,0 @@
-gradle.projectsEvaluated {
-    def validation = rootProject.extensions.findByName('apiValidation')
-    if (validation != null) validation.validationDisabled = false
-}

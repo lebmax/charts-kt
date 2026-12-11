@@ -1,0 +1,25 @@
+// Klib ABI Dump
+// Targets: [js]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <space.kscience:maps-kt-charts-plotly>
+final class space.kscience.maps.charts.plotly/PlotlyBinding { // space.kscience.maps.charts.plotly/PlotlyBinding|null[0]
+    final val appliedDataRevision // space.kscience.maps.charts.plotly/PlotlyBinding.appliedDataRevision|{}appliedDataRevision[0]
+        final fun <get-appliedDataRevision>(): kotlinx.coroutines.flow/StateFlow<kotlin/Long?> // space.kscience.maps.charts.plotly/PlotlyBinding.appliedDataRevision.<get-appliedDataRevision>|<get-appliedDataRevision>(){}[0]
+    final val job // space.kscience.maps.charts.plotly/PlotlyBinding.job|{}job[0]
+        final fun <get-job>(): kotlinx.coroutines/Job // space.kscience.maps.charts.plotly/PlotlyBinding.job.<get-job>|<get-job>(){}[0]
+    final val plot // space.kscience.maps.charts.plotly/PlotlyBinding.plot|{}plot[0]
+        final fun <get-plot>(): space.kscience.plotly/Plot // space.kscience.maps.charts.plotly/PlotlyBinding.plot.<get-plot>|<get-plot>(){}[0]
+    final val status // space.kscience.maps.charts.plotly/PlotlyBinding.status|{}status[0]
+        final fun <get-status>(): kotlinx.coroutines.flow/StateFlow<space.kscience.maps.charts/ChartResolution> // space.kscience.maps.charts.plotly/PlotlyBinding.status.<get-status>|<get-status>(){}[0]
+
+    final fun close() // space.kscience.maps.charts.plotly/PlotlyBinding.close|close(){}[0]
+}
+
+final fun (space.kscience.maps.charts/ChartController).space.kscience.maps.charts.plotly/bindPlotly(kotlinx.coroutines/CoroutineScope): space.kscience.maps.charts.plotly/PlotlyBinding // space.kscience.maps.charts.plotly/bindPlotly|bindPlotly@space.kscience.maps.charts.ChartController(kotlinx.coroutines.CoroutineScope){}[0]
+final fun (space.kscience.maps.charts/ChartSpec).space.kscience.maps.charts.plotly/toPlotly(space.kscience.maps.charts/ChartDataSnapshot): space.kscience.plotly/Plot // space.kscience.maps.charts.plotly/toPlotly|toPlotly@space.kscience.maps.charts.ChartSpec(space.kscience.maps.charts.ChartDataSnapshot){}[0]
+final fun (space.kscience.maps.charts/ChartStore).space.kscience.maps.charts.plotly/bindPlotly(kotlinx.coroutines/CoroutineScope): space.kscience.maps.charts.plotly/PlotlyBinding // space.kscience.maps.charts.plotly/bindPlotly|bindPlotly@space.kscience.maps.charts.ChartStore(kotlinx.coroutines.CoroutineScope){}[0]
+final fun (space.kscience.maps.charts/ResolvedChart).space.kscience.maps.charts.plotly/toPlotly(): space.kscience.plotly/Plot // space.kscience.maps.charts.plotly/toPlotly|toPlotly@space.kscience.maps.charts.ResolvedChart(){}[0]
