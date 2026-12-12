@@ -1,0 +1,11 @@
+// Only loaded by the external-consumer verification, never by a regular build.
+gradle.beforeProject { p ->
+    p.plugins.withId('maven-publish') {
+        def repo = new File(p.providers.gradleProperty('chartRepo').get())
+        if (!repo.isAbsolute()) throw new GradleException('chartRepo must be an absolute path')
+        p.publishing.repositories.maven {
+            name = 'Qualification'
+            url = repo.toURI()
+        }
+    }
+}
